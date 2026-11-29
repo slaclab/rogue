@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs/stream-stop-binding-name-1533",
+  "ref_slug": "docs_stream-stop-binding-name-1533",
+  "latest_url": "/rogue/perf/branches/docs_stream-stop-binding-name-1533/latest.json",
+  "history": [
+    {
+      "ref_name": "docs/stream-stop-binding-name-1533",
+      "sha": "fcabce4566ec1475b58851036dd937c4e2b76ccb",
+      "short_sha": "fcabce4",
+      "published_at": "2026-11-29T16:06:46Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46281367990",
+      "summary_url": "/rogue/perf/branches/docs_stream-stop-binding-name-1533/history/fcabce4566ec1475b58851036dd937c4e2b76ccb.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs/stream-stop-binding-name-1533",
+    "sha": "fcabce4566ec1475b58851036dd937c4e2b76ccb",
+    "short_sha": "fcabce4",
+    "published_at": "2026-11-29T16:06:46Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46281367990",
+    "summary_url": "/rogue/perf/branches/docs_stream-stop-binding-name-1533/latest.json"
+  }
+}
