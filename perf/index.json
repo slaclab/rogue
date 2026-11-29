@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:13:57Z",
+  "generated_at": "2026-11-29T16:15:27Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs-hub-blk-access-1532",
+      "ref_slug": "docs-hub-blk-access-1532",
+      "latest_url": "/rogue/perf/branches/docs-hub-blk-access-1532/latest.json",
+      "history": [
+        {
+          "ref_name": "docs-hub-blk-access-1532",
+          "sha": "1896a696772e655bdb664d20f80f5064b29aec65",
+          "short_sha": "1896a69",
+          "published_at": "2026-11-29T16:15:27Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46282092325",
+          "summary_url": "/rogue/perf/branches/docs-hub-blk-access-1532/history/1896a696772e655bdb664d20f80f5064b29aec65.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs-hub-blk-access-1532",
+        "sha": "1896a696772e655bdb664d20f80f5064b29aec65",
+        "short_sha": "1896a69",
+        "published_at": "2026-11-29T16:15:27Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46282092325",
+        "summary_url": "/rogue/perf/branches/docs-hub-blk-access-1532/latest.json"
       }
     },
     {
