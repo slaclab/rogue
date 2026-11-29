@@ -27,6 +27,9 @@ class MethodDoc:
     returns: str
     cpp_target: str
     cpp_role: str = "func"
+    # C++ function the .def() actually binds, before any "...Py" wrapper
+    # rewrite to cpp_target. Used to find the wrapper's own header Doxygen.
+    binding_target: str = ""
 
     @property
     def is_internal(self) -> bool:
@@ -505,6 +508,7 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
         arg_names = [normalize_doc(value) for value in re.findall(r'bp::arg\("([^"]+)"\)', def_text)]
 
     actual_target = None
+    binding_target = ""
     if len(args) > 1:
         func_match = re.search(r"&\s*([A-Za-z_:]\w*(?:::\w+)*)", args[1])
         if func_match:
@@ -515,6 +519,7 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
                 class_short = cpp_class.rsplit("::", 1)[-1]
                 if actual_target.startswith(f"{class_short}::"):
                     actual_target = f"{cpp_class.rsplit('::', 1)[0]}::{actual_target}"
+            binding_target = actual_target
             if actual_target.endswith("Py") and not name.startswith("__"):
                 actual_target = f"{cpp_class}::{name}"
 
@@ -529,6 +534,7 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
         params={},
         returns="",
         cpp_target=cpp_target,
+        binding_target=binding_target,
     )
 
 
@@ -623,11 +629,16 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
         ctor_cpp_role = "func"
     resolved_methods: list[MethodDoc] = []
     for method in methods:
-        # Prefer the C++ member the binding actually targets over the Python
-        # alias: ``.def("error", &Transaction::errorStr)`` must render the
-        # ``errorStr`` comment, not the variadic ``error(const char*, ...)``.
+        # Lookup order: the Doxygen block of the function the .def() actually
+        # binds (e.g. setTapsPy) wins over the same-named C++ overload (setTaps)
+        # the Python name would select; then the C++ member named by cpp_target
+        # (``.def("error", &Transaction::errorStr)`` must render the ``errorStr``
+        # comment, not the variadic ``error(const char*, ...)``); then the
+        # Python name itself.
+        binding_name = method.binding_target.rsplit("::", 1)[-1] if method.binding_target else ""
         header_method = (
-            header_docs.method_docs.get(method.cpp_target.rsplit("::", 1)[-1])
+            (header_docs.method_docs.get(binding_name) if binding_name else None)
+            or header_docs.method_docs.get(method.cpp_target.rsplit("::", 1)[-1])
             or header_docs.method_docs.get(method.name)
             or lookup_method_doc(method.cpp_target, method.name)
         )
