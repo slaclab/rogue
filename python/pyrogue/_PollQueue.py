@@ -78,13 +78,13 @@ class PollQueue(object):
         self._pollThread.start()
         self._log.info("PollQueue Started")
 
-    def _addEntry(self, block: pr.Block, interval: float) -> None:
+    def _addEntry(self, block: rogue.interfaces.memory.Block | pr.LocalBlock, interval: float) -> None:
         """Add an entry to the poll queue.
 
 
         Parameters
         ----------
-        block : pr.Block
+        block : rogue.interfaces.memory.Block or pr.LocalBlock
             Block object to poll.
         interval : float
             Poll interval in seconds.
