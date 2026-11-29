@@ -173,7 +173,7 @@ class Device(pr.Node,rim.Hub):
         Device name, defaults to the class name.
     description : str, optional (default = "")
         Human-readable description.
-    memBase : rim.MemorySlave, optional
+    memBase : rim.Slave, optional
         Optional memory interface base, inherited from parent if not provided.
     offset : int, optional (default = 0)
         Memory offset for the device.
@@ -204,7 +204,7 @@ class Device(pr.Node,rim.Hub):
         *,
         name: str | None = None,
         description: str = '',
-        memBase: rim.MemorySlave | None = None,
+        memBase: rim.Slave | None = None,
         offset: int = 0,
         hidden: bool = False,
         groups: list[str] | None = None,
