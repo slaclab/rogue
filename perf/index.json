@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:58:26Z",
+  "generated_at": "2026-11-29T23:52:01Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix/device-membase-rim-slave-1516",
+      "ref_slug": "fix_device-membase-rim-slave-1516",
+      "latest_url": "/rogue/perf/branches/fix_device-membase-rim-slave-1516/latest.json",
+      "history": [
+        {
+          "ref_name": "fix/device-membase-rim-slave-1516",
+          "sha": "77b95e87f442f040783fe84f097161ec7d732672",
+          "short_sha": "77b95e8",
+          "published_at": "2026-11-29T23:52:01Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46324889328",
+          "summary_url": "/rogue/perf/branches/fix_device-membase-rim-slave-1516/history/77b95e87f442f040783fe84f097161ec7d732672.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix/device-membase-rim-slave-1516",
+        "sha": "77b95e87f442f040783fe84f097161ec7d732672",
+        "short_sha": "77b95e8",
+        "published_at": "2026-11-29T23:52:01Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46324889328",
+        "summary_url": "/rogue/perf/branches/fix_device-membase-rim-slave-1516/latest.json"
       }
     },
     {
