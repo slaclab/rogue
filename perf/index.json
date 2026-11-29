@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T05:24:09Z",
+  "generated_at": "2026-11-29T05:26:54Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs/cpp-connect-snippets-1550",
+      "ref_slug": "docs_cpp-connect-snippets-1550",
+      "latest_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/cpp-connect-snippets-1550",
+          "sha": "74ad6b1d0b35c04ef287f4f3001bdfe8228e0e9e",
+          "short_sha": "74ad6b1",
+          "published_at": "2026-11-29T05:26:54Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46228676166",
+          "summary_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/history/74ad6b1d0b35c04ef287f4f3001bdfe8228e0e9e.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/cpp-connect-snippets-1550",
+        "sha": "74ad6b1d0b35c04ef287f4f3001bdfe8228e0e9e",
+        "short_sha": "74ad6b1",
+        "published_at": "2026-11-29T05:26:54Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46228676166",
+        "summary_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/latest.json"
       }
     },
     {
