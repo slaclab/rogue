@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/node-match-return-annotation",
+  "ref_slug": "fix_node-match-return-annotation",
+  "latest_url": "/rogue/perf/branches/fix_node-match-return-annotation/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/node-match-return-annotation",
+      "sha": "ae4d67395443ff9b1fb921a289d2c55933231fe8",
+      "short_sha": "ae4d673",
+      "published_at": "2026-11-29T16:40:06Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46284392189",
+      "summary_url": "/rogue/perf/branches/fix_node-match-return-annotation/history/ae4d67395443ff9b1fb921a289d2c55933231fe8.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/node-match-return-annotation",
+    "sha": "ae4d67395443ff9b1fb921a289d2c55933231fe8",
+    "short_sha": "ae4d673",
+    "published_at": "2026-11-29T16:40:06Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46284392189",
+    "summary_url": "/rogue/perf/branches/fix_node-match-return-annotation/latest.json"
+  }
+}
