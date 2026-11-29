@@ -98,14 +98,6 @@ class Core {
     ~Core();
 
     /**
-     * @brief Stops the UDP interface.
-     *
-     * @details
-     * Derived classes provide socket/thread shutdown behavior.
-     */
-    void stop();
-
-    /**
      * @brief Returns maximum UDP payload size in bytes.
      *
      * @details
