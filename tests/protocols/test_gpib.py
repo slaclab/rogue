@@ -36,6 +36,7 @@ except Exception:
     sys.modules["gpib_ctypes"] = _pkg_stub
     sys.modules["gpib_ctypes.Gpib"] = _gpib_stub
 
+import pyrogue.protocols.gpib as gpib_module  # noqa: E402
 from pyrogue.protocols.gpib import GpibController, GpibDevice  # noqa: E402
 
 
@@ -178,3 +179,42 @@ def test_gpib_worker_write_and_error_paths():
     assert "Unknown address" in unknown_tx.errors[0]
     assert "Transaction size mismatch" in size_tx.errors[0]
     assert "Unsupported transaction type" in post_tx.errors[0]
+
+
+def test_remote_variable_key_kwarg_exposed_as_extra_attribute():
+    # GpibDevice reads the SCPI key back through getExtraAttribute('key'), so
+    # the key must be passed as a bare keyword argument. Wrapping it in a dict
+    # under another name stores that other name and the 'key' lookup misses.
+    keyed = pyrogue.RemoteVariable(
+        name='Voltage', offset=0x0, bitSize=32, base=pyrogue.Float, mode='RW', key='VOLT')
+    assert keyed.getExtraAttribute('key') == 'VOLT'
+
+    wrapped = pyrogue.RemoteVariable(
+        name='Current', offset=0x4, bitSize=32, base=pyrogue.Float, mode='RW',
+        extraArgs={'key': 'CURR'})
+    assert wrapped.getExtraAttribute('key') is None
+
+
+def test_gpib_device_add_registers_only_variables_with_key(monkeypatch):
+    class FakeController(rogue.interfaces.memory.Slave):
+        def __init__(self, *, gpibAddr, gpibBoard=0, timeout=None):
+            super().__init__(1, 4096)
+            self._map = {}
+
+        def _addVariable(self, var):
+            self._map[var.offset] = var
+
+    # Replace the real controller so no GPIB hardware is opened.
+    monkeypatch.setattr(gpib_module, 'GpibController', FakeController)
+    dev = GpibDevice(name='Instrument', gpibAddr=5)
+
+    keyed = pyrogue.RemoteVariable(
+        name='Voltage', offset=0x0, bitSize=32, base=pyrogue.Float, mode='RW', key='VOLT')
+    wrapped = pyrogue.RemoteVariable(
+        name='Current', offset=0x4, bitSize=32, base=pyrogue.Float, mode='RW',
+        extraArgs={'key': 'CURR'})
+
+    dev.add(keyed)
+    dev.add(wrapped)
+
+    assert dev._gpib._map == {0x0: keyed}
