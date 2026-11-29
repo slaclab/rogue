@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T04:52:52Z",
+  "generated_at": "2026-11-29T04:59:52Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs-logging-remove-local-paths",
+      "ref_slug": "docs-logging-remove-local-paths",
+      "latest_url": "/rogue/perf/branches/docs-logging-remove-local-paths/latest.json",
+      "history": [
+        {
+          "ref_name": "docs-logging-remove-local-paths",
+          "sha": "addae51a06d2367e45c2ebbe065df36ed7d5ef5d",
+          "short_sha": "addae51",
+          "published_at": "2026-11-29T04:59:52Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46226597168",
+          "summary_url": "/rogue/perf/branches/docs-logging-remove-local-paths/history/addae51a06d2367e45c2ebbe065df36ed7d5ef5d.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs-logging-remove-local-paths",
+        "sha": "addae51a06d2367e45c2ebbe065df36ed7d5ef5d",
+        "short_sha": "addae51",
+        "published_at": "2026-11-29T04:59:52Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46226597168",
+        "summary_url": "/rogue/perf/branches/docs-logging-remove-local-paths/latest.json"
       }
     },
     {
