@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T04:59:52Z",
+  "generated_at": "2026-11-29T05:00:41Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs/commandline-cmd-arg-1556",
+      "ref_slug": "docs_commandline-cmd-arg-1556",
+      "latest_url": "/rogue/perf/branches/docs_commandline-cmd-arg-1556/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/commandline-cmd-arg-1556",
+          "sha": "b893da02679ab276748c1fbf9fc6b3044a902b7e",
+          "short_sha": "b893da0",
+          "published_at": "2026-11-29T05:00:41Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46226637133",
+          "summary_url": "/rogue/perf/branches/docs_commandline-cmd-arg-1556/history/b893da02679ab276748c1fbf9fc6b3044a902b7e.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/commandline-cmd-arg-1556",
+        "sha": "b893da02679ab276748c1fbf9fc6b3044a902b7e",
+        "short_sha": "b893da0",
+        "published_at": "2026-11-29T05:00:41Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46226637133",
+        "summary_url": "/rogue/perf/branches/docs_commandline-cmd-arg-1556/latest.json"
       }
     },
     {
