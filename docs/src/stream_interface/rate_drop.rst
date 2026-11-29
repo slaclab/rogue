@@ -117,24 +117,9 @@ sparse subset of the traffic.
 Logging
 =======
 
-``RateDrop`` uses Rogue C++ logging with the static logger name
-``pyrogue.stream.RateDrop``.
-
-You can enable that logger before or after constructing the ``RateDrop``.
-Enable it before construction only if you want constructor or earliest
-implementation messages from the object itself:
-
-.. code-block:: python
-
-   import rogue
-   import rogue.interfaces.stream as ris
-
-   rogue.Logging.setFilter('pyrogue.stream.RateDrop', rogue.Logging.Debug)
-   rate = ris.RateDrop(True, 0.1)
-
-``RateDrop`` does not expose a separate runtime ``setDebug(...)`` helper. If
-you want to inspect the thinned stream payload, attach a debug ``Slave``
-downstream and enable ``setDebug(maxBytes, name)`` there.
+``RateDrop`` does not create a Rogue logger or expose a runtime ``setDebug(...)``
+helper. If you want to inspect the thinned stream payload, attach a debug
+``Slave`` downstream and enable ``setDebug(maxBytes, name)`` there.
 
 What To Explore Next
 ====================
