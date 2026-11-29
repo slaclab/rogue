@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:59:47Z",
+  "generated_at": "2026-11-29T16:06:21Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs/variablewrap-get-set-doxygen",
+      "ref_slug": "docs_variablewrap-get-set-doxygen",
+      "latest_url": "/rogue/perf/branches/docs_variablewrap-get-set-doxygen/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/variablewrap-get-set-doxygen",
+          "sha": "eec883e71f420aa800c21d16e58db2c191d77ebd",
+          "short_sha": "eec883e",
+          "published_at": "2026-11-29T16:06:21Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46281356464",
+          "summary_url": "/rogue/perf/branches/docs_variablewrap-get-set-doxygen/history/eec883e71f420aa800c21d16e58db2c191d77ebd.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/variablewrap-get-set-doxygen",
+        "sha": "eec883e71f420aa800c21d16e58db2c191d77ebd",
+        "short_sha": "eec883e",
+        "published_at": "2026-11-29T16:06:21Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46281356464",
+        "summary_url": "/rogue/perf/branches/docs_variablewrap-get-set-doxygen/latest.json"
       }
     },
     {
