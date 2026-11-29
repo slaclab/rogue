@@ -85,7 +85,7 @@ def reverseBits(value: int, bitSize: int) -> int:
 
 def twosComplement(value: int, bitSize: int) -> int:
     """Compute the two's complement of an integer value.
-    For example, if ``value = 0b1010`` and ``bitSize = 4``, then the function will return ``0b0110``.
+    For example, if ``value = 0b1010`` and ``bitSize = 4``, then the function will return ``-6``.
 
     Parameters
     ----------
