@@ -70,8 +70,8 @@ class Emulate : public Slave {
      * is shared across Rogue graph connections or exposed to Python.
      * It returns `std::shared_ptr` ownership compatible with Rogue pointer typedefs.
      *
-     * @param min Minimum transaction size in bytes, or `0` if not a virtual root.
-     * @param max Maximum transaction size in bytes, or `0` if not a virtual root.
+     * @param min Minimum transaction size this emulator can accept, in bytes.
+     * @param max Maximum transaction size this emulator can accept, in bytes.
      * @return Shared pointer to the created emulator.
      */
     static std::shared_ptr<rogue::interfaces::memory::Emulate> create(uint32_t min, uint32_t max);
@@ -88,8 +88,8 @@ class Emulate : public Slave {
      * This constructor is a low-level C++ allocation path.
      * Prefer `create()` when shared ownership or Python exposure is required.
      *
-     * @param min Minimum transaction size in bytes, or `0` if not a virtual root.
-     * @param max Maximum transaction size in bytes, or `0` if not a virtual root.
+     * @param min Minimum transaction size this emulator can accept, in bytes.
+     * @param max Maximum transaction size this emulator can accept, in bytes.
      */
     Emulate(uint32_t min, uint32_t max);
 
