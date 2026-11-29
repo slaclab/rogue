@@ -216,7 +216,13 @@ typedef std::shared_ptr<rogue::interfaces::ZmqClient> ZmqClientPtr;
 class ZmqClientWrap : public rogue::interfaces::ZmqClient, public boost::python::wrapper<rogue::interfaces::ZmqClient> {
   public:
     /**
-     * @brief Constructs wrapper client.
+     * @brief Constructs a ZeroMQ client and connects sockets.
+     *
+     * @details
+     * This is the constructor behind the Python `rogue.interfaces.ZmqClient`
+     * class. It behaves like the `ZmqClient` constructor and additionally lets
+     * Python subclasses override `doUpdate()`.
+     *
      * @param addr Server bind address or host.
      * @param port Base server port.
      * @param doString `true` for string request mode, `false` for binary mode.

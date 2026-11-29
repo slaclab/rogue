@@ -242,10 +242,22 @@ typedef std::shared_ptr<rogue::interfaces::memory::Hub> HubPtr;
 class HubWrap : public rogue::interfaces::memory::Hub, public boost::python::wrapper<rogue::interfaces::memory::Hub> {
   public:
     /**
-     * @brief Constructs a hub wrapper instance.
-     * @param offset Local address offset applied by this hub.
-     * @param min Minimum transaction size for virtual-root mode.
-     * @param max Maximum transaction size for virtual-root mode.
+     * @brief Constructs a Hub with optional virtual-root access constraints.
+     *
+     * @details
+     * This is the constructor behind the Python `rogue.interfaces.memory.Hub`
+     * class. It behaves like the `Hub` constructor and additionally lets Python
+     * subclasses override `doTransaction()`.
+     *
+     * Virtual-root mode is enabled only when both `min` and `max` are non-zero.
+     * When both are zero, the hub behaves as a pass-through for access-limit queries.
+     * Mixed values (only one non-zero) also behave as pass-through.
+     *
+     * @param offset The offset of this Hub device.
+     * @param min Minimum transaction size in virtual-root mode. Use `0` with `max=0`
+     *            to disable virtual-root mode.
+     * @param max Maximum transaction size in virtual-root mode. Use `0` with `min=0`
+     *            to disable virtual-root mode.
      */
     HubWrap(uint64_t offset, uint32_t min, uint32_t max);
 
