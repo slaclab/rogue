@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T05:26:54Z",
+  "generated_at": "2026-11-29T05:28:25Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix/ratedrop-count-comment",
+      "ref_slug": "fix_ratedrop-count-comment",
+      "latest_url": "/rogue/perf/branches/fix_ratedrop-count-comment/latest.json",
+      "history": [
+        {
+          "ref_name": "fix/ratedrop-count-comment",
+          "sha": "0d630dfdbe403a7e9a92e76a82e3f63f1b62e358",
+          "short_sha": "0d630df",
+          "published_at": "2026-11-29T05:28:25Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46228655455",
+          "summary_url": "/rogue/perf/branches/fix_ratedrop-count-comment/history/0d630dfdbe403a7e9a92e76a82e3f63f1b62e358.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix/ratedrop-count-comment",
+        "sha": "0d630dfdbe403a7e9a92e76a82e3f63f1b62e358",
+        "short_sha": "0d630df",
+        "published_at": "2026-11-29T05:28:25Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46228655455",
+        "summary_url": "/rogue/perf/branches/fix_ratedrop-count-comment/latest.json"
       }
     },
     {
