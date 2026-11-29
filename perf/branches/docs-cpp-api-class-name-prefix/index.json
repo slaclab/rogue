@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-cpp-api-class-name-prefix",
+  "ref_slug": "docs-cpp-api-class-name-prefix",
+  "latest_url": "/rogue/perf/branches/docs-cpp-api-class-name-prefix/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-cpp-api-class-name-prefix",
+      "sha": "b8dc806545601762ca7bc51a33bd16b4b1ddcb8e",
+      "short_sha": "b8dc806",
+      "published_at": "2026-11-29T06:17:07Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46232135972",
+      "summary_url": "/rogue/perf/branches/docs-cpp-api-class-name-prefix/history/b8dc806545601762ca7bc51a33bd16b4b1ddcb8e.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-cpp-api-class-name-prefix",
+    "sha": "b8dc806545601762ca7bc51a33bd16b4b1ddcb8e",
+    "short_sha": "b8dc806",
+    "published_at": "2026-11-29T06:17:07Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46232135972",
+    "summary_url": "/rogue/perf/branches/docs-cpp-api-class-name-prefix/latest.json"
+  }
+}
