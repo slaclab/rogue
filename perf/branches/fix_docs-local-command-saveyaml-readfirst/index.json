@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/docs-local-command-saveyaml-readfirst",
+  "ref_slug": "fix_docs-local-command-saveyaml-readfirst",
+  "latest_url": "/rogue/perf/branches/fix_docs-local-command-saveyaml-readfirst/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/docs-local-command-saveyaml-readfirst",
+      "sha": "a620fca0c937d1cc7e64de8145067200f0be65cf",
+      "short_sha": "a620fca",
+      "published_at": "2026-11-29T16:53:59Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46285783962",
+      "summary_url": "/rogue/perf/branches/fix_docs-local-command-saveyaml-readfirst/history/a620fca0c937d1cc7e64de8145067200f0be65cf.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/docs-local-command-saveyaml-readfirst",
+    "sha": "a620fca0c937d1cc7e64de8145067200f0be65cf",
+    "short_sha": "a620fca",
+    "published_at": "2026-11-29T16:53:59Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46285783962",
+    "summary_url": "/rogue/perf/branches/fix_docs-local-command-saveyaml-readfirst/latest.json"
+  }
+}
