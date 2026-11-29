@@ -107,9 +107,6 @@ class Controller {
     /** @brief Stops the internal transmit queue. */
     void stopQueue();
 
-    /** @brief Stops controller processing. */
-    void stop();
-
     /**
      * @brief Returns the next frame for transport transmission.
      * @return Frame ready for transport transmit, or null when none is available.
