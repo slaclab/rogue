@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/packetizer-controller-phantom-stop",
+  "ref_slug": "fix_packetizer-controller-phantom-stop",
+  "latest_url": "/rogue/perf/branches/fix_packetizer-controller-phantom-stop/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/packetizer-controller-phantom-stop",
+      "sha": "68af9b156292c29d328b35d02ecca942b74fbe87",
+      "short_sha": "68af9b1",
+      "published_at": "2026-11-29T16:12:07Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46280790726",
+      "summary_url": "/rogue/perf/branches/fix_packetizer-controller-phantom-stop/history/68af9b156292c29d328b35d02ecca942b74fbe87.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/packetizer-controller-phantom-stop",
+    "sha": "68af9b156292c29d328b35d02ecca942b74fbe87",
+    "short_sha": "68af9b1",
+    "published_at": "2026-11-29T16:12:07Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46280790726",
+    "summary_url": "/rogue/perf/branches/fix_packetizer-controller-phantom-stop/latest.json"
+  }
+}
