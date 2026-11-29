@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-simpleclient-issue-1526",
+  "ref_slug": "docs-simpleclient-issue-1526",
+  "latest_url": "/rogue/perf/branches/docs-simpleclient-issue-1526/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-simpleclient-issue-1526",
+      "sha": "f1def05cbec5b9288a3c82e7d5fea125d4447229",
+      "short_sha": "f1def05",
+      "published_at": "2026-11-29T16:32:17Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46283718862",
+      "summary_url": "/rogue/perf/branches/docs-simpleclient-issue-1526/history/f1def05cbec5b9288a3c82e7d5fea125d4447229.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-simpleclient-issue-1526",
+    "sha": "f1def05cbec5b9288a3c82e7d5fea125d4447229",
+    "short_sha": "f1def05",
+    "published_at": "2026-11-29T16:32:17Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46283718862",
+    "summary_url": "/rogue/perf/branches/docs-simpleclient-issue-1526/latest.json"
+  }
+}
