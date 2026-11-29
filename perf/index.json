@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T06:51:08Z",
+  "generated_at": "2026-11-29T06:56:52Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-zmqclient-timeout-docs",
+      "ref_slug": "fix-zmqclient-timeout-docs",
+      "latest_url": "/rogue/perf/branches/fix-zmqclient-timeout-docs/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-zmqclient-timeout-docs",
+          "sha": "2d768eb5bf88b546a276e250f322521b463e8375",
+          "short_sha": "2d768eb",
+          "published_at": "2026-11-29T06:56:52Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46235239901",
+          "summary_url": "/rogue/perf/branches/fix-zmqclient-timeout-docs/history/2d768eb5bf88b546a276e250f322521b463e8375.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-zmqclient-timeout-docs",
+        "sha": "2d768eb5bf88b546a276e250f322521b463e8375",
+        "short_sha": "2d768eb",
+        "published_at": "2026-11-29T06:56:52Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46235239901",
+        "summary_url": "/rogue/perf/branches/fix-zmqclient-timeout-docs/latest.json"
       }
     },
     {
