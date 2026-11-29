@@ -489,6 +489,20 @@ def extract_class_expression(body: str) -> str:
     raise ValueError("Could not find end of bp::class_ expression")
 
 
+def extract_arg_names(text: str) -> list[str]:
+    """Return the Python argument names declared through ``bp::args``/``bp::arg``.
+
+    A binding with keyword arguments but no docstring, such as
+    ``.def("read", &Frame::readPy, (bp::arg("offset") = 0))``, ends with an
+    argument name as its last string literal. Callers use this list to avoid
+    rendering that name as the docstring.
+    """
+    bp_args_match = re.search(r"bp::args\((.*?)\)", text, re.DOTALL)
+    if bp_args_match:
+        return [normalize_doc(value) for value in extract_string_literals(bp_args_match.group(1))]
+    return [normalize_doc(value) for value in re.findall(r'bp::arg\("([^"]+)"\)', text)]
+
+
 def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> MethodDoc | None:
     args = split_top_level(def_text)
     if not args:
@@ -498,11 +512,7 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
         return None
     name = name_literals[0]
 
-    bp_args_match = re.search(r"bp::args\((.*?)\)", def_text, re.DOTALL)
-    if bp_args_match:
-        arg_names = [normalize_doc(value) for value in extract_string_literals(bp_args_match.group(1))]
-    else:
-        arg_names = [normalize_doc(value) for value in re.findall(r'bp::arg\("([^"]+)"\)', def_text)]
+    arg_names = extract_arg_names(def_text)
 
     actual_target = None
     if len(args) > 1:
@@ -519,7 +529,7 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
                 actual_target = f"{cpp_class}::{name}"
 
     literals = extract_string_literals(def_text)
-    doc = literals[-1] if len(literals) > 1 else ""
+    doc = literals[-1] if len(literals) > 1 and literals[-1] not in arg_names else ""
     cpp_target = actual_target or f"{cpp_class}::{name}"
     return MethodDoc(
         name=name,
@@ -569,7 +579,7 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
     for arg in call_args[1:]:
         if "bp::init" in arg:
             literals = extract_string_literals(arg)
-            if literals:
+            if literals and literals[-1] not in extract_arg_names(arg):
                 ctor_doc = literals[-1]
         elif '"' in arg:
             literals = extract_string_literals(arg)
