@@ -70,7 +70,7 @@ ru::Prbs::Prbs() {
     txLog_      = rogue::Logging::create("prbs.tx");
     txPeriod_   = 0;
 
-    // Init width = 32
+    // Init width = 32 bits
     width_     = 32;
     byteWidth_ = 4;
     minSize_   = 12;
