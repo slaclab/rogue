@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix-prbs-width-comment",
+  "ref_slug": "fix-prbs-width-comment",
+  "latest_url": "/rogue/perf/branches/fix-prbs-width-comment/latest.json",
+  "history": [
+    {
+      "ref_name": "fix-prbs-width-comment",
+      "sha": "623fb623101428fa9d0192dd94890f361a898319",
+      "short_sha": "623fb62",
+      "published_at": "2026-11-29T06:45:25Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46234340942",
+      "summary_url": "/rogue/perf/branches/fix-prbs-width-comment/history/623fb623101428fa9d0192dd94890f361a898319.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix-prbs-width-comment",
+    "sha": "623fb623101428fa9d0192dd94890f361a898319",
+    "short_sha": "623fb62",
+    "published_at": "2026-11-29T06:45:25Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46234340942",
+    "summary_url": "/rogue/perf/branches/fix-prbs-width-comment/latest.json"
+  }
+}
