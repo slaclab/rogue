@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/frameiterator-postfix-doc-return",
+  "ref_slug": "fix_frameiterator-postfix-doc-return",
+  "latest_url": "/rogue/perf/branches/fix_frameiterator-postfix-doc-return/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/frameiterator-postfix-doc-return",
+      "sha": "13deebdc721dfeecf234dd86426b12188779dbfa",
+      "short_sha": "13deebd",
+      "published_at": "2026-11-29T06:51:08Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46234739639",
+      "summary_url": "/rogue/perf/branches/fix_frameiterator-postfix-doc-return/history/13deebdc721dfeecf234dd86426b12188779dbfa.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/frameiterator-postfix-doc-return",
+    "sha": "13deebdc721dfeecf234dd86426b12188779dbfa",
+    "short_sha": "13deebd",
+    "published_at": "2026-11-29T06:51:08Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46234739639",
+    "summary_url": "/rogue/perf/branches/fix_frameiterator-postfix-doc-return/latest.json"
+  }
+}
