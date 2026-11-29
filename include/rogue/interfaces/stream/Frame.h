@@ -217,14 +217,15 @@ class Frame : public rogue::EnableSharedFromThis<rogue::interfaces::stream::Fram
     bool isEmpty();
 
     /**
-     * @brief Returns total raw frame capacity in bytes.
+     * @brief Returns total payload-capable frame capacity in bytes.
      *
      * @details
-     * This function returns the full buffer size.
+     * Sum of the underlying buffer sizes minus their header and tail
+     * reservations.
      *
      * Exposed as `getSize()` in Python.
      *
-     * @return Total raw buffer size of frame in bytes.
+     * @return Total payload-capable frame capacity in bytes.
      */
     uint32_t getSize();
 
