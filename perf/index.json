@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T04:30:48Z",
+  "generated_at": "2026-11-29T04:52:52Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs-build-rdma-core-deps",
+      "ref_slug": "docs-build-rdma-core-deps",
+      "latest_url": "/rogue/perf/branches/docs-build-rdma-core-deps/latest.json",
+      "history": [
+        {
+          "ref_name": "docs-build-rdma-core-deps",
+          "sha": "1ffb13073e308ddf83a5ab24495a3d23183d3306",
+          "short_sha": "1ffb130",
+          "published_at": "2026-11-29T04:52:52Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46226145884",
+          "summary_url": "/rogue/perf/branches/docs-build-rdma-core-deps/history/1ffb13073e308ddf83a5ab24495a3d23183d3306.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs-build-rdma-core-deps",
+        "sha": "1ffb13073e308ddf83a5ab24495a3d23183d3306",
+        "short_sha": "1ffb130",
+        "published_at": "2026-11-29T04:52:52Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46226145884",
+        "summary_url": "/rogue/perf/branches/docs-build-rdma-core-deps/latest.json"
       }
     },
     {
