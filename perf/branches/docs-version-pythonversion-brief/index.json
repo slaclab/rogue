@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-version-pythonversion-brief",
+  "ref_slug": "docs-version-pythonversion-brief",
+  "latest_url": "/rogue/perf/branches/docs-version-pythonversion-brief/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-version-pythonversion-brief",
+      "sha": "c52686adae87ce223d4f85e478ff1f4979741913",
+      "short_sha": "c52686a",
+      "published_at": "2026-11-29T16:13:57Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46282033067",
+      "summary_url": "/rogue/perf/branches/docs-version-pythonversion-brief/history/c52686adae87ce223d4f85e478ff1f4979741913.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-version-pythonversion-brief",
+    "sha": "c52686adae87ce223d4f85e478ff1f4979741913",
+    "short_sha": "c52686a",
+    "published_at": "2026-11-29T16:13:57Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46282033067",
+    "summary_url": "/rogue/perf/branches/docs-version-pythonversion-brief/latest.json"
+  }
+}
