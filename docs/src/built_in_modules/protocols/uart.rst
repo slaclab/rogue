@@ -88,9 +88,12 @@ path, following the pattern ``pyrogue.UartMemory.<device>``.
 
    pr.setLogLevel('pyrogue.UartMemory', 'DEBUG')
 
-The current implementation has several transaction-level debug statements in
-the code commented out, so enabling the logger is most useful when those debug
-calls are active or when additional UART diagnostics are added.
+At ``DEBUG`` level the logger reports each transaction as it is processed:
+the ``w``/``r`` command string sent for every 32-bit word, the completion of
+each word (including the data returned by reads), and a summary line with the
+address and size once the full transaction completes. Transaction failures such
+as timeouts, malformed responses, and non-zero status codes are reported through
+the transaction error path rather than the logger.
 
 Related Topics
 ==============
