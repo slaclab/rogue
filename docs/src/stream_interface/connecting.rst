@@ -123,6 +123,7 @@ C++
    #include "rogue/interfaces/stream/Fifo.h"
    #include "rogue/interfaces/stream/RateDrop.h"
    #include "rogue/utilities/fileio/StreamWriter.h"
+   #include "rogue/utilities/fileio/StreamWriterChannel.h"
 
    namespace rha = rogue::hardware::axi;
    namespace ris = rogue::interfaces::stream;
