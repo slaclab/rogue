@@ -56,7 +56,10 @@ class ZmqClient {
     std::shared_ptr<rogue::Logging> log_;
 
     // Warn/poll period in milliseconds (drives ZMQ_RCVTIMEO). Each time it
-    // trips, the recv loop logs a "still waiting" warning and keeps waiting.
+    // trips, the recv loop accumulates the elapsed wait and keeps waiting. A
+    // warning is logged on the first wake at which a full second has elapsed,
+    // then a "still waiting" warning on the first wake at which at least 30 s
+    // have elapsed since the previous log.
     uint32_t timeout_;
 
     // Absolute wait deadline in milliseconds. Once the accumulated wait reaches
@@ -129,7 +132,9 @@ class ZmqClient {
      *
      * @details
      * The recv loop in `send()` / `sendString()` wakes every `warnTime`
-     * milliseconds; on each wake it logs a "still waiting" warning and keeps
+     * milliseconds. It logs a warning on the first wake at which a full second
+     * of waiting has elapsed, then a "still waiting" warning on the first wake
+     * at which at least 30 s have elapsed since the previous log, and keeps
      * waiting until the accumulated wait reaches `failTime`, at which point it
      * throws `rogue::GeneralError`. `failTime == 0` (default) installs no
      * deadline and retries forever, preserving the historic contract that
