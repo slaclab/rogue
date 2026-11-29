@@ -155,7 +155,7 @@ tree-facing command and the Python logic are defined together.
 
            @self.command(description='Capture the current state to disk', value='')
            def SaveSnapshot(arg):
-               self.saveYaml(name=arg, modes=['RW', 'RO', 'WO'])
+               self.saveYaml(name=arg, readFirst=True, modes=['RW', 'RO', 'WO'])
 
 The decorator form still creates a ``LocalCommand(function=...)`` under the
 hood. Use whichever form reads more clearly in the surrounding code.
