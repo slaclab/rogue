@@ -34,7 +34,7 @@ namespace rocev2 {
 // Increase if you see CQ overruns at high data rates.
 static const uint32_t DefaultRxQueueDepth = 256;
 
-// Maximum transfer unit for a single RDMA WRITE operation.
+// Maximum transfer unit for a single RDMA SEND operation.
 // Must be large enough for the biggest frame your FPGA will send.
 // Default: 9000 bytes (jumbo-frame equivalent).
 static const uint32_t DefaultMaxPayload = 9000;
@@ -50,7 +50,7 @@ class Core {
     std::string  deviceName_;   // e.g. "rxe0" or "mlx5_0"
     uint8_t      ibPort_;       // ibverbs port number (almost always 1)
     uint8_t      gidIndex_;     // GID table index for RoCEv2 (IPv4/IPv6)
-    uint32_t     maxPayload_;   // max bytes per RDMA WRITE
+    uint32_t     maxPayload_;   // max bytes per RDMA SEND
 
     std::shared_ptr<rogue::Logging> log_;
 
