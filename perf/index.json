@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T06:58:57Z",
+  "generated_at": "2026-11-29T15:53:05Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs/emulate-min-max-param-1537",
+      "ref_slug": "docs_emulate-min-max-param-1537",
+      "latest_url": "/rogue/perf/branches/docs_emulate-min-max-param-1537/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/emulate-min-max-param-1537",
+          "sha": "f6c4bf9003c02333af877b705413deba7b4452a4",
+          "short_sha": "f6c4bf9",
+          "published_at": "2026-11-29T15:53:05Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46280117126",
+          "summary_url": "/rogue/perf/branches/docs_emulate-min-max-param-1537/history/f6c4bf9003c02333af877b705413deba7b4452a4.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/emulate-min-max-param-1537",
+        "sha": "f6c4bf9003c02333af877b705413deba7b4452a4",
+        "short_sha": "f6c4bf9",
+        "published_at": "2026-11-29T15:53:05Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46280117126",
+        "summary_url": "/rogue/perf/branches/docs_emulate-min-max-param-1537/latest.json"
       }
     },
     {
