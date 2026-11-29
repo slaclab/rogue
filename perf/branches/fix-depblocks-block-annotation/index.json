@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix-depblocks-block-annotation",
+  "ref_slug": "fix-depblocks-block-annotation",
+  "latest_url": "/rogue/perf/branches/fix-depblocks-block-annotation/latest.json",
+  "history": [
+    {
+      "ref_name": "fix-depblocks-block-annotation",
+      "sha": "0a900bedbbb11841414537fe7c209b781cdadf1b",
+      "short_sha": "0a900be",
+      "published_at": "2026-11-29T23:53:25Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46324872646",
+      "summary_url": "/rogue/perf/branches/fix-depblocks-block-annotation/history/0a900bedbbb11841414537fe7c209b781cdadf1b.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix-depblocks-block-annotation",
+    "sha": "0a900bedbbb11841414537fe7c209b781cdadf1b",
+    "short_sha": "0a900be",
+    "published_at": "2026-11-29T23:53:25Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46324872646",
+    "summary_url": "/rogue/perf/branches/fix-depblocks-block-annotation/latest.json"
+  }
+}
