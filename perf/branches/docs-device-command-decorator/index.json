@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-device-command-decorator",
+  "ref_slug": "docs-device-command-decorator",
+  "latest_url": "/rogue/perf/branches/docs-device-command-decorator/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-device-command-decorator",
+      "sha": "b00e6cb42f970987ff5a89a586d303db6876a61d",
+      "short_sha": "b00e6cb",
+      "published_at": "2026-11-29T16:58:26Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46286013395",
+      "summary_url": "/rogue/perf/branches/docs-device-command-decorator/history/b00e6cb42f970987ff5a89a586d303db6876a61d.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-device-command-decorator",
+    "sha": "b00e6cb42f970987ff5a89a586d303db6876a61d",
+    "short_sha": "b00e6cb",
+    "published_at": "2026-11-29T16:58:26Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46286013395",
+    "summary_url": "/rogue/perf/branches/docs-device-command-decorator/latest.json"
+  }
+}
