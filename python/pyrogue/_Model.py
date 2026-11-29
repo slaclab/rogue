@@ -571,10 +571,6 @@ class Bool(Model):
         -------
         bool
             Python value.
-        Parameters
-        ----------
-        string :
-
         """
         return str.lower(string) == "true"
 
