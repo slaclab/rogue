@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs/remove-stray-device-tree-node",
+  "ref_slug": "docs_remove-stray-device-tree-node",
+  "latest_url": "/rogue/perf/branches/docs_remove-stray-device-tree-node/latest.json",
+  "history": [
+    {
+      "ref_name": "docs/remove-stray-device-tree-node",
+      "sha": "67d0ab7c2d41420ac295330edc0a4cea5cc9c26b",
+      "short_sha": "67d0ab7",
+      "published_at": "2026-11-29T04:30:48Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46224415401",
+      "summary_url": "/rogue/perf/branches/docs_remove-stray-device-tree-node/history/67d0ab7c2d41420ac295330edc0a4cea5cc9c26b.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs/remove-stray-device-tree-node",
+    "sha": "67d0ab7c2d41420ac295330edc0a4cea5cc9c26b",
+    "short_sha": "67d0ab7",
+    "published_at": "2026-11-29T04:30:48Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46224415401",
+    "summary_url": "/rogue/perf/branches/docs_remove-stray-device-tree-node/latest.json"
+  }
+}
