@@ -18,7 +18,7 @@ This C++ class is also exported into Python as ``rogue.protocols.packetizer.Core
 Python API page:
 - :doc:`/api/python/rogue/protocols/packetizer/core`
 
-objects in C++ are referenced by the following shared pointer typedef:
+Core objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::protocols::packetizer::CorePtr
 

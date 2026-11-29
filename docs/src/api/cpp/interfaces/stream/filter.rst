@@ -18,7 +18,7 @@ This C++ class is also exported into Python as ``rogue.interfaces.stream.Filter`
 Python API page:
 - :doc:`/api/python/rogue/interfaces/stream/filter`
 
-objects in C++ are referenced by the following shared pointer typedef:
+Filter objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::interfaces::stream::FilterPtr
 

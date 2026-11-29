@@ -152,7 +152,7 @@ Class Reference
 
       ``stream::Slave`` override. RoCEv2 RX is currently one-directional
       (FPGA-to-host); ``acceptFrame()`` is intentionally a no-op for v1
-      (TX support is tracked in FUT-01).
+      (TX support is not implemented).
 
    .. cpp:function:: static void setup_python()
 
