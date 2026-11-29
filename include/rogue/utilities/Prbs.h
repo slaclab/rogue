@@ -56,7 +56,7 @@ class Prbs : public rogue::interfaces::stream::Slave, public rogue::interfaces::
     // PRBS tap count
     uint32_t tapCnt_;
 
-    // Data width in bytes
+    // Data width in bits
     uint32_t width_;
 
     // Data width in bytes
