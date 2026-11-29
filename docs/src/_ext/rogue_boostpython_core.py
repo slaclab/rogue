@@ -393,7 +393,7 @@ def lookup_method_doc(cpp_target: str, python_name: str = "") -> MethodDoc | Non
         return None
     header_docs = parse_header_docs(header_path)
     target_name = cpp_target.rsplit("::", 1)[-1]
-    return header_docs.method_docs.get(python_name) or header_docs.method_docs.get(target_name)
+    return header_docs.method_docs.get(target_name) or header_docs.method_docs.get(python_name)
 
 
 def normalize_repo_path(file_name: str) -> str | None:
@@ -546,6 +546,14 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
     tmpl_end = find_matching(class_expr, tmpl_start, "<", ">")
     template_parts = split_top_level(class_expr[tmpl_start + 1 : tmpl_end])
 
+    # The first template argument is the class Boost.Python actually
+    # instantiates. It is usually the documented class itself but may be a
+    # Python-overridable wrapper (for example ``rim::VariableWrap``) whose
+    # constructor signature differs from the base class constructor.
+    bound_cpp_name = resolve_name(template_parts[0], aliases) if template_parts else cpp_name
+    if "::" not in bound_cpp_name:
+        bound_cpp_name = f"{cpp_name.rsplit('::', 1)[0]}::{bound_cpp_name}"
+
     bases_cpp: list[str] = []
     for part in template_parts[1:]:
         bases_match = re.search(r"bp::bases<(.*)>", part, re.DOTALL)
@@ -593,8 +601,16 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
     header_docs = parse_header_docs(header_path) if header_path else HeaderDoc({}, {})
     if header_docs.class_docs.get(class_name):
         class_doc = header_docs.class_docs[class_name].description
-    if header_docs.method_docs.get(class_name):
-        ctor_header_doc = header_docs.method_docs[class_name]
+    # Document the constructor Python actually calls (the bound class), then
+    # fall back to the base class constructor and finally to create(). The
+    # C++ cross-reference stays on the public base class because the wrapper
+    # classes are not part of the C++ API pages.
+    ctor_header_doc = None
+    if bound_cpp_name != cpp_name:
+        ctor_header_doc = header_docs.method_docs.get(bound_cpp_name.rsplit("::", 1)[-1])
+    if ctor_header_doc is None:
+        ctor_header_doc = header_docs.method_docs.get(class_name)
+    if ctor_header_doc:
         ctor_doc = ctor_header_doc.description
         ctor_args = list(ctor_header_doc.params.keys()) or ctor_args
         ctor_params = ctor_header_doc.params
@@ -607,9 +623,12 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
         ctor_cpp_role = "func"
     resolved_methods: list[MethodDoc] = []
     for method in methods:
+        # Prefer the C++ member the binding actually targets over the Python
+        # alias: ``.def("error", &Transaction::errorStr)`` must render the
+        # ``errorStr`` comment, not the variadic ``error(const char*, ...)``.
         header_method = (
-            header_docs.method_docs.get(method.name)
-            or header_docs.method_docs.get(method.cpp_target.rsplit("::", 1)[-1])
+            header_docs.method_docs.get(method.cpp_target.rsplit("::", 1)[-1])
+            or header_docs.method_docs.get(method.name)
             or lookup_method_doc(method.cpp_target, method.name)
         )
         if header_method:
