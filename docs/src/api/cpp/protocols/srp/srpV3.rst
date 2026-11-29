@@ -27,7 +27,7 @@ This C++ class is also exported into Python as ``rogue.protocols.srp.SrpV3``.
 Python API page:
 - :doc:`/api/python/rogue/protocols/srp/srpv3`
 
-objects in C++ are referenced by the following shared pointer typedef:
+SrpV3 objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::protocols::srp::SrpV3Ptr
 

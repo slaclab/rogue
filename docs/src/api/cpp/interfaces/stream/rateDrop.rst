@@ -18,7 +18,7 @@ This C++ class is also exported into Python as ``rogue.interfaces.stream.RateDro
 Python API page:
 - :doc:`/api/python/rogue/interfaces/stream/ratedrop`
 
-objects in C++ are referenced by the following shared pointer typedef:
+RateDrop objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::interfaces::stream::RateDropPtr
 

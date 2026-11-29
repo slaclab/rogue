@@ -18,7 +18,7 @@ This C++ class is also exported into Python as ``rogue.interfaces.stream.TcpCore
 Python API page:
 - :doc:`/api/python/rogue/interfaces/stream/tcpcore`
 
-objects in C++ are referenced by the following shared pointer typedef:
+TcpCore objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::interfaces::stream::TcpCorePtr
 

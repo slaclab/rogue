@@ -18,7 +18,7 @@ This C++ class is also exported into Python as ``rogue.interfaces.memory.Block``
 Python API page:
 - :doc:`/api/python/rogue/interfaces/memory/block`
 
-objects in C++ are referenced by the following shared pointer typedef:
+Block objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::interfaces::memory::BlockPtr
 

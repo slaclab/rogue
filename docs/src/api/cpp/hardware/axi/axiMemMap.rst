@@ -15,7 +15,7 @@ This C++ class is also exported into Python as ``rogue.hardware.axi.AxiMemMap``.
 Python API page:
 - :doc:`/api/python/rogue/hardware/axi/aximemmap`
 
-objects in C++ are referenced by the following shared pointer typedef:
+AxiMemMap objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::hardware::axi::AxiMemMapPtr
 
