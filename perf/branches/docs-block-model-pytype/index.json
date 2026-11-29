@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-block-model-pytype",
+  "ref_slug": "docs-block-model-pytype",
+  "latest_url": "/rogue/perf/branches/docs-block-model-pytype/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-block-model-pytype",
+      "sha": "1dc18405c445c358f452beee235d9d1447734fc9",
+      "short_sha": "1dc1840",
+      "published_at": "2026-11-29T16:51:04Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46285482274",
+      "summary_url": "/rogue/perf/branches/docs-block-model-pytype/history/1dc18405c445c358f452beee235d9d1447734fc9.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-block-model-pytype",
+    "sha": "1dc18405c445c358f452beee235d9d1447734fc9",
+    "short_sha": "1dc1840",
+    "published_at": "2026-11-29T16:51:04Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46285482274",
+    "summary_url": "/rogue/perf/branches/docs-block-model-pytype/latest.json"
+  }
+}
