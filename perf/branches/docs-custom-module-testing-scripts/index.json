@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-custom-module-testing-scripts",
+  "ref_slug": "docs-custom-module-testing-scripts",
+  "latest_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-custom-module-testing-scripts",
+      "sha": "34836eec32a90b867d8a81718fc0df0ea7717457",
+      "short_sha": "34836ee",
+      "published_at": "2026-11-29T05:14:18Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46227659737",
+      "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/history/34836eec32a90b867d8a81718fc0df0ea7717457.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-custom-module-testing-scripts",
+    "sha": "34836eec32a90b867d8a81718fc0df0ea7717457",
+    "short_sha": "34836ee",
+    "published_at": "2026-11-29T05:14:18Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46227659737",
+    "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json"
+  }
+}
