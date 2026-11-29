@@ -364,7 +364,7 @@ class EpicsPvHolder(object):
         self._is_writable = var.isCommand or var.mode in ('RW', 'WO')
         # PVA long-name alias (only for hashed PVs).
         # _pv_long is the SharedPV; _long_name is the full PV name used as the PVA channel name.
-        # The SharedPV is registered in EpicsPvServer's single shared StaticProvider/Server,
+        # The SharedPV is registered in EpicsPvServer's single shared DynamicProvider/Server,
         # not here — one server for all long-name aliases avoids per-PV FD exhaustion.
         self._pv_long = None
         self._pva_type = None
@@ -649,7 +649,7 @@ class EpicsPvServer(object):
         self._holders = []
         self._thread = None
         self._started = False  # Track if this instance has been started
-        self._pva_provider = None  # single StaticProvider for all long-name aliases
+        self._pva_provider = None  # single DynamicProvider for all long-name aliases
         self._pva_server = None    # single p4p.server.Server for all long-name aliases
         root.addProtocol(self)
 
@@ -844,7 +844,7 @@ class EpicsPvServer(object):
 
         softioc has no programmatic stop API; the IOC thread is a daemon and
         will exit automatically when the process exits. The shared PVA server
-        and StaticProvider are stopped, and all SharedPVs are closed.
+        and DynamicProvider are stopped, and all SharedPVs are closed.
         """
         if self._pva_server is not None:
             try:
