@@ -117,7 +117,7 @@ class Slave : public rogue::interfaces::stream::Pool,
      * Called during shutdown to stop activity and allow clean process exit.
      * Subclasses should override when they own worker threads or timers.
      *
-     * Exposed as `stop()` in Python.
+     * Exposed as `_stop()` in Python.
      */
     virtual void stop();
 
