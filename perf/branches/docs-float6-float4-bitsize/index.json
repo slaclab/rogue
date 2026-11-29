@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-float6-float4-bitsize",
+  "ref_slug": "docs-float6-float4-bitsize",
+  "latest_url": "/rogue/perf/branches/docs-float6-float4-bitsize/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-float6-float4-bitsize",
+      "sha": "871c6016ea589f2a3bbabc2d0a5257dafa602348",
+      "short_sha": "871c601",
+      "published_at": "2026-11-29T16:46:44Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46285158707",
+      "summary_url": "/rogue/perf/branches/docs-float6-float4-bitsize/history/871c6016ea589f2a3bbabc2d0a5257dafa602348.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-float6-float4-bitsize",
+    "sha": "871c6016ea589f2a3bbabc2d0a5257dafa602348",
+    "short_sha": "871c601",
+    "published_at": "2026-11-29T16:46:44Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46285158707",
+    "summary_url": "/rogue/perf/branches/docs-float6-float4-bitsize/latest.json"
+  }
+}
