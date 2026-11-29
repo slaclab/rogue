@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/twoscomplement-docstring-example",
+  "ref_slug": "fix_twoscomplement-docstring-example",
+  "latest_url": "/rogue/perf/branches/fix_twoscomplement-docstring-example/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/twoscomplement-docstring-example",
+      "sha": "6239b0d1977467f9f058c6d1cd24d8cc4c6b5ea4",
+      "short_sha": "6239b0d",
+      "published_at": "2026-11-29T16:41:06Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46284560014",
+      "summary_url": "/rogue/perf/branches/fix_twoscomplement-docstring-example/history/6239b0d1977467f9f058c6d1cd24d8cc4c6b5ea4.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/twoscomplement-docstring-example",
+    "sha": "6239b0d1977467f9f058c6d1cd24d8cc4c6b5ea4",
+    "short_sha": "6239b0d",
+    "published_at": "2026-11-29T16:41:06Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46284560014",
+    "summary_url": "/rogue/perf/branches/fix_twoscomplement-docstring-example/latest.json"
+  }
+}
