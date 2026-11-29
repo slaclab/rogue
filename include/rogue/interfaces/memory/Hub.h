@@ -181,7 +181,7 @@ class Hub : public Master, public Slave {
      * @details
      * This hub forwards the request to the next-level device.
      *
-     * Not exposed to Python
+     * Exposed as `_blkMinAccess()` to Python.
      * @return Min transaction access size
      */
     uint32_t doMinAccess();
@@ -193,7 +193,7 @@ class Hub : public Master, public Slave {
      * This hub forwards the request to the next-level device. A hub
      * sub-class is allowed to override this method.
      *
-     * Not exposed to Python
+     * Exposed as `_blkMaxAccess()` to Python.
      * @return Max transaction access size
      */
     uint32_t doMaxAccess();
