@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:20:15Z",
+  "generated_at": "2026-11-29T16:25:18Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs/epicsv7-dynamicprovider-comments",
+      "ref_slug": "docs_epicsv7-dynamicprovider-comments",
+      "latest_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/epicsv7-dynamicprovider-comments",
+          "sha": "77875935048a66e75261a6a4197add6c30ef2809",
+          "short_sha": "7787593",
+          "published_at": "2026-11-29T16:25:18Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46283024928",
+          "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/history/77875935048a66e75261a6a4197add6c30ef2809.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/epicsv7-dynamicprovider-comments",
+        "sha": "77875935048a66e75261a6a4197add6c30ef2809",
+        "short_sha": "7787593",
+        "published_at": "2026-11-29T16:25:18Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46283024928",
+        "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/latest.json"
       }
     },
     {
