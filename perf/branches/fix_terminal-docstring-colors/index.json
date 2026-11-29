@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/terminal-docstring-colors",
+  "ref_slug": "fix_terminal-docstring-colors",
+  "latest_url": "/rogue/perf/branches/fix_terminal-docstring-colors/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/terminal-docstring-colors",
+      "sha": "428336a17baf818c96e62be6ec72b2cb2ebe7b23",
+      "short_sha": "428336a",
+      "published_at": "2026-11-29T16:27:38Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46283141659",
+      "summary_url": "/rogue/perf/branches/fix_terminal-docstring-colors/history/428336a17baf818c96e62be6ec72b2cb2ebe7b23.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/terminal-docstring-colors",
+    "sha": "428336a17baf818c96e62be6ec72b2cb2ebe7b23",
+    "short_sha": "428336a",
+    "published_at": "2026-11-29T16:27:38Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46283141659",
+    "summary_url": "/rogue/perf/branches/fix_terminal-docstring-colors/latest.json"
+  }
+}
