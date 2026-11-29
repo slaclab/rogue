@@ -117,7 +117,7 @@ class Version {
     /** @brief Microsecond sleep helper for testing/debug timing. */
     static void usleep(uint32_t useconds);
 
-    /** @brief Returns Python runtime version string. */
+    /** @brief Returns the Rogue version formatted as a Python package version (major.minor.maint[.devN]). */
     static std::string pythonVersion();
 };
 }  // namespace rogue
