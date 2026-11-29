@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T05:14:18Z",
+  "generated_at": "2026-11-29T05:24:09Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-connecting-doc-includes-1551",
+      "ref_slug": "fix-connecting-doc-includes-1551",
+      "latest_url": "/rogue/perf/branches/fix-connecting-doc-includes-1551/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-connecting-doc-includes-1551",
+          "sha": "c02bd1ed29f1ed8bd96a4cf36cad8814b9488fdf",
+          "short_sha": "c02bd1e",
+          "published_at": "2026-11-29T05:24:09Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46228383451",
+          "summary_url": "/rogue/perf/branches/fix-connecting-doc-includes-1551/history/c02bd1ed29f1ed8bd96a4cf36cad8814b9488fdf.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-connecting-doc-includes-1551",
+        "sha": "c02bd1ed29f1ed8bd96a4cf36cad8814b9488fdf",
+        "short_sha": "c02bd1e",
+        "published_at": "2026-11-29T05:24:09Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46228383451",
+        "summary_url": "/rogue/perf/branches/fix-connecting-doc-includes-1551/latest.json"
       }
     },
     {
