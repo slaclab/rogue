@@ -18,6 +18,10 @@
 #define __ROGUE_HELPERS_H__
 #include "rogue/Directives.h"
 
+#include <sys/time.h>
+
+#include <cstdlib>
+
 // Connect stream
 /** @brief Connect a stream master to a downstream stream slave. */
 #define rogueStreamConnect(src, dst) src->addSlave(dst);
