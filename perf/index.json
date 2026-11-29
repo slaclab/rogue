@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T06:56:52Z",
+  "generated_at": "2026-11-29T06:58:57Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs/frame-getsize-doxygen-1539",
+      "ref_slug": "docs_frame-getsize-doxygen-1539",
+      "latest_url": "/rogue/perf/branches/docs_frame-getsize-doxygen-1539/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/frame-getsize-doxygen-1539",
+          "sha": "fb532a750b9172ae2ed5adf5ad61757f40d43e9e",
+          "short_sha": "fb532a7",
+          "published_at": "2026-11-29T06:58:57Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46235336126",
+          "summary_url": "/rogue/perf/branches/docs_frame-getsize-doxygen-1539/history/fb532a750b9172ae2ed5adf5ad61757f40d43e9e.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/frame-getsize-doxygen-1539",
+        "sha": "fb532a750b9172ae2ed5adf5ad61757f40d43e9e",
+        "short_sha": "fb532a7",
+        "published_at": "2026-11-29T06:58:57Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46235336126",
+        "summary_url": "/rogue/perf/branches/docs_frame-getsize-doxygen-1539/latest.json"
       }
     },
     {
