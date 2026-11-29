@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-stream-variable-page",
+  "ref_slug": "docs-stream-variable-page",
+  "latest_url": "/rogue/perf/branches/docs-stream-variable-page/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-stream-variable-page",
+      "sha": "504b462d8a172e9a8b7958508b4f801cbad52642",
+      "short_sha": "504b462",
+      "published_at": "2026-11-29T06:25:37Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46232834017",
+      "summary_url": "/rogue/perf/branches/docs-stream-variable-page/history/504b462d8a172e9a8b7958508b4f801cbad52642.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-stream-variable-page",
+    "sha": "504b462d8a172e9a8b7958508b4f801cbad52642",
+    "short_sha": "504b462",
+    "published_at": "2026-11-29T06:25:37Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46232834017",
+    "summary_url": "/rogue/perf/branches/docs-stream-variable-page/latest.json"
+  }
+}
