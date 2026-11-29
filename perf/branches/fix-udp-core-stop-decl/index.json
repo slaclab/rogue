@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix-udp-core-stop-decl",
+  "ref_slug": "fix-udp-core-stop-decl",
+  "latest_url": "/rogue/perf/branches/fix-udp-core-stop-decl/latest.json",
+  "history": [
+    {
+      "ref_name": "fix-udp-core-stop-decl",
+      "sha": "02403c13cbddc2b7600ba79a36aa36237e546796",
+      "short_sha": "02403c1",
+      "published_at": "2026-11-29T15:59:47Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46280781806",
+      "summary_url": "/rogue/perf/branches/fix-udp-core-stop-decl/history/02403c13cbddc2b7600ba79a36aa36237e546796.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix-udp-core-stop-decl",
+    "sha": "02403c13cbddc2b7600ba79a36aa36237e546796",
+    "short_sha": "02403c1",
+    "published_at": "2026-11-29T15:59:47Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46280781806",
+    "summary_url": "/rogue/perf/branches/fix-udp-core-stop-decl/latest.json"
+  }
+}
