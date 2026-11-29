@@ -25,6 +25,12 @@ The following packages are required to build the Rogue library:
 * Boost >= 1.58
 * Python3 >= 3.9
 * Bz2
+* libibverbs (rdma-core)
+
+RoCEv2 support is enabled by default on Linux and requires the ``libibverbs``
+headers and library from ``rdma-core``. CMake fails at configure time when they
+are missing. If you do not need RoCEv2, install without ``rdma-core`` and pass
+``-DNO_ROCEV2=ON`` to ``cmake`` in the install steps below.
 
 Package Manager Install
 -----------------------
@@ -38,6 +44,7 @@ Debian-based systems (Ubuntu 22.04 or later)
    $ sudo apt install python3
    $ sudo apt install libboost-all-dev
    $ sudo apt install libbz2-dev
+   $ sudo apt install libibverbs-dev rdma-core
    $ sudo apt install python3-pip
    $ sudo apt install git
    $ sudo apt install libzmq3-dev
@@ -54,6 +61,7 @@ RHEL-based systems (E.g. Rocky 9)
    $ sudo dnf install -y boost-devel
    $ sudo dnf install -y boost-python3-devel
    $ sudo dnf install -y bzip2-devel
+   $ sudo dnf install -y rdma-core-devel
    $ sudo dnf install -y python3-pip
    $ sudo dnf install -y git
    $ sudo dnf install -y zeromq-devel
@@ -70,6 +78,7 @@ Arch Linux
    $ pacman -S python3
    $ pacman -S boost
    $ pacman -S bzip2
+   $ pacman -S rdma-core
    $ pacman -S python-pip
    $ pacman -S git
    $ pacman -S zeromq
