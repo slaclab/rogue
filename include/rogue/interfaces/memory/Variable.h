@@ -1142,9 +1142,11 @@ class VariableWrap : public rogue::interfaces::memory::Variable,
      * @brief Sets value from RemoteVariable.
      *
      * @details
-     * Set the internal shadow memory with the requested variable value
+     * Converts the Python value to shadow memory using the setter selected by
+     * the variable's model. The call is a no-op when no setter is configured
+     * or when the owning block is in Python transaction mode.
      *
-     * Exposed as set() method to Python
+     * Exposed as `_set()` in Python.
      *
      * @param value Variable value.
      * @param index Index of value, -1 to set full list.
@@ -1155,9 +1157,11 @@ class VariableWrap : public rogue::interfaces::memory::Variable,
      * @brief Gets value from RemoteVariable.
      *
      * @details
-     * Copy the shadow memory value into the passed byte array.
+     * Converts the shadow memory value to a Python object using the getter
+     * selected by the variable's model and returns it. Returns None when no
+     * getter is configured.
      *
-     * Exposed as get() method to Python
+     * Exposed as `_get()` in Python.
      *
      * @param index Index of value, -1 to get full list.
      * @return Python object containing the requested value.
