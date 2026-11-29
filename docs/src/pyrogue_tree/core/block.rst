@@ -333,7 +333,7 @@ in a ``RemoteVariable``.
    import rogue.interfaces.memory as rim
 
    class MyUInt(pr.Model):
-       ptype = int
+       pytype = int
        defaultdisp = '{:#x}'
        modelId = rim.PyFunc
 
