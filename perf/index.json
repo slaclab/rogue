@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T06:25:37Z",
+  "generated_at": "2026-11-29T06:36:25Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-docs-py-wrapper-doxygen",
+      "ref_slug": "fix-docs-py-wrapper-doxygen",
+      "latest_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-docs-py-wrapper-doxygen",
+          "sha": "e86a2af3106858605543fa76d73ef95e36ad8233",
+          "short_sha": "e86a2af",
+          "published_at": "2026-11-29T06:36:25Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46233589511",
+          "summary_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/history/e86a2af3106858605543fa76d73ef95e36ad8233.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-docs-py-wrapper-doxygen",
+        "sha": "e86a2af3106858605543fa76d73ef95e36ad8233",
+        "short_sha": "e86a2af",
+        "published_at": "2026-11-29T06:36:25Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46233589511",
+        "summary_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/latest.json"
       }
     },
     {
