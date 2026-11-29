@@ -46,18 +46,22 @@ The helper form is useful when code style or readability favors explicit calls.
 C++
 ---
 
+The operator syntax is intended for Python. The C++ ``operator>>`` and
+``operator<<`` only accept an lvalue of exactly ``std::shared_ptr<Slave>`` or
+``std::shared_ptr<Master>`` and cannot be chained, so use the
+``rogueBusConnect`` macro from ``rogue/Helpers.h`` (which expands to a
+``setSlave()`` call) instead:
+
 .. code-block:: cpp
 
    #include "rogue/Helpers.h"
 
    // Build a tree with two upstream Masters feeding two Hubs and then a
    // protocol-facing Slave.
-   *(*masterA >> hubA) >> srp;
-   *(*srp << hubB) << masterB;
-
-   // Equivalent helper style
    rogueBusConnect(masterA, hubA);
    rogueBusConnect(hubA, srp);
+   rogueBusConnect(masterB, hubB);
+   rogueBusConnect(hubB, srp);
 
 Addressing Model
 ================

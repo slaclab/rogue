@@ -116,7 +116,11 @@ C++ Example
    #include <rogue/protocols/udp/Server.h>
    #include <rogue/protocols/rssi/Client.h>
    #include <rogue/protocols/rssi/Server.h>
+   #include <rogue/protocols/rssi/Transport.h>
+   #include <rogue/protocols/rssi/Application.h>
    #include <rogue/protocols/packetizer/CoreV2.h>
+   #include <rogue/protocols/packetizer/Transport.h>
+   #include <rogue/Helpers.h>
 
    namespace rpu  = rogue::protocols::udp;
    namespace rpr  = rogue::protocols::rssi;
@@ -131,10 +135,10 @@ C++ Example
    auto sPack = rpp::CoreV2::create(true, true, true);
    auto cPack = rpp::CoreV2::create(true, true, true);
 
-   client == cRssi->transport();
-   cRssi->application() == cPack->transport();
-   serv == sRssi->transport();
-   sRssi->application() == sPack->transport();
+   rogueStreamConnectBiDir(client, cRssi->transport());
+   rogueStreamConnectBiDir(cRssi->application(), cPack->transport());
+   rogueStreamConnectBiDir(serv, sRssi->transport());
+   rogueStreamConnectBiDir(sRssi->application(), sPack->transport());
 
 Logging
 =======

@@ -139,6 +139,7 @@ PyRogue ``Root``:
 
    #include <rogue/hardware/axi/AxiStreamDma.h>
    #include <rogue/protocols/xilinx/Xvc.h>
+   #include <rogue/Helpers.h>
 
    namespace rha = rogue::hardware::axi;
    namespace rpx = rogue::protocols::xilinx;
@@ -151,7 +152,7 @@ PyRogue ``Root``:
        auto xvc = rpx::Xvc::create(2542);
 
        // Connect the stream transport to the XVC bridge in both directions.
-       *jtagStream == xvc;
+       rogueStreamConnectBiDir(jtagStream, xvc);
 
        // Standalone lifecycle control in C++.
        xvc->start();

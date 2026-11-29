@@ -55,6 +55,7 @@ C++ Example
    #include <rogue/utilities/fileio/StreamReader.h>
    #include <rogue/utilities/Prbs.h>
    #include <rogue/utilities/StreamUnZip.h>
+   #include <rogue/Helpers.h>
 
    namespace ru  = rogue::utilities;
    namespace ruf = rogue::utilities::fileio;
@@ -66,7 +67,8 @@ C++ Example
        auto prbs   = ru::Prbs::create();
 
        // Pipeline: file replay -> decompressor -> PRBS checker.
-       *reader >> decomp >> prbs;
+       rogueStreamConnect(reader, decomp);
+       rogueStreamConnect(decomp, prbs);
 
        // Run replay and wait for completion.
        reader->open("myFile.dat.1");

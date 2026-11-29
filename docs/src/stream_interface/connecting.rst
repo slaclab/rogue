@@ -50,16 +50,14 @@ Equivalent helper functions are also available:
 C++ Usage
 ---------
 
-In C++, operator syntax works the same way, but chained expressions require
-pointer dereferencing and can become harder to read.
+The operator syntax is intended for Python. The C++ classes do declare
+``operator>>``, ``operator<<`` and ``operator==``, but they only accept an
+lvalue of exactly ``std::shared_ptr<Slave>`` or ``std::shared_ptr<Master>`` and
+cannot be chained, so forms such as ``*src >> fifo`` (a ``std::shared_ptr<Fifo>``)
+or ``*rate >> writer->getChannel(0)`` (a temporary) do not compile.
 
-.. code-block:: cpp
-
-   *(*(*src >> fifo) >> rate) >> writer->getChannel(0);
-   *epA == epB;
-
-For readability, many users prefer helper macros from
-``#include "rogue/Helpers.h"``:
+In C++, connect streams with the helper macros from
+``#include "rogue/Helpers.h"``, which expand to ``addSlave()`` calls:
 
 .. code-block:: cpp
 
@@ -123,6 +121,7 @@ C++
    #include "rogue/interfaces/stream/Fifo.h"
    #include "rogue/interfaces/stream/RateDrop.h"
    #include "rogue/utilities/fileio/StreamWriter.h"
+   #include "rogue/utilities/fileio/StreamWriterChannel.h"
 
    namespace rha = rogue::hardware::axi;
    namespace ris = rogue::interfaces::stream;
@@ -143,10 +142,6 @@ C++
       rogueStreamConnect(fifo, rate);
       rogueStreamConnect(rate, writer->getChannel(1));
       rogueStreamConnect(dma, debug);
-
-      // Equivalent operator-style form:
-      // *(*(*dma >> fifo) >> rate) >> writer->getChannel(1);
-      // *dma >> debug;
 
       return 0;
    }
@@ -193,8 +188,7 @@ C++
       auto dma = rha::AxiStreamDma::create("/dev/datadev_0", 1, true);
       auto net = ris::TcpClient::create("192.168.1.10", 8000);
 
-      *dma == net;
-      // or: rogueStreamConnectBiDir(dma, net);
+      rogueStreamConnectBiDir(dma, net);
       return 0;
    }
 

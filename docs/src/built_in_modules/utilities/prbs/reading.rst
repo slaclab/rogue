@@ -98,6 +98,7 @@ C++ PRBS Receiver Example
 
    #include <rogue/utilities/fileio/StreamReader.h>
    #include <rogue/utilities/Prbs.h>
+   #include <rogue/Helpers.h>
 
    namespace ru  = rogue::utilities;
    namespace ruf = rogue::utilities::fileio;
@@ -107,7 +108,7 @@ C++ PRBS Receiver Example
    auto prbs  = ru::Prbs::create();
 
    // Feed replayed stream into checker.
-   *prbs << fread;
+   rogueStreamConnect(fread, prbs);
 
    // Replay full split-file sequence and wait for completion.
    fread->open("myFile.dat.1");

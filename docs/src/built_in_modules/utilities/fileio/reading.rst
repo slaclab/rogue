@@ -134,6 +134,7 @@ C++ StreamReader Example
 .. code-block:: cpp
 
    #include <rogue/utilities/fileio/StreamReader.h>
+   #include <rogue/Helpers.h>
 
    namespace ruf = rogue::utilities::fileio;
 
@@ -141,7 +142,7 @@ C++ StreamReader Example
    auto fread = ruf::StreamReader::create();
 
    // Connect reader output to an existing stream slave.
-   fread >> receiver;
+   rogueStreamConnect(fread, receiver);
 
    // Open split-file sequence and wait for completion.
    fread->open("myFile.dat.1");
