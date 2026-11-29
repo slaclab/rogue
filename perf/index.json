@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T05:00:41Z",
+  "generated_at": "2026-11-29T05:08:47Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-gpib-docs-extra-attr-key",
+      "ref_slug": "fix-gpib-docs-extra-attr-key",
+      "latest_url": "/rogue/perf/branches/fix-gpib-docs-extra-attr-key/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-gpib-docs-extra-attr-key",
+          "sha": "80b20b436258d80a8e84b3ad1edbcb62e28afb7f",
+          "short_sha": "80b20b4",
+          "published_at": "2026-11-29T05:08:47Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46227231468",
+          "summary_url": "/rogue/perf/branches/fix-gpib-docs-extra-attr-key/history/80b20b436258d80a8e84b3ad1edbcb62e28afb7f.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-gpib-docs-extra-attr-key",
+        "sha": "80b20b436258d80a8e84b3ad1edbcb62e28afb7f",
+        "short_sha": "80b20b4",
+        "published_at": "2026-11-29T05:08:47Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46227231468",
+        "summary_url": "/rogue/perf/branches/fix-gpib-docs-extra-attr-key/latest.json"
       }
     },
     {
