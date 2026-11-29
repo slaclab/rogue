@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs/bool-fromstring-docstring",
+  "ref_slug": "docs_bool-fromstring-docstring",
+  "latest_url": "/rogue/perf/branches/docs_bool-fromstring-docstring/latest.json",
+  "history": [
+    {
+      "ref_name": "docs/bool-fromstring-docstring",
+      "sha": "53ec30600bd65cdb1c580024f3eefcf131234cac",
+      "short_sha": "53ec306",
+      "published_at": "2026-11-29T16:20:15Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46282627677",
+      "summary_url": "/rogue/perf/branches/docs_bool-fromstring-docstring/history/53ec30600bd65cdb1c580024f3eefcf131234cac.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs/bool-fromstring-docstring",
+    "sha": "53ec30600bd65cdb1c580024f3eefcf131234cac",
+    "short_sha": "53ec306",
+    "published_at": "2026-11-29T16:20:15Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46282627677",
+    "summary_url": "/rogue/perf/branches/docs_bool-fromstring-docstring/latest.json"
+  }
+}
