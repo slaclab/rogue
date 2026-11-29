@@ -107,12 +107,15 @@ C++ Example
 .. code-block:: cpp
 
    #include <rogue/protocols/rssi/Server.h>
+   #include <rogue/protocols/rssi/Transport.h>
+   #include <rogue/protocols/rssi/Application.h>
+   #include <rogue/Helpers.h>
 
    namespace rpr = rogue::protocols::rssi;
 
    auto rssi = rpr::Server::create(segSize);
-   lower_link == rssi->transport();
-   rssi->application() == upper_layer;
+   rogueStreamConnectBiDir(lower_link, rssi->transport());
+   rogueStreamConnectBiDir(rssi->application(), upper_layer);
    rssi->start();
 
 Related Topics
