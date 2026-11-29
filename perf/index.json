@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:15:27Z",
+  "generated_at": "2026-11-29T16:18:38Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs-variable-shiftoffsetdown-units",
+      "ref_slug": "docs-variable-shiftoffsetdown-units",
+      "latest_url": "/rogue/perf/branches/docs-variable-shiftoffsetdown-units/latest.json",
+      "history": [
+        {
+          "ref_name": "docs-variable-shiftoffsetdown-units",
+          "sha": "0d949008886336da6b953171f260fb487e1e225b",
+          "short_sha": "0d94900",
+          "published_at": "2026-11-29T16:18:38Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46282440342",
+          "summary_url": "/rogue/perf/branches/docs-variable-shiftoffsetdown-units/history/0d949008886336da6b953171f260fb487e1e225b.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs-variable-shiftoffsetdown-units",
+        "sha": "0d949008886336da6b953171f260fb487e1e225b",
+        "short_sha": "0d94900",
+        "published_at": "2026-11-29T16:18:38Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46282440342",
+        "summary_url": "/rogue/perf/branches/docs-variable-shiftoffsetdown-units/latest.json"
       }
     },
     {
