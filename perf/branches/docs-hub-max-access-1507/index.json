@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-hub-max-access-1507",
+  "ref_slug": "docs-hub-max-access-1507",
+  "latest_url": "/rogue/perf/branches/docs-hub-max-access-1507/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-hub-max-access-1507",
+      "sha": "10591ddc85ce8ff2333b4d8d997ee9119995d2cb",
+      "short_sha": "10591dd",
+      "published_at": "2026-11-30T00:31:38Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46328598919",
+      "summary_url": "/rogue/perf/branches/docs-hub-max-access-1507/history/10591ddc85ce8ff2333b4d8d997ee9119995d2cb.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-hub-max-access-1507",
+    "sha": "10591ddc85ce8ff2333b4d8d997ee9119995d2cb",
+    "short_sha": "10591dd",
+    "published_at": "2026-11-30T00:31:38Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46328598919",
+    "summary_url": "/rogue/perf/branches/docs-hub-max-access-1507/latest.json"
+  }
+}
