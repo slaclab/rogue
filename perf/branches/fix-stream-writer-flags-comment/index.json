@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix-stream-writer-flags-comment",
+  "ref_slug": "fix-stream-writer-flags-comment",
+  "latest_url": "/rogue/perf/branches/fix-stream-writer-flags-comment/latest.json",
+  "history": [
+    {
+      "ref_name": "fix-stream-writer-flags-comment",
+      "sha": "a8e5b87121a1b9e22494f9cc851e66aad82b6f73",
+      "short_sha": "a8e5b87",
+      "published_at": "2026-11-30T00:23:04Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46327771819",
+      "summary_url": "/rogue/perf/branches/fix-stream-writer-flags-comment/history/a8e5b87121a1b9e22494f9cc851e66aad82b6f73.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix-stream-writer-flags-comment",
+    "sha": "a8e5b87121a1b9e22494f9cc851e66aad82b6f73",
+    "short_sha": "a8e5b87",
+    "published_at": "2026-11-30T00:23:04Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46327771819",
+    "summary_url": "/rogue/perf/branches/fix-stream-writer-flags-comment/latest.json"
+  }
+}
