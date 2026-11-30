@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:10:37Z",
+  "generated_at": "2026-11-30T00:16:18Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-process-error-message-1511",
+      "ref_slug": "fix-process-error-message-1511",
+      "latest_url": "/rogue/perf/branches/fix-process-error-message-1511/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-process-error-message-1511",
+          "sha": "4bcc06e6d79840f843d0f8d94f25a10d4faa7ea1",
+          "short_sha": "4bcc06e",
+          "published_at": "2026-11-30T00:16:18Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46327095721",
+          "summary_url": "/rogue/perf/branches/fix-process-error-message-1511/history/4bcc06e6d79840f843d0f8d94f25a10d4faa7ea1.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-process-error-message-1511",
+        "sha": "4bcc06e6d79840f843d0f8d94f25a10d4faa7ea1",
+        "short_sha": "4bcc06e",
+        "published_at": "2026-11-30T00:16:18Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46327095721",
+        "summary_url": "/rogue/perf/branches/fix-process-error-message-1511/latest.json"
       }
     },
     {
