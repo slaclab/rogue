@@ -280,12 +280,12 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
 
     /**
      * @brief Sets local connection retry period.
-     * @param val Retry period in microseconds.
+     * @param val Retry period in milliseconds (RSSI timeout units, see TimeoutUnit).
      */
     void setLocTryPeriod(uint32_t val);
     /**
      * @brief Gets local connection retry period.
-     * @return Retry period in microseconds.
+     * @return Retry period in milliseconds (RSSI timeout units, see TimeoutUnit).
      */
     uint32_t getLocTryPeriod();
 

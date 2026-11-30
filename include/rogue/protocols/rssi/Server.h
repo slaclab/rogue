@@ -145,9 +145,9 @@ class Server {
      */
     uint32_t getRemBusyCnt();
 
-    /** @brief Sets the local connection retry period in microseconds. */
+    /** @brief Sets the local connection retry period in milliseconds (RSSI timeout units, see TimeoutUnit). */
     void setLocTryPeriod(uint32_t val);
-    /** @brief Returns the local connection retry period in microseconds. */
+    /** @brief Returns the local connection retry period in milliseconds (RSSI timeout units, see TimeoutUnit). */
     uint32_t getLocTryPeriod();
 
     /** @brief Sets the local maximum outstanding-buffer count. */
