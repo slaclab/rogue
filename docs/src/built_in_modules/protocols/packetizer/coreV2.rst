@@ -113,8 +113,25 @@ C++ Example
 Threading And Lifecycle
 =======================
 
-``CoreV2`` does not start its own worker thread. Packetizer lifecycle still
-belongs to the lower transport layer attached to ``transport()``.
+``CoreV2`` starts its own worker threads:
+
+- Constructing ``CoreV2`` starts the transport TX thread (``PackTrans``). It
+  drains outbound packets from the controller and forwards them through
+  ``transport()``.
+- The first call to ``application(dest)`` for a given destination creates the
+  ``Application`` endpoint and starts one application TX thread (``PackApp``)
+  for that destination. Repeated calls with the same ``dest`` return the
+  existing endpoint without starting another thread.
+
+Inbound frames on both sides are handled synchronously in the caller context
+of the surrounding stream graph.
+
+The ``CoreV2`` destructor stops and joins the transport TX thread before
+releasing the controller and application endpoints. Each ``Application`` joins
+its own TX thread when that object is destroyed, which can be later than the
+``CoreV2`` if an external ``shared_ptr`` still holds the endpoint. Lifecycle of
+the lower transport layer attached to ``transport()`` still belongs to that
+layer.
 
 Compatibility Notes
 ===================
