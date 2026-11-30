@@ -196,7 +196,7 @@ def test_process_error_path_sets_message(wait_until):
         root.Proc.raise_error = True
         root.Proc.Start()
         assert wait_until(lambda: root.Proc.Running.value() is False)
-        assert root.Proc.Message.value() == "Stopped after error!"
+        assert root.Proc.Message.value() == "Error: process failed"
 
 
 def test_process_call_sets_argument_and_progress_helpers():
