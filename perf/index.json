@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:16:18Z",
+  "generated_at": "2026-11-30T00:16:53Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "ESROGUE-1510-process-progress-units",
+      "ref_slug": "ESROGUE-1510-process-progress-units",
+      "latest_url": "/rogue/perf/branches/ESROGUE-1510-process-progress-units/latest.json",
+      "history": [
+        {
+          "ref_name": "ESROGUE-1510-process-progress-units",
+          "sha": "95a2f083e86d40769cdfa8f29cdf36f4de60db37",
+          "short_sha": "95a2f08",
+          "published_at": "2026-11-30T00:16:53Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46327101023",
+          "summary_url": "/rogue/perf/branches/ESROGUE-1510-process-progress-units/history/95a2f083e86d40769cdfa8f29cdf36f4de60db37.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "ESROGUE-1510-process-progress-units",
+        "sha": "95a2f083e86d40769cdfa8f29cdf36f4de60db37",
+        "short_sha": "95a2f08",
+        "published_at": "2026-11-30T00:16:53Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46327101023",
+        "summary_url": "/rogue/perf/branches/ESROGUE-1510-process-progress-units/latest.json"
       }
     },
     {
