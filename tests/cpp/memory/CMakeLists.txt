@@ -61,3 +61,16 @@ if (NOT NO_PYTHON)
       TIMEOUT 30
    )
 endif()
+
+# Compiles the C++ Hub example that docs/src/memory_interface/hub.rst
+# literalincludes, so the published snippet cannot drift from the API.
+rogue_add_cpp_test(rogue-cpp-memory-docs-hub-example
+   SOURCES
+      test_docs_hub_example.cpp
+   LABELS
+      cpp-core
+      no-python
+)
+target_include_directories(rogue-cpp-memory-docs-hub-example PRIVATE
+   ${PROJECT_SOURCE_DIR}/docs/src/memory_interface
+)
