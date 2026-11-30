@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T23:53:25Z",
+  "generated_at": "2026-11-30T00:01:19Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix/docs-virtual-client-examples",
+      "ref_slug": "fix_docs-virtual-client-examples",
+      "latest_url": "/rogue/perf/branches/fix_docs-virtual-client-examples/latest.json",
+      "history": [
+        {
+          "ref_name": "fix/docs-virtual-client-examples",
+          "sha": "f7be5ef437540bb99a9bdb1601beff5b8172fddf",
+          "short_sha": "f7be5ef",
+          "published_at": "2026-11-30T00:01:19Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46325794268",
+          "summary_url": "/rogue/perf/branches/fix_docs-virtual-client-examples/history/f7be5ef437540bb99a9bdb1601beff5b8172fddf.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix/docs-virtual-client-examples",
+        "sha": "f7be5ef437540bb99a9bdb1601beff5b8172fddf",
+        "short_sha": "f7be5ef",
+        "published_at": "2026-11-30T00:01:19Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46325794268",
+        "summary_url": "/rogue/perf/branches/fix_docs-virtual-client-examples/latest.json"
       }
     },
     {
