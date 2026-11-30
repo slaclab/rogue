@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:42:35Z",
+  "generated_at": "2026-11-30T00:45:58Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs-packetizer-threading-1504",
+      "ref_slug": "docs-packetizer-threading-1504",
+      "latest_url": "/rogue/perf/branches/docs-packetizer-threading-1504/latest.json",
+      "history": [
+        {
+          "ref_name": "docs-packetizer-threading-1504",
+          "sha": "2ac2ffb91b31db5adf7769f19862a7989e1c3036",
+          "short_sha": "2ac2ffb",
+          "published_at": "2026-11-30T00:45:58Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46330012260",
+          "summary_url": "/rogue/perf/branches/docs-packetizer-threading-1504/history/2ac2ffb91b31db5adf7769f19862a7989e1c3036.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs-packetizer-threading-1504",
+        "sha": "2ac2ffb91b31db5adf7769f19862a7989e1c3036",
+        "short_sha": "2ac2ffb",
+        "published_at": "2026-11-30T00:45:58Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46330012260",
+        "summary_url": "/rogue/perf/branches/docs-packetizer-threading-1504/latest.json"
       }
     },
     {
