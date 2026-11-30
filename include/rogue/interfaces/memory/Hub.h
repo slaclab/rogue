@@ -190,8 +190,10 @@ class Hub : public Master, public Slave {
      * @brief Services `getMaxAccess` request from an attached master.
      *
      * @details
-     * This hub forwards the request to the next-level device. A hub
-     * sub-class is allowed to override this method.
+     * In pass-through mode this hub reports an unlimited maximum
+     * (0xFFFFFFFF) because `doTransaction()` splits oversized
+     * transactions. In virtual-root mode it returns the local maximum.
+     * A hub sub-class is allowed to override this method.
      *
      * Not exposed to Python
      * @return Max transaction access size
