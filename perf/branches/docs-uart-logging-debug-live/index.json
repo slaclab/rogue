@@ -1,0 +1,23 @@
+{
+  "ref_name": "docs-uart-logging-debug-live",
+  "ref_slug": "docs-uart-logging-debug-live",
+  "latest_url": "/rogue/perf/branches/docs-uart-logging-debug-live/latest.json",
+  "history": [
+    {
+      "ref_name": "docs-uart-logging-debug-live",
+      "sha": "85ed97bd5c0063dc4f5bf56bd8a47feec64da453",
+      "short_sha": "85ed97b",
+      "published_at": "2026-11-30T00:02:04Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46325685765",
+      "summary_url": "/rogue/perf/branches/docs-uart-logging-debug-live/history/85ed97bd5c0063dc4f5bf56bd8a47feec64da453.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "docs-uart-logging-debug-live",
+    "sha": "85ed97bd5c0063dc4f5bf56bd8a47feec64da453",
+    "short_sha": "85ed97b",
+    "published_at": "2026-11-30T00:02:04Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46325685765",
+    "summary_url": "/rogue/perf/branches/docs-uart-logging-debug-live/latest.json"
+  }
+}
