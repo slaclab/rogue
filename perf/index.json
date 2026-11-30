@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T01:23:26Z",
+  "generated_at": "2026-11-30T01:36:03Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,45 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-rssi-send-order",
+      "ref_slug": "fix-rssi-send-order",
+      "latest_url": "/rogue/perf/branches/fix-rssi-send-order/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-rssi-send-order",
+          "sha": "cb32b3eda6959d99752530ee28ed606e5386f867",
+          "short_sha": "cb32b3e",
+          "published_at": "2026-11-30T01:36:03Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46334890246",
+          "summary_url": "/rogue/perf/branches/fix-rssi-send-order/history/cb32b3eda6959d99752530ee28ed606e5386f867.json"
+        },
+        {
+          "ref_name": "fix-rssi-send-order",
+          "sha": "5e37e2f44ca08d788fb5e9c2e3839703b6e73130",
+          "short_sha": "5e37e2f",
+          "published_at": "2026-11-17T21:37:59Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/44180601663",
+          "summary_url": "/rogue/perf/branches/fix-rssi-send-order/history/5e37e2f44ca08d788fb5e9c2e3839703b6e73130.json"
+        },
+        {
+          "ref_name": "fix-rssi-send-order",
+          "sha": "cdbb8b1c33ea8d458248fe186e707548dea65622",
+          "short_sha": "cdbb8b1",
+          "published_at": "2026-11-17T17:05:42Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/44131822912",
+          "summary_url": "/rogue/perf/branches/fix-rssi-send-order/history/cdbb8b1c33ea8d458248fe186e707548dea65622.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-rssi-send-order",
+        "sha": "cb32b3eda6959d99752530ee28ed606e5386f867",
+        "short_sha": "cb32b3e",
+        "published_at": "2026-11-30T01:36:03Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46334890246",
+        "summary_url": "/rogue/perf/branches/fix-rssi-send-order/latest.json"
       }
     },
     {
@@ -1577,37 +1616,6 @@
         "published_at": "2026-11-29T04:30:48Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46224415401",
         "summary_url": "/rogue/perf/branches/docs_remove-stray-device-tree-node/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-rssi-send-order",
-      "ref_slug": "fix-rssi-send-order",
-      "latest_url": "/rogue/perf/branches/fix-rssi-send-order/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-rssi-send-order",
-          "sha": "5e37e2f44ca08d788fb5e9c2e3839703b6e73130",
-          "short_sha": "5e37e2f",
-          "published_at": "2026-11-17T21:37:59Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/44180601663",
-          "summary_url": "/rogue/perf/branches/fix-rssi-send-order/history/5e37e2f44ca08d788fb5e9c2e3839703b6e73130.json"
-        },
-        {
-          "ref_name": "fix-rssi-send-order",
-          "sha": "cdbb8b1c33ea8d458248fe186e707548dea65622",
-          "short_sha": "cdbb8b1",
-          "published_at": "2026-11-17T17:05:42Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/44131822912",
-          "summary_url": "/rogue/perf/branches/fix-rssi-send-order/history/cdbb8b1c33ea8d458248fe186e707548dea65622.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-rssi-send-order",
-        "sha": "5e37e2f44ca08d788fb5e9c2e3839703b6e73130",
-        "short_sha": "5e37e2f",
-        "published_at": "2026-11-17T21:37:59Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/44180601663",
-        "summary_url": "/rogue/perf/branches/fix-rssi-send-order/latest.json"
       }
     },
     {
