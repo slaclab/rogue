@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/packetizer-settimeout-binding",
+  "ref_slug": "fix_packetizer-settimeout-binding",
+  "latest_url": "/rogue/perf/branches/fix_packetizer-settimeout-binding/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/packetizer-settimeout-binding",
+      "sha": "3f8a90672507dc0424c0c9d717f25461dfb7f3aa",
+      "short_sha": "3f8a906",
+      "published_at": "2026-11-30T00:54:11Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46330833595",
+      "summary_url": "/rogue/perf/branches/fix_packetizer-settimeout-binding/history/3f8a90672507dc0424c0c9d717f25461dfb7f3aa.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/packetizer-settimeout-binding",
+    "sha": "3f8a90672507dc0424c0c9d717f25461dfb7f3aa",
+    "short_sha": "3f8a906",
+    "published_at": "2026-11-30T00:54:11Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46330833595",
+    "summary_url": "/rogue/perf/branches/fix_packetizer-settimeout-binding/latest.json"
+  }
+}
