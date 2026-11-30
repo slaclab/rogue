@@ -113,9 +113,10 @@ The base class creates these built-in Variables:
 * ``Updated`` as a tree-visible "new data arrived" flag
 * ``Data`` as the latest payload container
 
-The ``Data`` Variable is excluded from ``NoState``, ``NoStream``, and
-``NoConfig`` by default, which is usually what you want for rapidly changing
-payload data that should not behave like configuration or normal state export.
+The ``Data`` Variable is placed in the ``NoState``, ``NoStream``, and
+``NoConfig`` groups by default, so it is excluded from state export, streaming,
+and configuration. This is usually what you want for rapidly changing payload
+data that should not behave like configuration or normal state export.
 
 Related Topics
 ==============
