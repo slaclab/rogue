@@ -8,7 +8,9 @@
  * A stale or out of window ack must leave txList_ intact so the unacknowledged
  * frames are still retransmitted, and a valid cumulative ack must still
  * release them. Also covers a peer that acknowledges from inside the
- * transport callback, before sendFrame() returns, which must not deadlock.
+ * transport callback, before sendFrame() returns, which must not deadlock,
+ * and a peer that blocks inside sendFrame(), which must not stall the
+ * controller thread while its retransmit scan finds nothing due.
  * ----------------------------------------------------------------------------
  * This file is part of the rogue software platform. It is subject to
  * the license terms in the LICENSE.txt file found in the top-level directory
@@ -158,7 +160,17 @@ rpr::HeaderPtr makeHeader(const std::shared_ptr<ris::Pool>& pool, bool syn) {
     return head;
 }
 
-void injectSynAck(const rpr::TransportPtr& transport, const std::shared_ptr<ris::Pool>& pool, uint8_t clientSynSeq) {
+// Timeouts the fake peer negotiates in its SYN-ACK, in milliseconds. The
+// client adopts these as its current values once the link is open.
+struct PeerTimeouts {
+    uint16_t retransmission = 20;
+    uint16_t cumulativeAck  = 5;
+};
+
+void injectSynAck(const rpr::TransportPtr& transport,
+                  const std::shared_ptr<ris::Pool>& pool,
+                  uint8_t clientSynSeq,
+                  const PeerTimeouts& timeouts = PeerTimeouts()) {
     rpr::HeaderPtr head          = makeHeader(pool, true);
     head->ack                    = true;
     head->acknowledge            = clientSynSeq;
@@ -166,8 +178,8 @@ void injectSynAck(const rpr::TransportPtr& transport, const std::shared_ptr<ris:
     head->chk                    = true;
     head->maxOutstandingSegments = 8;
     head->maxSegmentSize         = 1024;
-    head->retransmissionTimeout  = 20;
-    head->cumulativeAckTimeout   = 5;
+    head->retransmissionTimeout  = timeouts.retransmission;
+    head->cumulativeAckTimeout   = timeouts.cumulativeAck;
     head->nullTimeout            = 10000;  // Keep NULL keepalives out of the sequence space during the test
     head->maxRetransmissions     = 15;
     head->maxCumulativeAck       = 2;
@@ -183,6 +195,12 @@ void injectAck(const rpr::TransportPtr& transport, const std::shared_ptr<ris::Po
     inject(transport, head);
 }
 
+void injectRst(const rpr::TransportPtr& transport, const std::shared_ptr<ris::Pool>& pool) {
+    rpr::HeaderPtr head = makeHeader(pool, false);
+    head->rst           = true;
+    inject(transport, head);
+}
+
 void sendData(const rpr::ApplicationPtr& app, uint8_t fill) {
     ris::FramePtr frame = app->acceptReq(16, false);
     rogue_test::writeFrame(frame, std::vector<uint8_t>(16, fill));
@@ -195,7 +213,7 @@ struct Fixture {
     rpr::ClientPtr client           = rpr::Client::create(1024);
     uint8_t synSeq                  = 0;
 
-    Fixture() {
+    explicit Fixture(const PeerTimeouts& timeouts = PeerTimeouts()) {
         client->transport()->addSlave(peer);
         client->setLocTryPeriod(20);
         client->setLocRetranTout(20);
@@ -205,7 +223,7 @@ struct Fixture {
         TxRecord syn{};
         REQUIRE(rogue_test::waitUntil([&] { return peer->findSyn(syn); }, 2000));
         synSeq = syn.sequence;
-        injectSynAck(client->transport(), pool, synSeq);
+        injectSynAck(client->transport(), pool, synSeq, timeouts);
         REQUIRE(rogue_test::waitUntil([&] { return client->getOpen(); }, 2000));
     }
 
@@ -350,4 +368,47 @@ TEST_CASE("rpr::Controller accepts an ack delivered inside a retransmit sendFram
     CHECK_EQ(fx.peer->dataCount(fx.synSeq + 1), 2);
     CHECK_EQ(fx.peer->dataCount(fx.synSeq + 2), 2);
     CHECK_GE(fx.client->getRetranCount(), 2);
+}
+
+TEST_CASE("rpr::Controller processes a peer reset while a send is held and nothing is due") {
+    // Retransmission never falls due, so the controller thread's scan over the
+    // outstanding slots has nothing to send. A 10 ms cumulative ack timeout
+    // makes it run a pass every 5 ms, so it is inside that scan whenever the
+    // sending thread is blocked in the transport.
+    PeerTimeouts timeouts;
+    timeouts.retransmission = 60000;
+    timeouts.cumulativeAck  = 10;
+    Fixture fx(timeouts);
+
+    const uint32_t holdMs = 500;
+    std::atomic<bool> holdDone(false);
+    std::chrono::steady_clock::time_point holdEnd;
+
+    // Frame 1 stays outstanding for the whole test.
+    sendData(fx.client->application(), 0xA5);
+    REQUIRE(rogue_test::waitUntil([&] { return fx.peer->dataCount(fx.synSeq + 1) >= 1; }, 2000));
+
+    // Frame 2 is held inside the transport callback, on the sending thread,
+    // while it owns the send ordering lock.
+    const uint8_t heldSeq = static_cast<uint8_t>(fx.synSeq + 2);
+    fx.peer->setDataHook([&](uint8_t sequence, uint32_t) {
+        if (sequence != heldSeq) return;
+        sleepMs(holdMs);
+        holdEnd = std::chrono::steady_clock::now();
+        holdDone.store(true);
+    });
+    std::thread sender([&] { sendData(fx.client->application(), 0x5A); });
+    REQUIRE(rogue_test::waitUntil([&] { return fx.peer->dataCount(heldSeq) >= 1; }, 2000));
+
+    // A peer reset arrives mid-hold. Nothing wakes the controller thread for
+    // it; the next pass must pick it up. A thread blocked in the retransmit
+    // scan behind the held send cannot do that until the hold ends.
+    sleepMs(100);
+    injectRst(fx.client->transport(), fx.pool);
+    REQUIRE(rogue_test::waitUntil([&] { return !fx.client->getOpen(); }, 2000));
+    std::chrono::steady_clock::time_point closedAt = std::chrono::steady_clock::now();
+
+    sender.join();
+    REQUIRE(holdDone.load());
+    CHECK(closedAt < holdEnd);
 }
