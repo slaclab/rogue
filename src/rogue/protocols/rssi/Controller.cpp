@@ -698,12 +698,8 @@ void rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txRe
     releaseHeaders(acked);
 }
 
-// Method to retransmit a frame
-int8_t rpr::Controller::retransmit(uint8_t id) {
-    std::lock_guard<std::mutex> sendLock(txSendMtx_);
-    std::unique_lock<std::mutex> lock(txMtx_);
-
-    rpr::HeaderPtr head = txList_[id];
+// Retransmit decision for one tx slot, caller holds txMtx_
+int8_t rpr::Controller::retranDue(const rpr::HeaderPtr& head) {
     if (head == NULL) return 0;
 
     // retransmit timer has not expired
@@ -711,6 +707,31 @@ int8_t rpr::Controller::retransmit(uint8_t id) {
 
     // max retransmission count has been reached
     if (head->count() >= curMaxRetran_) return -1;
+
+    return 1;
+}
+
+// Method to retransmit a frame
+int8_t rpr::Controller::retransmit(uint8_t id) {
+    int8_t due;
+
+    // The state thread scans every outstanding slot each pass and most slots
+    // have nothing due. Decide that under txMtx_ alone so the scan does not
+    // wait on txSendMtx_ behind an in-flight sendFrame().
+    {
+        std::lock_guard<std::mutex> peek(txMtx_);
+        due = retranDue(txList_[id]);
+    }
+    if (due != 1) return due;
+
+    std::lock_guard<std::mutex> sendLock(txSendMtx_);
+    std::unique_lock<std::mutex> lock(txMtx_);
+
+    // Re-evaluate now that both locks are held. The slot may have been acked
+    // or reset by transportRx() while waiting for txSendMtx_.
+    rpr::HeaderPtr head = txList_[id];
+    due                 = retranDue(head);
+    if (due != 1) return due;
 
     retranCount_++;
 
