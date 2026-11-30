@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:02:04Z",
+  "generated_at": "2026-11-30T00:10:37Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs/pgp2b-sideband-snippet-1513",
+      "ref_slug": "docs_pgp2b-sideband-snippet-1513",
+      "latest_url": "/rogue/perf/branches/docs_pgp2b-sideband-snippet-1513/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/pgp2b-sideband-snippet-1513",
+          "sha": "42a148186a4298e1af0d9d35402ba5c3f7098f72",
+          "short_sha": "42a1481",
+          "published_at": "2026-11-30T00:10:37Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46326436423",
+          "summary_url": "/rogue/perf/branches/docs_pgp2b-sideband-snippet-1513/history/42a148186a4298e1af0d9d35402ba5c3f7098f72.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/pgp2b-sideband-snippet-1513",
+        "sha": "42a148186a4298e1af0d9d35402ba5c3f7098f72",
+        "short_sha": "42a1481",
+        "published_at": "2026-11-30T00:10:37Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46326436423",
+        "summary_url": "/rogue/perf/branches/docs_pgp2b-sideband-snippet-1513/latest.json"
       }
     },
     {
