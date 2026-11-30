@@ -140,6 +140,16 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     uint8_t locSequence_;
     struct timeval txTime_;
 
+    // Held from header stamping through sendFrame() so frames reach the
+    // transport in sequence and acknowledge order. Taken before txMtx_, which
+    // is dropped before sendFrame() so an ack delivered by the transport
+    // inside that call can still be processed. A blocking transport send
+    // therefore delays the state thread's next NULL/ACK or retransmission by
+    // one send, but never ack processing in transportRx(). retransmit()
+    // decides whether a slot is due under txMtx_ alone so the per-pass scan
+    // does not wait behind an in-flight send.
+    std::mutex txSendMtx_;
+
     // Time values
     struct timeval retranToutD1_;  // retranTout_ / 1
     struct timeval tryPeriodD1_;   // TryPeriod   / 1
@@ -427,6 +437,10 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
 
     // Method to retransmit a frame
     int8_t retransmit(uint8_t id);
+
+    // Retransmit decision for one tx slot: 1 due, 0 not due, -1 limit reached.
+    // Caller holds txMtx_.
+    int8_t retranDue(const std::shared_ptr<rogue::protocols::rssi::Header>& head);
 
     /** Convert rssi time to time structure */
     static void convTime(struct timeval& tme, uint32_t rssiTime);

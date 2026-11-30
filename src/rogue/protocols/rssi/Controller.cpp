@@ -632,6 +632,7 @@ void rpr::Controller::releaseHeaders(std::vector<rpr::HeaderPtr>& heads) {
 // Method to transit a frame with proper updates
 void rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txReset) {
     std::vector<rpr::HeaderPtr> acked;
+    std::unique_lock<std::mutex> sendLock(txSendMtx_);
     std::unique_lock<std::mutex> lock(txMtx_);
 
     head->sequence = locSequence_;
@@ -685,18 +686,20 @@ void rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txRe
     flock->unlock();
     lock.unlock();
 
-    // Release any headers the txReset above moved out, now that txMtx_ is dropped.
-    releaseHeaders(acked);
-
-    // Send frame
+    // Send under txSendMtx_ so frames reach the transport in the order their
+    // sequence and acknowledge numbers were assigned. Without it a frame
+    // stamped later can overtake this one, which puts a lower acknowledge on
+    // the wire after a higher one. txMtx_ is already dropped because the
+    // transport may deliver an ack into transportRx() before returning.
     tran_->sendFrame(head->getFrame());
+    sendLock.unlock();
+
+    // Release any headers the txReset above moved out, now that the locks are dropped.
+    releaseHeaders(acked);
 }
 
-// Method to retransmit a frame
-int8_t rpr::Controller::retransmit(uint8_t id) {
-    std::unique_lock<std::mutex> lock(txMtx_);
-
-    rpr::HeaderPtr head = txList_[id];
+// Retransmit decision for one tx slot, caller holds txMtx_
+int8_t rpr::Controller::retranDue(const rpr::HeaderPtr& head) {
     if (head == NULL) return 0;
 
     // retransmit timer has not expired
@@ -704,6 +707,31 @@ int8_t rpr::Controller::retransmit(uint8_t id) {
 
     // max retransmission count has been reached
     if (head->count() >= curMaxRetran_) return -1;
+
+    return 1;
+}
+
+// Method to retransmit a frame
+int8_t rpr::Controller::retransmit(uint8_t id) {
+    int8_t due;
+
+    // The state thread scans every outstanding slot each pass and most slots
+    // have nothing due. Decide that under txMtx_ alone so the scan does not
+    // wait on txSendMtx_ behind an in-flight sendFrame().
+    {
+        std::lock_guard<std::mutex> peek(txMtx_);
+        due = retranDue(txList_[id]);
+    }
+    if (due != 1) return due;
+
+    std::lock_guard<std::mutex> sendLock(txSendMtx_);
+    std::unique_lock<std::mutex> lock(txMtx_);
+
+    // Re-evaluate now that both locks are held. The slot may have been acked
+    // or reset by transportRx() while waiting for txSendMtx_.
+    rpr::HeaderPtr head = txList_[id];
+    due                 = retranDue(head);
+    if (due != 1) return due;
 
     retranCount_++;
 
@@ -739,7 +767,7 @@ int8_t rpr::Controller::retransmit(uint8_t id) {
     flock->unlock();
     lock.unlock();
 
-    // Send frame
+    // Send under txSendMtx_ only, for the same reasons as transportTx().
     tran_->sendFrame(head->getFrame());
     return 1;
 }
