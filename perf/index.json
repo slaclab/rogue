@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:31:38Z",
+  "generated_at": "2026-11-30T00:38:01Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs/rssi-loc-try-period-units",
+      "ref_slug": "docs_rssi-loc-try-period-units",
+      "latest_url": "/rogue/perf/branches/docs_rssi-loc-try-period-units/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/rssi-loc-try-period-units",
+          "sha": "0a059b136d55a23b0df1077ae7cf58d9f024665c",
+          "short_sha": "0a059b1",
+          "published_at": "2026-11-30T00:38:01Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46329290902",
+          "summary_url": "/rogue/perf/branches/docs_rssi-loc-try-period-units/history/0a059b136d55a23b0df1077ae7cf58d9f024665c.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/rssi-loc-try-period-units",
+        "sha": "0a059b136d55a23b0df1077ae7cf58d9f024665c",
+        "short_sha": "0a059b1",
+        "published_at": "2026-11-30T00:38:01Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46329290902",
+        "summary_url": "/rogue/perf/branches/docs_rssi-loc-try-period-units/latest.json"
       }
     },
     {
