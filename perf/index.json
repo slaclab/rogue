@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:16:53Z",
+  "generated_at": "2026-11-30T00:18:04Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "docs-rocev2-rnr-legend-1512",
+      "ref_slug": "docs-rocev2-rnr-legend-1512",
+      "latest_url": "/rogue/perf/branches/docs-rocev2-rnr-legend-1512/latest.json",
+      "history": [
+        {
+          "ref_name": "docs-rocev2-rnr-legend-1512",
+          "sha": "de40e24af4c9b3362753a3ddeef02ec755c70399",
+          "short_sha": "de40e24",
+          "published_at": "2026-11-30T00:18:04Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46326422044",
+          "summary_url": "/rogue/perf/branches/docs-rocev2-rnr-legend-1512/history/de40e24af4c9b3362753a3ddeef02ec755c70399.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs-rocev2-rnr-legend-1512",
+        "sha": "de40e24af4c9b3362753a3ddeef02ec755c70399",
+        "short_sha": "de40e24",
+        "published_at": "2026-11-30T00:18:04Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46326422044",
+        "summary_url": "/rogue/perf/branches/docs-rocev2-rnr-legend-1512/latest.json"
       }
     },
     {
