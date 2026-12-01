@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix-pyrogue-main-argparse-prog",
+  "ref_slug": "fix-pyrogue-main-argparse-prog",
+  "latest_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/latest.json",
+  "history": [
+    {
+      "ref_name": "fix-pyrogue-main-argparse-prog",
+      "sha": "45c602e7a0026d1eb3529f964cdf28d07b681c38",
+      "short_sha": "45c602e",
+      "published_at": "2026-12-01T23:43:32Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46771115606",
+      "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/history/45c602e7a0026d1eb3529f964cdf28d07b681c38.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix-pyrogue-main-argparse-prog",
+    "sha": "45c602e7a0026d1eb3529f964cdf28d07b681c38",
+    "short_sha": "45c602e",
+    "published_at": "2026-12-01T23:43:32Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46771115606",
+    "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/latest.json"
+  }
+}
