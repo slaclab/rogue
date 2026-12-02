@@ -14,6 +14,7 @@ import rogue
 import rogue.interfaces.stream
 import rogue.utilities
 import pytest
+import time
 
 from pyrogue.utilities.prbs import PrbsRx, PrbsTx, PrbsPair
 
@@ -107,6 +108,31 @@ def test_prbs_tx_gen_frame_command():
         root.Tx.genFrame.call(3)
         assert wait_for(lambda: rx.getRxCount() == 3, timeout=5.0)
         assert rx.getRxErrors() == 0
+
+
+def test_prbs_tx_count_reset_rate():
+    # Rate samples are published once per one-second window. countReset()
+    # must clear the window baselines along with the counters, otherwise the
+    # first sample after the reset wraps to roughly 4e9 frames/s.
+    fifo = rogue.interfaces.stream.Fifo(100, 0, False)
+    root = PrbsDeviceRoot()
+    root.add(PrbsTx(name='Tx', stream=fifo))
+
+    with root:
+        root.Tx.genFrame.call(1)
+        time.sleep(1.1)
+        root.Tx.genFrame.call(1)
+        assert root.Tx.txRate.get() > 0.0
+
+        root.Tx.countReset()
+        assert root.Tx.txCount.get() == 0
+        assert root.Tx.txRate.get() == 0.0
+        assert root.Tx.txBw.get() == 0.0
+
+        time.sleep(1.1)
+        root.Tx.genFrame.call(1)
+        assert 0.0 < root.Tx.txRate.get() < 1000.0
+        assert root.Tx.txBw.get() < 1000.0 * root.Tx.txSize.get()
 
 
 def test_prbs_rx_width_set():

@@ -340,6 +340,19 @@ void ru::Prbs::resetCount() {
     rxErrCount_ = 0;
     rxCount_    = 0;
     rxBytes_    = 0;
+
+    // The rate windows subtract these baselines from the running counters on
+    // unsigned operands, so they must be cleared together with the counters.
+    // Also drop the published rates so a stale pre-reset value is not reported
+    // until the next window completes.
+    lastTxCount_ = 0;
+    lastTxBytes_ = 0;
+    lastRxCount_ = 0;
+    lastRxBytes_ = 0;
+    txRate_      = 0.0;
+    txBw_        = 0.0;
+    rxRate_      = 0.0;
+    rxBw_        = 0.0;
     pMtx_.unlock();
 }
 
