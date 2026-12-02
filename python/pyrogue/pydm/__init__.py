@@ -108,7 +108,7 @@ def _configureVirtualClients(
 
 # Function to run the PyDM application with specified parameters
 def runPyDM(
-    serverList: str = 'localhost:9090',
+    serverList: str = 'localhost:9099',
     ui: str | None = None,
     display: type[Display] | None = None,
     display_factory: Callable[..., Display] | None = None,
