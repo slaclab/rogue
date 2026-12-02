@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T01:52:32Z",
+  "generated_at": "2026-12-02T02:07:50Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix/time-plotter-color-selector-1484",
+      "ref_slug": "fix_time-plotter-color-selector-1484",
+      "latest_url": "/rogue/perf/branches/fix_time-plotter-color-selector-1484/latest.json",
+      "history": [
+        {
+          "ref_name": "fix/time-plotter-color-selector-1484",
+          "sha": "3ce9ecf1cfa0d1bc4c1e9c046099369fae69bd16",
+          "short_sha": "3ce9ecf",
+          "published_at": "2026-12-02T02:07:50Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46791493325",
+          "summary_url": "/rogue/perf/branches/fix_time-plotter-color-selector-1484/history/3ce9ecf1cfa0d1bc4c1e9c046099369fae69bd16.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix/time-plotter-color-selector-1484",
+        "sha": "3ce9ecf1cfa0d1bc4c1e9c046099369fae69bd16",
+        "short_sha": "3ce9ecf",
+        "published_at": "2026-12-02T02:07:50Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46791493325",
+        "summary_url": "/rogue/perf/branches/fix_time-plotter-color-selector-1484/latest.json"
       }
     },
     {
