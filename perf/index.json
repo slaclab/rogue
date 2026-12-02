@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T02:20:55Z",
+  "generated_at": "2026-12-02T02:27:42Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,6 +307,37 @@
       }
     },
     {
+      "ref_name": "fix-pydm-title-arg",
+      "ref_slug": "fix-pydm-title-arg",
+      "latest_url": "/rogue/perf/branches/fix-pydm-title-arg/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-pydm-title-arg",
+          "sha": "dc1cbce081bd257c5a3c4d0d204d6ca9cbcca262",
+          "short_sha": "dc1cbce",
+          "published_at": "2026-12-02T02:27:42Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46794328469",
+          "summary_url": "/rogue/perf/branches/fix-pydm-title-arg/history/dc1cbce081bd257c5a3c4d0d204d6ca9cbcca262.json"
+        },
+        {
+          "ref_name": "fix-pydm-title-arg",
+          "sha": "880f6c6ff00a44fa9c56e3c17b2a198051502ab3",
+          "short_sha": "880f6c6",
+          "published_at": "2026-12-02T02:18:40Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46792992010",
+          "summary_url": "/rogue/perf/branches/fix-pydm-title-arg/history/880f6c6ff00a44fa9c56e3c17b2a198051502ab3.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-pydm-title-arg",
+        "sha": "dc1cbce081bd257c5a3c4d0d204d6ca9cbcca262",
+        "short_sha": "dc1cbce",
+        "published_at": "2026-12-02T02:27:42Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46794328469",
+        "summary_url": "/rogue/perf/branches/fix-pydm-title-arg/latest.json"
+      }
+    },
+    {
       "ref_name": "fix-time-plotter-color-list",
       "ref_slug": "fix-time-plotter-color-list",
       "latest_url": "/rogue/perf/branches/fix-time-plotter-color-list/latest.json",
@@ -327,29 +358,6 @@
         "published_at": "2026-12-02T02:20:55Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46793202475",
         "summary_url": "/rogue/perf/branches/fix-time-plotter-color-list/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-pydm-title-arg",
-      "ref_slug": "fix-pydm-title-arg",
-      "latest_url": "/rogue/perf/branches/fix-pydm-title-arg/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-pydm-title-arg",
-          "sha": "880f6c6ff00a44fa9c56e3c17b2a198051502ab3",
-          "short_sha": "880f6c6",
-          "published_at": "2026-12-02T02:18:40Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46792992010",
-          "summary_url": "/rogue/perf/branches/fix-pydm-title-arg/history/880f6c6ff00a44fa9c56e3c17b2a198051502ab3.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-pydm-title-arg",
-        "sha": "880f6c6ff00a44fa9c56e3c17b2a198051502ab3",
-        "short_sha": "880f6c6",
-        "published_at": "2026-12-02T02:18:40Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46792992010",
-        "summary_url": "/rogue/perf/branches/fix-pydm-title-arg/latest.json"
       }
     },
     {
