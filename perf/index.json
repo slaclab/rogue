@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T02:27:42Z",
+  "generated_at": "2026-12-02T02:38:23Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-epicsv4-rpc-error-str",
+      "ref_slug": "fix-epicsv4-rpc-error-str",
+      "latest_url": "/rogue/perf/branches/fix-epicsv4-rpc-error-str/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-epicsv4-rpc-error-str",
+          "sha": "dfb9092395e275f8481ac8703ded869950fd27ce",
+          "short_sha": "dfb9092",
+          "published_at": "2026-12-02T02:38:23Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46795340596",
+          "summary_url": "/rogue/perf/branches/fix-epicsv4-rpc-error-str/history/dfb9092395e275f8481ac8703ded869950fd27ce.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-epicsv4-rpc-error-str",
+        "sha": "dfb9092395e275f8481ac8703ded869950fd27ce",
+        "short_sha": "dfb9092",
+        "published_at": "2026-12-02T02:38:23Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46795340596",
+        "summary_url": "/rogue/perf/branches/fix-epicsv4-rpc-error-str/latest.json"
       }
     },
     {
