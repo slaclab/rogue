@@ -148,7 +148,8 @@ class EpicsPvHandler(p4p.server.thread.Handler):
                 op.done(value=(v))
 
             except Exception as msg:
-                op.done(error=msg)
+                self._log.error("Got error on rpc: %s", msg)
+                op.done(error=str(msg))
 
         else:
             op.done(error='Rpc Not Supported On Variables')
