@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:14:20Z",
+  "generated_at": "2026-12-02T00:14:59Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,6 +307,37 @@
       }
     },
     {
+      "ref_name": "fix-pyrogue-main-argparse-prog",
+      "ref_slug": "fix-pyrogue-main-argparse-prog",
+      "latest_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-pyrogue-main-argparse-prog",
+          "sha": "8245868e31822a1eed65c5a151e0639df50bb7c3",
+          "short_sha": "8245868",
+          "published_at": "2026-12-02T00:14:58Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46776126284",
+          "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/history/8245868e31822a1eed65c5a151e0639df50bb7c3.json"
+        },
+        {
+          "ref_name": "fix-pyrogue-main-argparse-prog",
+          "sha": "45c602e7a0026d1eb3529f964cdf28d07b681c38",
+          "short_sha": "45c602e",
+          "published_at": "2026-12-01T23:43:32Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46771115606",
+          "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/history/45c602e7a0026d1eb3529f964cdf28d07b681c38.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-pyrogue-main-argparse-prog",
+        "sha": "8245868e31822a1eed65c5a151e0639df50bb7c3",
+        "short_sha": "8245868",
+        "published_at": "2026-12-02T00:14:58Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46776126284",
+        "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/latest.json"
+      }
+    },
+    {
       "ref_name": "fix-setup-csh-pyqtdesignerpath",
       "ref_slug": "fix-setup-csh-pyqtdesignerpath",
       "latest_url": "/rogue/perf/branches/fix-setup-csh-pyqtdesignerpath/latest.json",
@@ -327,29 +358,6 @@
         "published_at": "2026-12-02T00:14:20Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46775755664",
         "summary_url": "/rogue/perf/branches/fix-setup-csh-pyqtdesignerpath/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-pyrogue-main-argparse-prog",
-      "ref_slug": "fix-pyrogue-main-argparse-prog",
-      "latest_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-pyrogue-main-argparse-prog",
-          "sha": "45c602e7a0026d1eb3529f964cdf28d07b681c38",
-          "short_sha": "45c602e",
-          "published_at": "2026-12-01T23:43:32Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46771115606",
-          "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/history/45c602e7a0026d1eb3529f964cdf28d07b681c38.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-pyrogue-main-argparse-prog",
-        "sha": "45c602e7a0026d1eb3529f964cdf28d07b681c38",
-        "short_sha": "45c602e",
-        "published_at": "2026-12-01T23:43:32Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46771115606",
-        "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/latest.json"
       }
     },
     {
