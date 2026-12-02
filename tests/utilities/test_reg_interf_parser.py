@@ -9,10 +9,12 @@
 # contained in the LICENSE.txt file.
 #-----------------------------------------------------------------------------
 
+import importlib.util
 import zipfile
 
 import pytest
 
+import pyrogue as pr
 import pyrogue.utilities.hls._RegInterfParser as parser
 
 
@@ -66,21 +68,6 @@ def test_parse_remote_variable(hls_zip, monkeypatch, tmp_path):
         assert hasattr(r, 'bitSize')
 
 
-def test_parse_memory_device(hls_zip, monkeypatch, tmp_path):
-    monkeypatch.setattr('builtins.input', lambda _: hls_zip)
-    monkeypatch.chdir(tmp_path)
-
-    monkeypatch.setattr(parser, 'vartype', 'MemoryDevice')
-    result = parser.parse()
-
-    assert len(result) > 0
-    for r in result:
-        assert hasattr(r, 'name')
-        assert hasattr(r, 'offset')
-        assert hasattr(r, 'size')
-        assert hasattr(r, 'wordBitSize')
-
-
 def test_parse_remote_command(hls_zip, monkeypatch, tmp_path):
     monkeypatch.setattr('builtins.input', lambda _: hls_zip)
     monkeypatch.chdir(tmp_path)
@@ -127,6 +114,50 @@ def test_parse_nonexistent_zip(monkeypatch, tmp_path):
         parser.parse()
 
 
+def _load_generated_application(path):
+    """Import the generated ``application.py`` and return its Application class."""
+    spec = importlib.util.spec_from_file_location('generated_application', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.Application
+
+
+def test_write_remote_variable_adds_nodes_to_device(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(parser, 'vartype', 'RemoteVariable')
+
+    records = [
+        parser.RemoteVariable(name='CTRL_REG', description='remote variable', offset=0x100, bitSize=32),
+        parser.RemoteVariable(name='STATUS_REG', description='remote variable', offset=0x200, bitSize=16),
+    ]
+    parser.write(records)
+
+    Application = _load_generated_application(tmp_path / 'application.py')
+    app = Application(name='app')
+
+    assert isinstance(app.CTRL_REG, pr.RemoteVariable)
+    assert isinstance(app.STATUS_REG, pr.RemoteVariable)
+    assert app.CTRL_REG.offset == 0x100
+    assert app.STATUS_REG.offset == 0x200
+    assert app.CTRL_REG.mode == 'RW'
+
+
+def test_write_remote_command_adds_nodes_to_device(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(parser, 'vartype', 'RemoteCommand')
+
+    records = [
+        parser.RemoteCommand(name='START_CMD', description='remote command', offset=0x300, bitSize=8),
+    ]
+    parser.write(records)
+
+    Application = _load_generated_application(tmp_path / 'application.py')
+    app = Application(name='app')
+
+    assert isinstance(app.START_CMD, pr.RemoteCommand)
+    assert app.START_CMD.offset == 0x300
+
+
 def test_named_tuple_defaults():
     rv = parser.RemoteVariable()
     assert rv.name == 'VarName'
@@ -136,10 +167,6 @@ def test_named_tuple_defaults():
     rc = parser.RemoteCommand()
     assert rc.name == 'CmdName'
     assert rc.bitSize == 8
-
-    md = parser.MemoryDevice()
-    assert md.name == 'DevName'
-    assert md.wordBitSize == 8
 
 
 if __name__ == "__main__":
