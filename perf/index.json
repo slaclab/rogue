@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T03:02:56Z",
+  "generated_at": "2026-12-02T03:07:49Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix/hls-parser-remote-variable-add",
+      "ref_slug": "fix_hls-parser-remote-variable-add",
+      "latest_url": "/rogue/perf/branches/fix_hls-parser-remote-variable-add/latest.json",
+      "history": [
+        {
+          "ref_name": "fix/hls-parser-remote-variable-add",
+          "sha": "2c7cffc29d89f73a2974853225122a8571003a83",
+          "short_sha": "2c7cffc",
+          "published_at": "2026-12-02T03:07:49Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46799183677",
+          "summary_url": "/rogue/perf/branches/fix_hls-parser-remote-variable-add/history/2c7cffc29d89f73a2974853225122a8571003a83.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix/hls-parser-remote-variable-add",
+        "sha": "2c7cffc29d89f73a2974853225122a8571003a83",
+        "short_sha": "2c7cffc",
+        "published_at": "2026-12-02T03:07:49Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46799183677",
+        "summary_url": "/rogue/perf/branches/fix_hls-parser-remote-variable-add/latest.json"
       }
     },
     {
