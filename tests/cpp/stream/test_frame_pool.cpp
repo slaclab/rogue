@@ -108,3 +108,21 @@ TEST_CASE("Stream pool drops cached buffers when the fixed size changes") {
     rogue_test::writeFrame(frame, data);
     CHECK_EQ(rogue_test::readFrame(frame, 64), data);
 }
+
+TEST_CASE("Buffer header and tail reservation errors name the adjusted region") {
+    auto pool  = rogue_test::makePool(32, 0);
+    auto frame = pool->acceptReq(32, false);
+    REQUIRE_EQ(frame->bufferCount(), 1U);
+
+    auto buff = *frame->beginBuffer();
+    REQUIRE_EQ(buff->getSize(), 32U);
+
+    CHECK_THROWS_WITH_AS(buff->adjustHeader(64), doctest::Contains("increase header by 64"), rogue::GeneralError);
+    CHECK_THROWS_WITH_AS(buff->adjustTail(64), doctest::Contains("increase tail by 64"), rogue::GeneralError);
+    CHECK_THROWS_WITH_AS(buff->adjustHeader(-1), doctest::Contains("reduce header"), rogue::GeneralError);
+    CHECK_THROWS_WITH_AS(buff->adjustTail(-1), doctest::Contains("reduce tail"), rogue::GeneralError);
+
+    // Failed adjustments leave the reservations untouched
+    CHECK_EQ(buff->getSize(), 32U);
+    CHECK_EQ(buff->getAvailable(), 32U);
+}
