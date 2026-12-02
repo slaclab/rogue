@@ -87,7 +87,7 @@ class DefaultTop(Display):
             if 'sizeY=' in a:
                 self.sizeY = int(a.split('=')[1])
             if 'title=' in a:
-                self.title = a.split('=')[1]
+                self.title = a.split('=', 1)[1].strip().strip('\'"')
 
         enableTerminal = _parseBoolArg(args, 'enableTerminal')
         if enableTerminal is not None:
