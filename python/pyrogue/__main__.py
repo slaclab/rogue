@@ -16,7 +16,7 @@ import pyrogue.interfaces
 import time
 import os
 
-parser = argparse.ArgumentParser('Pyrogue Client')
+parser = argparse.ArgumentParser(prog='python -m pyrogue', description='Pyrogue Client')
 
 parser.add_argument('--server',
                     type=str,
