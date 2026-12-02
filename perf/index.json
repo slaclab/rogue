@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T02:43:37Z",
+  "generated_at": "2026-12-02T03:02:56Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -313,6 +313,14 @@
       "history": [
         {
           "ref_name": "fix-examples-map-header-kwarg",
+          "sha": "d2fca8ae547233768bf294a0a81f93c239027176",
+          "short_sha": "d2fca8a",
+          "published_at": "2026-12-02T03:02:56Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46797193015",
+          "summary_url": "/rogue/perf/branches/fix-examples-map-header-kwarg/history/d2fca8ae547233768bf294a0a81f93c239027176.json"
+        },
+        {
+          "ref_name": "fix-examples-map-header-kwarg",
           "sha": "e720a5ad3af461b4af635d7db02956b339b8d0ad",
           "short_sha": "e720a5a",
           "published_at": "2026-12-02T02:43:37Z",
@@ -322,10 +330,10 @@
       ],
       "latest": {
         "ref_name": "fix-examples-map-header-kwarg",
-        "sha": "e720a5ad3af461b4af635d7db02956b339b8d0ad",
-        "short_sha": "e720a5a",
-        "published_at": "2026-12-02T02:43:37Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46796112455",
+        "sha": "d2fca8ae547233768bf294a0a81f93c239027176",
+        "short_sha": "d2fca8a",
+        "published_at": "2026-12-02T03:02:56Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46797193015",
         "summary_url": "/rogue/perf/branches/fix-examples-map-header-kwarg/latest.json"
       }
     },
