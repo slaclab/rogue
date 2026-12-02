@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T02:18:40Z",
+  "generated_at": "2026-12-02T02:20:55Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-time-plotter-color-list",
+      "ref_slug": "fix-time-plotter-color-list",
+      "latest_url": "/rogue/perf/branches/fix-time-plotter-color-list/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-time-plotter-color-list",
+          "sha": "e4e05ced580a9664327a537424aca2a4fc9d2ceb",
+          "short_sha": "e4e05ce",
+          "published_at": "2026-12-02T02:20:55Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46793202475",
+          "summary_url": "/rogue/perf/branches/fix-time-plotter-color-list/history/e4e05ced580a9664327a537424aca2a4fc9d2ceb.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-time-plotter-color-list",
+        "sha": "e4e05ced580a9664327a537424aca2a4fc9d2ceb",
+        "short_sha": "e4e05ce",
+        "published_at": "2026-12-02T02:20:55Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46793202475",
+        "summary_url": "/rogue/perf/branches/fix-time-plotter-color-list/latest.json"
       }
     },
     {
