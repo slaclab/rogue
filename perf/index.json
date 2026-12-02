@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:14:59Z",
+  "generated_at": "2026-12-02T01:44:43Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-srpv0-tail-hex-format",
+      "ref_slug": "fix-srpv0-tail-hex-format",
+      "latest_url": "/rogue/perf/branches/fix-srpv0-tail-hex-format/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-srpv0-tail-hex-format",
+          "sha": "9d110e70a28aa5ce10579ba202670770bfb53b64",
+          "short_sha": "9d110e7",
+          "published_at": "2026-12-02T01:44:43Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46788499296",
+          "summary_url": "/rogue/perf/branches/fix-srpv0-tail-hex-format/history/9d110e70a28aa5ce10579ba202670770bfb53b64.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-srpv0-tail-hex-format",
+        "sha": "9d110e70a28aa5ce10579ba202670770bfb53b64",
+        "short_sha": "9d110e7",
+        "published_at": "2026-12-02T01:44:43Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46788499296",
+        "summary_url": "/rogue/perf/branches/fix-srpv0-tail-hex-format/latest.json"
       }
     },
     {
