@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/buffer-adjust-tail-error-message",
+  "ref_slug": "fix_buffer-adjust-tail-error-message",
+  "latest_url": "/rogue/perf/branches/fix_buffer-adjust-tail-error-message/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/buffer-adjust-tail-error-message",
+      "sha": "535e31617fcd120eeef14887e15edb8c2f0f29f1",
+      "short_sha": "535e316",
+      "published_at": "2026-12-02T01:52:32Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46789544134",
+      "summary_url": "/rogue/perf/branches/fix_buffer-adjust-tail-error-message/history/535e31617fcd120eeef14887e15edb8c2f0f29f1.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/buffer-adjust-tail-error-message",
+    "sha": "535e31617fcd120eeef14887e15edb8c2f0f29f1",
+    "short_sha": "535e316",
+    "published_at": "2026-12-02T01:52:32Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46789544134",
+    "summary_url": "/rogue/perf/branches/fix_buffer-adjust-tail-error-message/latest.json"
+  }
+}
