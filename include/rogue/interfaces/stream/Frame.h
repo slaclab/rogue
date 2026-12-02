@@ -336,6 +336,10 @@ class Frame : public rogue::EnableSharedFromThis<rogue::interfaces::stream::Fram
     /**
      * @brief Sets the lower 8-bit user field in flags (SSI/Axi-Stream).
      *
+     * @details
+     * Replaces the lower 8 bits of the flag field and leaves the upper
+     * 8 bits (last user) unchanged.
+     *
      * Exposed as `setFirstUser()` to Python.
      *
      * @param fuser 8-bit first-user value.
@@ -356,6 +360,10 @@ class Frame : public rogue::EnableSharedFromThis<rogue::interfaces::stream::Fram
 
     /**
      * @brief Sets the upper 8-bit user field in flags (SSI/Axi-Stream).
+     *
+     * @details
+     * Replaces the upper 8 bits of the flag field and leaves the lower
+     * 8 bits (first user) unchanged.
      *
      * Exposed as `setLastUser()` to Python.
      *
