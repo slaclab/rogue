@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/frame-user-field-setters",
+  "ref_slug": "fix_frame-user-field-setters",
+  "latest_url": "/rogue/perf/branches/fix_frame-user-field-setters/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/frame-user-field-setters",
+      "sha": "9dbde277fa63fd2061fc071162c4a5bfd73e7a7a",
+      "short_sha": "9dbde27",
+      "published_at": "2026-12-02T02:08:13Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46791308420",
+      "summary_url": "/rogue/perf/branches/fix_frame-user-field-setters/history/9dbde277fa63fd2061fc071162c4a5bfd73e7a7a.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/frame-user-field-setters",
+    "sha": "9dbde277fa63fd2061fc071162c4a5bfd73e7a7a",
+    "short_sha": "9dbde27",
+    "published_at": "2026-12-02T02:08:13Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46791308420",
+    "summary_url": "/rogue/perf/branches/fix_frame-user-field-setters/latest.json"
+  }
+}
