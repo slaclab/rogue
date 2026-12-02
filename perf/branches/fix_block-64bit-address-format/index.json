@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/block-64bit-address-format",
+  "ref_slug": "fix_block-64bit-address-format",
+  "latest_url": "/rogue/perf/branches/fix_block-64bit-address-format/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/block-64bit-address-format",
+      "sha": "7728cce65da26e95ddbac48169224f2d186f5d9f",
+      "short_sha": "7728cce",
+      "published_at": "2026-12-02T01:52:11Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46789536538",
+      "summary_url": "/rogue/perf/branches/fix_block-64bit-address-format/history/7728cce65da26e95ddbac48169224f2d186f5d9f.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/block-64bit-address-format",
+    "sha": "7728cce65da26e95ddbac48169224f2d186f5d9f",
+    "short_sha": "7728cce",
+    "published_at": "2026-12-02T01:52:11Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46789536538",
+    "summary_url": "/rogue/perf/branches/fix_block-64bit-address-format/latest.json"
+  }
+}
