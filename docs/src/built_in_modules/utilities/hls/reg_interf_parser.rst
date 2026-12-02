@@ -6,8 +6,8 @@ HLS Register Interface Parser
 
 The module :py:mod:`~pyrogue.utilities.hls._RegInterfParser` parses HLS-generated
 register header macros and generates a starter Rogue application file
-(``application.py``) containing `RemoteVariable`, `RemoteCommand`, or
-`MemoryDevice` definitions.
+(``application.py``) containing `RemoteVariable` or `RemoteCommand`
+definitions.
 
 Why This Utility Exists
 =======================
@@ -25,7 +25,6 @@ Run the parser module with one output mode:
 
    python -m pyrogue.utilities.hls._RegInterfParser --remoteVariable
    python -m pyrogue.utilities.hls._RegInterfParser --remoteCommand
-   python -m pyrogue.utilities.hls._RegInterfParser --memoryDevice
 
 At runtime, the tool prompts for a zip file path. It extracts the archive,
 searches for a ``*_hw.h`` file, parses ``#define`` macros, groups related macro
@@ -36,7 +35,7 @@ Typical Workflow
 
 1. Build/export your HLS project artifacts.
 2. Provide the generated archive to this utility.
-3. Select output type (`RemoteVariable`, `RemoteCommand`, or `MemoryDevice`).
+3. Select output type (`RemoteVariable` or `RemoteCommand`).
 4. Review/edit the generated ``application.py`` and integrate it into your
    project's Rogue tree.
 
