@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix/prbs-reset-rate-baselines",
+  "ref_slug": "fix_prbs-reset-rate-baselines",
+  "latest_url": "/rogue/perf/branches/fix_prbs-reset-rate-baselines/latest.json",
+  "history": [
+    {
+      "ref_name": "fix/prbs-reset-rate-baselines",
+      "sha": "61346aea25a5470938a2d4d1fb99eb69659fb2d8",
+      "short_sha": "61346ae",
+      "published_at": "2026-12-02T03:20:01Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46800631827",
+      "summary_url": "/rogue/perf/branches/fix_prbs-reset-rate-baselines/history/61346aea25a5470938a2d4d1fb99eb69659fb2d8.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix/prbs-reset-rate-baselines",
+    "sha": "61346aea25a5470938a2d4d1fb99eb69659fb2d8",
+    "short_sha": "61346ae",
+    "published_at": "2026-12-02T03:20:01Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46800631827",
+    "summary_url": "/rogue/perf/branches/fix_prbs-reset-rate-baselines/latest.json"
+  }
+}
