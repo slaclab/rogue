@@ -52,7 +52,7 @@ class TimePlotTop(Display):
             if 'sizeY=' in a:
                 self.sizeY = int(a.split('=')[1])
             if 'title=' in a:
-                self.title = a.split('=')[1]
+                self.title = a.split('=', 1)[1].strip().strip('\'"')
 
         if self.title is None:
             self.title = "Rogue Server: {}".format(os.getenv('ROGUE_SERVERS'))
