@@ -55,7 +55,6 @@ args = parser.parse_args()
 with pyrogue.examples.ExampleRoot(epics4En=args.epics4) as root:
     if args.map:
         root.saveAddressMap('addr_map.csv')
-        root.saveAddressMap('addr_map.h',headerEn=True)
 
     if args.gui:
         import pyrogue.pydm
