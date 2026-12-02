@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T03:20:01Z",
+  "generated_at": "2026-12-02T03:20:25Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-11-10T16:38:39Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/42855412644",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-pydm-default-server-port",
+      "ref_slug": "fix-pydm-default-server-port",
+      "latest_url": "/rogue/perf/branches/fix-pydm-default-server-port/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-pydm-default-server-port",
+          "sha": "ebcac69f859b1d4caada9bed1a3b4b0edb347690",
+          "short_sha": "ebcac69",
+          "published_at": "2026-12-02T03:20:25Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46800762679",
+          "summary_url": "/rogue/perf/branches/fix-pydm-default-server-port/history/ebcac69f859b1d4caada9bed1a3b4b0edb347690.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-pydm-default-server-port",
+        "sha": "ebcac69f859b1d4caada9bed1a3b4b0edb347690",
+        "short_sha": "ebcac69",
+        "published_at": "2026-12-02T03:20:25Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/46800762679",
+        "summary_url": "/rogue/perf/branches/fix-pydm-default-server-port/latest.json"
       }
     },
     {
