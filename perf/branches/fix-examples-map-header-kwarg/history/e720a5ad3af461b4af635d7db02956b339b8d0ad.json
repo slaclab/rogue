@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "ref_name": "fix-examples-map-header-kwarg",
+  "ref_slug": "fix-examples-map-header-kwarg",
+  "sha": "e720a5ad3af461b4af635d7db02956b339b8d0ad",
+  "short_sha": "e720a5a",
+  "run_id": "46796112455",
+  "run_url": "https://github.com/slaclab/rogue/actions/runs/46796112455",
+  "published_at": "2026-12-02T02:43:37Z",
+  "benchmarks": [
+    {
+      "name": "block_gil_contention_drain",
+      "complete": true,
+      "rx_errors": "n/a",
+      "rate_display": "",
+      "notes": [],
+      "primary_metric": null,
+      "raw": {
+        "baseline_s": 0.054625276000024314,
+        "ceiling_s": 10.0,
+        "contended_s": 0.10465586500001223,
+        "drain_count": 42000,
+        "name": "block_gil_contention_drain",
+        "slowdown_ratio": 1.9158871618326587,
+        "threshold_pass": true,
+        "timestamp": 1796179040.1010854
+      }
+    },
+    {
+      "name": "fifo_perf",
+      "complete": true,
+      "rx_errors": 0,
+      "rate_display": "33.428 MB/s",
+      "notes": [
+        "frames=10000/10000",
+        "elapsed=2.853 s"
+      ],
+      "primary_metric": {
+        "key": "throughput_mb_s",
+        "value": 33.427960496493306,
+        "unit": "MB/s",
+        "better": "higher",
+        "display": "33.428 MB/s"
+      },
+      "raw": {
+        "drain_complete": true,
+        "elapsed_sec": 2.852924026000011,
+        "frame_size": 10000,
+        "frames_received": 10000,
+        "frames_sent": 10000,
+        "name": "fifo_perf",
+        "rx_errors": 0,
+        "throughput_mb_s": 33.427960496493306,
+        "timestamp": 1796179043.7335172
+      }
+    },
+    {
+      "name": "stream_bridge_perf",
+      "complete": true,
+      "rx_errors": 0,
+      "rate_display": "32.696 MB/s",
+      "notes": [
+        "frames=10000/10000",
+        "elapsed=2.917 s"
+      ],
+      "primary_metric": {
+        "key": "throughput_mb_s",
+        "value": 32.69639817454613,
+        "unit": "MB/s",
+        "better": "higher",
+        "display": "32.696 MB/s"
+      },
+      "raw": {
+        "drain_complete": true,
+        "elapsed_sec": 2.916756492000019,
+        "frame_size": 10000,
+        "frames_received": 10000,
+        "frames_sent": 10000,
+        "name": "stream_bridge_perf",
+        "rx_errors": 0,
+        "throughput_mb_s": 32.69639817454613,
+        "timestamp": 1796179046.669966
+      }
+    },
+    {
+      "name": "udp_packetizer_perf_v1_jumbo",
+      "complete": true,
+      "rx_errors": 0,
+      "rate_display": "26.942 MB/s",
+      "notes": [
+        "frames=10000/10000",
+        "elapsed=3.540 s",
+        "ver=1",
+        "jumbo=yes"
+      ],
+      "primary_metric": {
+        "key": "throughput_mb_s",
+        "value": 26.942189533047873,
+        "unit": "MB/s",
+        "better": "higher",
+        "display": "26.942 MB/s"
+      },
+      "raw": {
+        "drain_complete": true,
+        "elapsed_sec": 3.5397060630000112,
+        "frame_size": 10000,
+        "frames_received": 10000,
+        "frames_sent": 10000,
+        "jumbo": true,
+        "name": "udp_packetizer_perf_v1_jumbo",
+        "rx_errors": 0,
+        "throughput_mb_s": 26.942189533047873,
+        "timestamp": 1796179051.2999244,
+        "version": 1
+      }
+    },
+    {
+      "name": "udp_packetizer_perf_v1_std",
+      "complete": true,
+      "rx_errors": 0,
+      "rate_display": "21.868 MB/s",
+      "notes": [
+        "frames=10000/10000",
+        "elapsed=4.361 s",
+        "ver=1",
+        "jumbo=no"
+      ],
+      "primary_metric": {
+        "key": "throughput_mb_s",
+        "value": 21.867935032333527,
+        "unit": "MB/s",
+        "better": "higher",
+        "display": "21.868 MB/s"
+      },
+      "raw": {
+        "drain_complete": true,
+        "elapsed_sec": 4.361062509999982,
+        "frame_size": 10000,
+        "frames_received": 10000,
+        "frames_sent": 10000,
+        "jumbo": false,
+        "name": "udp_packetizer_perf_v1_std",
+        "rx_errors": 0,
+        "throughput_mb_s": 21.867935032333527,
+        "timestamp": 1796179061.2260997,
+        "version": 1
+      }
+    },
+    {
+      "name": "udp_packetizer_perf_v2_jumbo",
+      "complete": true,
+      "rx_errors": 0,
+      "rate_display": "26.771 MB/s",
+      "notes": [
+        "frames=10000/10000",
+        "elapsed=3.562 s",
+        "ver=2",
+        "jumbo=yes"
+      ],
+      "primary_metric": {
+        "key": "throughput_mb_s",
+        "value": 26.77113249956756,
+        "unit": "MB/s",
+        "better": "higher",
+        "display": "26.771 MB/s"
+      },
+      "raw": {
+        "drain_complete": true,
+        "elapsed_sec": 3.5623233959999823,
+        "frame_size": 10000,
+        "frames_received": 10000,
+        "frames_sent": 10000,
+        "jumbo": true,
+        "name": "udp_packetizer_perf_v2_jumbo",
+        "rx_errors": 0,
+        "throughput_mb_s": 26.77113249956756,
+        "timestamp": 1796179055.8636825,
+        "version": 2
+      }
+    },
+    {
+      "name": "udp_packetizer_perf_v2_std",
+      "complete": true,
+      "rx_errors": 0,
+      "rate_display": "20.912 MB/s",
+      "notes": [
+        "frames=10000/10000",
+        "elapsed=4.560 s",
+        "ver=2",
+        "jumbo=no"
+      ],
+      "primary_metric": {
+        "key": "throughput_mb_s",
+        "value": 20.912414810859662,
+        "unit": "MB/s",
+        "better": "higher",
+        "display": "20.912 MB/s"
+      },
+      "raw": {
+        "drain_complete": true,
+        "elapsed_sec": 4.560326126999996,
+        "frame_size": 10000,
+        "frames_received": 10000,
+        "frames_sent": 10000,
+        "jumbo": false,
+        "name": "udp_packetizer_perf_v2_std",
+        "rx_errors": 0,
+        "throughput_mb_s": 20.912414810859662,
+        "timestamp": 1796179066.7878091,
+        "version": 2
+      }
+    },
+    {
+      "name": "variable_rate_perf_linkedGetRate",
+      "complete": true,
+      "rx_errors": "n/a",
+      "rate_display": "8739.483 ns/op, 114423 ops/s",
+      "notes": [
+        "cycles=2137181476.000",
+        "threshold_pass=yes"
+      ],
+      "primary_metric": {
+        "key": "avg_ns",
+        "value": 8739.48323,
+        "unit": "ns/op",
+        "better": "lower",
+        "display": "8739.483 ns/op"
+      },
+      "raw": {
+        "avg_ns": 8739.48323,
+        "benchmark": "linkedGetRate",
+        "cycles": 2137181476.0,
+        "max_avg_ns": 26666.666666666668,
+        "max_cycles": 8000000000.0,
+        "name": "variable_rate_perf_linkedGetRate",
+        "rate_hz": 114423,
+        "threshold_pass": true,
+        "timestamp": 1796179072.2680335
+      }
+    },
+    {
+      "name": "variable_rate_perf_linkedSetRate",
+      "complete": true,
+      "rx_errors": "n/a",
+      "rate_display": "12560.263 ns/op, 79616 ops/s",
+      "notes": [
+        "cycles=3071532366.000",
+        "threshold_pass=yes"
+      ],
+      "primary_metric": {
+        "key": "avg_ns",
+        "value": 12560.26263,
+        "unit": "ns/op",
+        "better": "lower",
+        "display": "12560.263 ns/op"
+      },
+      "raw": {
+        "avg_ns": 12560.26263,
+        "benchmark": "linkedSetRate",
+        "cycles": 3071532366.0,
+        "max_avg_ns": 30000.0,
+        "max_cycles": 9000000000.0,
+        "name": "variable_rate_perf_linkedSetRate",
+        "rate_hz": 79616,
+        "threshold_pass": true,
+        "timestamp": 1796179071.3937109
+      }
+    },
+    {
+      "name": "variable_rate_perf_localGetRate",
+      "complete": true,
+      "rx_errors": "n/a",
+      "rate_display": "1803.465 ns/op, 554488 ops/s",
+      "notes": [
+        "cycles=441028983.000",
+        "threshold_pass=yes"
+      ],
+      "primary_metric": {
+        "key": "avg_ns",
+        "value": 1803.46511,
+        "unit": "ns/op",
+        "better": "lower",
+        "display": "1803.465 ns/op"
+      },
+      "raw": {
+        "avg_ns": 1803.46511,
+        "benchmark": "localGetRate",
+        "cycles": 441028983.0,
+        "max_avg_ns": 20000.0,
+        "max_cycles": 6000000000.0,
+        "name": "variable_rate_perf_localGetRate",
+        "rate_hz": 554488,
+        "threshold_pass": true,
+        "timestamp": 1796179070.1373367
+      }
+    },
+    {
+      "name": "variable_rate_perf_localSetRate",
+      "complete": true,
+      "rx_errors": "n/a",
+      "rate_display": "2418.457 ns/op, 413486 ops/s",
+      "notes": [
+        "cycles=591423459.000",
+        "threshold_pass=yes"
+      ],
+      "primary_metric": {
+        "key": "avg_ns",
+        "value": 2418.45733,
+        "unit": "ns/op",
+        "better": "lower",
+        "display": "2418.457 ns/op"
+      },
+      "raw": {
+        "avg_ns": 2418.45733,
+        "benchmark": "localSetRate",
+        "cycles": 591423459.0,
+        "max_avg_ns": 26666.666666666668,
+        "max_cycles": 8000000000.0,
+        "name": "variable_rate_perf_localSetRate",
+        "rate_hz": 413486,
+        "threshold_pass": true,
+        "timestamp": 1796179069.9565902
+      }
+    },
+    {
+      "name": "variable_rate_perf_remoteGetRate",
+      "complete": true,
+      "rx_errors": "n/a",
+      "rate_display": "7848.337 ns/op, 127415 ops/s",
+      "notes": [
+        "cycles=1919257357.000",
+        "threshold_pass=yes"
+      ],
+      "primary_metric": {
+        "key": "avg_ns",
+        "value": 7848.33731,
+        "unit": "ns/op",
+        "better": "lower",
+        "display": "7848.337 ns/op"
+      },
+      "raw": {
+        "avg_ns": 7848.33731,
+        "benchmark": "remoteGetRate",
+        "cycles": 1919257357.0,
+        "max_avg_ns": 20000.0,
+        "max_cycles": 6000000000.0,
+        "name": "variable_rate_perf_remoteGetRate",
+        "rate_hz": 127415,
+        "threshold_pass": true,
+        "timestamp": 1796179069.7144158
+      }
+    },
+    {
+      "name": "variable_rate_perf_remoteSetNvRate",
+      "complete": true,
+      "rx_errors": "n/a",
+      "rate_display": "9812.068 ns/op, 101915 ops/s",
+      "notes": [
+        "cycles=2399483793.000",
+        "threshold_pass=yes"
+      ],
+      "primary_metric": {
+        "key": "avg_ns",
+        "value": 9812.06766,
+        "unit": "ns/op",
+        "better": "lower",
+        "display": "9812.068 ns/op"
+      },
+      "raw": {
+        "avg_ns": 9812.06766,
+        "benchmark": "remoteSetNvRate",
+        "cycles": 2399483793.0,
+        "max_avg_ns": 23333.333333333332,
+        "max_cycles": 7000000000.0,
+        "name": "variable_rate_perf_remoteSetNvRate",
+        "rate_hz": 101915,
+        "threshold_pass": true,
+        "timestamp": 1796179068.92925
+      }
+    },
+    {
+      "name": "variable_rate_perf_remoteSetRate",
+      "complete": true,
+      "rx_errors": "n/a",
+      "rate_display": "11450.087 ns/op, 87335 ops/s",
+      "notes": [
+        "cycles=2800048100.000",
+        "threshold_pass=yes"
+      ],
+      "primary_metric": {
+        "key": "avg_ns",
+        "value": 11450.08682,
+        "unit": "ns/op",
+        "better": "lower",
+        "display": "11450.087 ns/op"
+      },
+      "raw": {
+        "avg_ns": 11450.08682,
+        "benchmark": "remoteSetRate",
+        "cycles": 2800048100.0,
+        "max_avg_ns": 26666.666666666668,
+        "max_cycles": 8000000000.0,
+        "name": "variable_rate_perf_remoteSetRate",
+        "rate_hz": 87335,
+        "threshold_pass": true,
+        "timestamp": 1796179067.947712
+      }
+    }
+  ]
+}
