@@ -1,0 +1,23 @@
+{
+  "ref_name": "fix-packetizer-v1-empty-frame",
+  "ref_slug": "fix-packetizer-v1-empty-frame",
+  "latest_url": "/rogue/perf/branches/fix-packetizer-v1-empty-frame/latest.json",
+  "history": [
+    {
+      "ref_name": "fix-packetizer-v1-empty-frame",
+      "sha": "6df5c9813217b7f12e36ef68a92eb71296ee7169",
+      "short_sha": "6df5c98",
+      "published_at": "2026-12-02T03:40:01Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/46802116441",
+      "summary_url": "/rogue/perf/branches/fix-packetizer-v1-empty-frame/history/6df5c9813217b7f12e36ef68a92eb71296ee7169.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "fix-packetizer-v1-empty-frame",
+    "sha": "6df5c9813217b7f12e36ef68a92eb71296ee7169",
+    "short_sha": "6df5c98",
+    "published_at": "2026-12-02T03:40:01Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/46802116441",
+    "summary_url": "/rogue/perf/branches/fix-packetizer-v1-empty-frame/latest.json"
+  }
+}
