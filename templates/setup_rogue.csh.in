@@ -11,6 +11,10 @@ if ( ! $?DYLD_LIBRARY_PATH ) then
    setenv DYLD_LIBRARY_PATH ""
 endif
 
+if ( ! $?PYQTDESIGNERPATH ) then
+   setenv PYQTDESIGNERPATH ""
+endif
+
 # Rogue directory
 setenv ROGUE_DIR @ROGUE_DIR@
 setenv ROGUE_VERSION @ROGUE_VERSION@
