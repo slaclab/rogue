@@ -290,7 +290,7 @@ void rps::SrpV3::acceptFrame(ris::FramePtr frame) {
             tran->error("FPGA register bus timeout detected in hardware");
         else
             tran->error("Non zero status message returned on fpga register bus in hardware: 0x%" PRIx32, tail[0]);
-        log_->warning("Error detected for ID id=%" PRIu32 ", tail=0x%0.8" PRIx32, id, tail[0]);
+        log_->warning("Error detected for ID id=%" PRIu32 ", tail=0x%08" PRIx32, id, tail[0]);
         return;
     }
 
