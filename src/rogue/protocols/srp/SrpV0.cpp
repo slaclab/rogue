@@ -258,8 +258,8 @@ void rps::SrpV0::acceptFrame(ris::FramePtr frame) {
         else if (tail[0] & 0x10000)
             tran->error("Axi bus returned fail status in hardware");
         else
-            tran->error("Non zero status message returned on axi bus in hardware: 0x%" PRIu32, tail[0]);
-        log_->warning("Error detected for ID id=%" PRIu32 ", tail=0x%0.8" PRIu32, id, tail[0]);
+            tran->error("Non zero status message returned on axi bus in hardware: 0x%" PRIx32, tail[0]);
+        log_->warning("Error detected for ID id=%" PRIu32 ", tail=0x%08" PRIx32, id, tail[0]);
         return;
     }
 

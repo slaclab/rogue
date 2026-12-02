@@ -168,7 +168,7 @@ void rha::AxiMemMap::runThread() {
             }
 
             log_->debug("Transaction id=%" PRIu32 ", addr 0x%016" PRIx64 ". Size=%" PRIu32 ", type=%" PRIu32
-                        ", data=0x%08" PRIu32,
+                        ", data=0x%08" PRIx32,
                         tran->id(),
                         tran->address(),
                         tran->size(),
