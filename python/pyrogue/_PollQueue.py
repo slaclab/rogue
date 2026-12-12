@@ -160,45 +160,23 @@ class PollQueue(object):
     def _poll(self) -> None:
         """Run by the poll thread"""
         while True:
-
-            # Evaluate the idle condition and wait under the same lock hold so a
-            # stop or unpause notify issued between the check and the wait
-            # cannot be lost.
             with self._condLock:
-                idle = self.empty() or self.paused()
-                if idle:
-                    self._condLock.wait_for(
-                        lambda: not self._run or not (self.empty() or self.paused()))
-
-            if idle:
+                # Check all polling controls under the same lock as dispatch.
+                # PollEn can change during either a timed wait or a pollBlock().
+                self._condLock.wait_for(
+                    lambda: not self._run or (
+                        not self.empty() and not self.paused() and self.blockCount == 0))
                 if self._run is False:
                     self._log.info("PollQueue thread exiting")
                     return
-                else:
-                    continue
-            else:
-                # Sleep until the top entry is ready to be polled
-                # Or a new entry is added by updatePollInterval
-                now = datetime.datetime.now()
-                readTime = self.peek().readTime
-                waitTime = (readTime - now).total_seconds()
-                with self._condLock:
+
+                waitTime = (self.peek().readTime - datetime.datetime.now()).total_seconds()
+                if waitTime > 0:
                     self._log.debug("Poll thread sleeping for %s", waitTime)
                     self._condLock.wait(waitTime)
+                    continue
 
-            self._log.debug("Global reference count: %s", sys.getrefcount(None))
-
-            with self._condLock:
-                # Stop the thread if someone set run to False
-                if self._run is False:
-                    self._log.info("PollQueue thread exiting")
-                    return
-
-                # Wait for block count to be zero, honoring a stop request
-                self._condLock.wait_for(lambda: self.blockCount == 0 or not self._run)
-                if self._run is False:
-                    self._log.info("PollQueue thread exiting")
-                    return
+                self._log.debug("Global reference count: %s", sys.getrefcount(None))
 
                 # Start update capture
                 with self._root.updateGroup():

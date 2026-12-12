@@ -237,6 +237,50 @@ class SequencedDevice(pr.Device):
         self.read_calls += 1
 
 
+@pytest.mark.parametrize('blocked', [False, True], ids=['timer', 'poll-block'])
+def test_poll_pause_during_wait_defers_due_reads_until_resume(blocked, monkeypatch, wait_until):
+    from conftest import MemoryRoot
+
+    root = MemoryRoot(initRead=False, initWrite=False)
+    dev = SequencedDevice(name='Device', memBase=root._mem)
+    root.add(dev)
+    queue = root._pollQueue
+    waiting = threading.Event()
+    idle = threading.Event()
+    wait = queue._condLock.wait
+
+    def observe_wait(timeout=None):
+        if queue.paused():
+            if waiting.is_set() and queue.blockCount == 0:
+                idle.set()
+        elif blocked and timeout is None and queue.blockCount > 0:
+            waiting.set()
+        elif not blocked and timeout is not None and timeout > 0:
+            waiting.set()
+        return wait(timeout)
+
+    monkeypatch.setattr(queue._condLock, 'wait', observe_wait)
+    with root:
+        dev.First.setPollInterval(30)
+        with root.pollBlock() if blocked else contextlib.nullcontext():
+            root.PollEn.set(True)
+            assert waiting.wait(timeout=2)
+            root.PollEn.set(False)
+            before = list(dev.batches)
+            if not blocked:
+                # Wake the timer with a newly due block while polling is off.
+                dev.Second.setPollInterval(30)
+
+        # Wait until the worker has handled the wakeup and gone idle.
+        assert idle.wait(timeout=2)
+        assert dev.batches == before
+        root.PollEn.set(True)
+        assert wait_until(lambda: dev.read_calls == len(before) + 1)
+        root.PollEn.set(False)
+        expected = 'First' if blocked else 'Second'
+        assert dev.batches == before + [(expected,)]
+
+
 def test_poll_hook_batches_by_immediate_owner_and_keeps_selection(wait_until):
     from conftest import MemoryRoot
 
