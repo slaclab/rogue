@@ -252,7 +252,7 @@ Signature:
 
 .. code-block:: python
 
-   readBlocks(*, recurse=True, variable=None, waitEach=False, index=-1, **kwargs)
+   readBlocks(*, blocks=None, recurse=True, variable=None, waitEach=False, index=-1, **kwargs)
 
 Important parameters:
 
@@ -260,6 +260,10 @@ Important parameters:
   Include child Devices when ``True``.
 * ``variable``:
   Read only one Variable's Block.
+* ``blocks``:
+  Read the supplied local Blocks in order, including Blocks with
+  ``bulkOpEn=False``. This selection ignores ``recurse``. An empty selection
+  reads nothing. Supplying both ``variable`` and ``blocks`` raises ``ValueError``.
 * ``waitEach``:
   Wait after each transaction.
 * ``index``:
@@ -274,7 +278,7 @@ Signature:
 
 .. code-block:: python
 
-   waitBlocks(*, recurse=True, variable=None, **kwargs)
+   waitBlocks(*, blocks=None, recurse=True, variable=None, **kwargs)
 
 Important parameters:
 
@@ -282,7 +286,9 @@ Important parameters:
   Include child Devices when ``True``.
 * ``variable``:
   Wait only on one Variable's Block.
-  This waits for the pending transaction on that Block to complete.
+* ``blocks``:
+  Wait for the supplied Blocks only. ``readAndWaitBlocks(blocks=...)``
+  uses the same selection for both phases.
 * ``**kwargs``:
   Passed through to the transaction helper.
 
@@ -328,6 +334,12 @@ hardware-side backpressure makes deferred completion less desirable.
 
 How To Override Properly
 ========================
+
+To use the same override for polling, decorate it with
+``@pr.pollWithReadBlocks`` and handle ``blocks`` explicitly. Older overrides
+continue to receive only explicit reads. Callers should check that a custom
+override supports selections before passing ``blocks`` directly.
+See :doc:`/pyrogue_tree/core/poll_queue` for an example.
 
 The normal reason to override these methods is that the hardware needs extra
 ordering around the default traversal. Before overriding, it helps to separate

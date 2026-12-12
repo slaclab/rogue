@@ -35,7 +35,8 @@ At runtime, PollQueue:
 
 * Tracks poll entries per Block (not per Variable)
 * Schedules reads using a time-ordered heap
-* Issues Block read transactions with ``startTransaction(..., Read)``
+* Groups due Blocks for Devices that opt into selected reads
+* By default, issues Block reads with ``startTransaction(..., Read)``
 * Waits for completion via ``waitTransaction``
 * Wraps each poll batch in ``root.updateGroup()`` so updates are coalesced
 
@@ -65,6 +66,43 @@ There is one special case for Variables without a hardware Block:
 The implementation also schedules new poll entries for immediate service when
 polling is enabled. In practice, a newly polled Variable usually gets its
 first background read right away rather than waiting for one full interval.
+
+Device-Specific Acquisition
+===========================
+
+Polling normally starts a transaction directly on each due Block. To use
+a custom read sequence, mark the override as shown below. This example
+assumes the Device has a FreezeDebug command that holds its register bank
+stable until all selected reads finish.
+
+.. code-block:: python
+
+   @pr.pollWithReadBlocks
+   def readBlocks(self, *, blocks=None, recurse=True, variable=None, **kwargs):
+       self.FreezeDebug(1)
+       try:
+           kwargs['waitEach'] = True
+           super().readBlocks(blocks=blocks, recurse=recurse,
+                              variable=variable, **kwargs)
+       finally:
+           self.FreezeDebug(0)
+
+Only the effective method on the immediate owner matters. An inherited
+decorated method remains opted in. An undecorated replacement resumes direct
+polling, even if it accepts ``**kwargs``. Existing overrides retain their behavior.
+
+PollQueue starts ordinary transactions first. For each enabled, opted-in
+Device it calls ``readBlocks(recurse=False, blocks=due)`` once with the local
+Blocks due in that batch, including explicitly polled ``bulkOpEn=False``
+Blocks. The Device can reorder or combine reads to meet hardware requirements.
+Each Block retains its own interval. The scheduler waits on the original
+Blocks. Complete extra transactions inside the override and avoid recursive
+reads. An exception is logged and other Devices and later polls continue.
+
+Overrides run on the existing polling thread under its scheduler lock.
+Long operations delay later polls. Avoid polling controls inside the
+override or while holding a lock required by it. Keep cached getters free
+of hardware operations.
 
 Control and Lifecycle
 =====================

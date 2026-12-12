@@ -28,6 +28,18 @@ from pyrogue._HelperFunctions import _resolve_deprecated_bool, _warn_deprecated
 import rogue.interfaces.memory as rim
 
 
+def pollWithReadBlocks(function: Callable[..., None]) -> Callable[..., None]:
+    """Opt a Device.readBlocks override into selected background reads.
+
+    PollQueue calls the decorated method once per due batch with
+    ``recurse=False`` and ``blocks`` containing the Device's due Blocks.
+    The override must complete any additional transactions it initiates.
+    Replacing the method in a subclass requires opting in again.
+    """
+    function._pollWithReadBlocks = True
+    return function
+
+
 class EnableVariable(pr.BaseVariable):
     """Enable flag variable with dependency-aware reporting.
 
@@ -591,6 +603,7 @@ class Device(pr.Node,rim.Hub):
     def readBlocks(
         self,
         *,
+        blocks: Iterable[Any] | None = None,
         recurse: bool = True,
         variable: Any | None = None,
         waitEach: bool | None = None,
@@ -602,6 +615,9 @@ class Device(pr.Node,rim.Hub):
 
         Parameters
         ----------
+        blocks : iterable, optional
+            Exact selection of local Blocks, including bulk-excluded Blocks.
+            Ignores recurse. Mutually exclusive with variable.
         recurse : bool, optional (default = True)
             If True, recurse into child devices.
         variable : object, optional
@@ -623,7 +639,11 @@ class Device(pr.Node,rim.Hub):
             default=False,
         ) or self.forceWaitEach
 
-        if variable is not None:
+        if blocks is not None:
+            if variable is not None:
+                raise ValueError('Specify either blocks or variable')
+            pr.readBlocks(blocks, waitEach=waitEach, **kwargs)
+        elif variable is not None:
             pr.startTransaction(variable._block, type=rim.Read, wait=waitEach, variable=variable, index=index, **kwargs)
 
         else:
@@ -638,6 +658,7 @@ class Device(pr.Node,rim.Hub):
     def waitBlocks(
         self,
         *,
+        blocks: Iterable[Any] | None = None,
         recurse: bool = True,
         variable: Any | None = None,
         **kwargs: Any,
@@ -646,6 +667,9 @@ class Device(pr.Node,rim.Hub):
 
         Parameters
         ----------
+        blocks : iterable, optional
+            Exact selection of local Blocks, including bulk-excluded Blocks.
+            Ignores recurse. Mutually exclusive with variable.
         recurse : bool, optional (default = True)
             If True, recurse into child devices.
         variable : object, optional
@@ -653,7 +677,11 @@ class Device(pr.Node,rim.Hub):
         **kwargs : Any
             Additional arguments passed through to the transaction.
         """
-        if variable is not None:
+        if blocks is not None:
+            if variable is not None:
+                raise ValueError('Specify either blocks or variable')
+            pr.waitBlocks(blocks, **kwargs)
+        elif variable is not None:
             pr.waitTransaction(variable._block, **kwargs)
 
         else:
@@ -719,12 +747,16 @@ class Device(pr.Node,rim.Hub):
         variable: Any | None = None,
         waitEach: bool | None = None,
         *,
+        blocks: Iterable[Any] | None = None,
         checkEach: bool | None = None,
     ) -> None:
         """Read blocks and wait for read transactions to complete.
 
         Parameters
         ----------
+        blocks : iterable, optional
+            Exact selection of local Blocks, including bulk-excluded Blocks.
+            Ignores recurse. Mutually exclusive with variable.
         recurse : bool, optional (default = True)
             If True, recurse into child devices.
         variable : object, optional
@@ -741,6 +773,14 @@ class Device(pr.Node,rim.Hub):
             old_value=checkEach,
             default=False,
         )
+        if blocks is not None:
+            if variable is not None:
+                raise ValueError('Specify either blocks or variable')
+            selected = tuple(blocks)
+            self.readBlocks(recurse=False, blocks=selected, waitEach=waitEach)
+            self.waitBlocks(recurse=False, blocks=selected)
+            return
+
         self.readBlocks(recurse=recurse, variable=variable, waitEach=waitEach)
         self.waitBlocks(recurse=recurse, variable=variable)
 

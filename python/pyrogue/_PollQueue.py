@@ -206,19 +206,34 @@ class PollQueue(object):
                     # Pop all timed out entries from the queue
                     now = datetime.datetime.now()
                     blockEntries = []
+                    deviceBlocks = {}
                     for entry in self._expiredEntries(now):
                         self._log.debug("Polling Block %s", entry.block.path)
                         blockEntries.append(entry)
                         try:
-                            pr.startTransaction(entry.block, type=rogue.interfaces.memory.Read)
+                            variables = entry.block.variables
+                            device = variables[0].parent if variables else None
+                            if device is not None and getattr(device.readBlocks, '_pollWithReadBlocks', False):
+                                deviceBlocks.setdefault(device, []).append(entry.block)
+                            else:
+                                pr.startTransaction(entry.block, type=rogue.interfaces.memory.Read)
                         except Exception as e:
-                            pr.logException(self._log,e)
+                            pr.logException(self._log, e)
 
                         # Update the entry with new read time
                         entry.readTime = now + entry.interval
                         entry.count = next(self._counter)
                         # Push the updated entry back into the queue
                         heapq.heappush(self._pq, entry)
+
+                    # Start ordinary reads first so they can overlap a device's
+                    # synchronous acquisition. Only marked overrides get batches.
+                    for device, blocks in deviceBlocks.items():
+                        try:
+                            if device.enable.value() is True:
+                                device.readBlocks(recurse=False, blocks=blocks)
+                        except Exception as e:
+                            pr.logException(self._log, e)
 
                     for entry in blockEntries:
                         try:
