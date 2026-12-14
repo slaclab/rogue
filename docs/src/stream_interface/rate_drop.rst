@@ -117,9 +117,10 @@ sparse subset of the traffic.
 Logging
 =======
 
-``RateDrop`` does not create a Rogue logger or expose a runtime ``setDebug(...)``
-helper. If you want to inspect the thinned stream payload, attach a debug
-``Slave`` downstream and enable ``setDebug(maxBytes, name)`` there.
+``RateDrop`` has no dedicated logger. Although it inherits ``setDebug()`` from
+``Slave``, its ``acceptFrame()`` implementation does not use the inherited debug
+output. To inspect forwarded frames, attach a downstream ``Slave`` and enable
+``setDebug(maxBytes, name)`` there.
 
 What To Explore Next
 ====================
