@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyrogue._Process &mdash; Rogue v6.17.0-25-gd448f8c92 documentation</title>
+  <title>pyrogue._Process &mdash; Rogue v6.17.0-34-gc8ee85286 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../../_static/slac-favicon-192.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=03bce61e"></script>
+      <script src="../../_static/documentation_options.js?v=295ab349"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -194,12 +194,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pr</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span>
             <span class="n">name</span><span class="o">=</span><span class="s1">'Progress'</span><span class="p">,</span>
             <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">'Pct'</span><span class="p">,</span>
             <span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
             <span class="n">disp</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{:1.2f}</span><span class="s1">'</span><span class="p">,</span>
             <span class="n">localSet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_clampProgressValue</span><span class="p">,</span>
             <span class="n">pollInterval</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s1">'Percent complete: 0 - 100 %.'</span><span class="p">))</span>
+            <span class="n">description</span><span class="o">=</span><span class="s1">'Fractional completion: 0.0 - 1.0.'</span><span class="p">))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pr</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span>
             <span class="n">name</span><span class="o">=</span><span class="s1">'Message'</span><span class="p">,</span>
