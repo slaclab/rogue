@@ -144,10 +144,10 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     // transport in sequence and acknowledge order. Taken before txMtx_, which
     // is dropped before sendFrame() so an ack delivered by the transport
     // inside that call can still be processed. A blocking transport send
-    // therefore delays the state thread's next NULL/ACK or retransmission by
-    // one send, but never ack processing in transportRx(). retransmit()
-    // decides whether a slot is due under txMtx_ alone so the per-pass scan
-    // does not wait behind an in-flight send.
+    // therefore delays the state thread's next NULL/ACK by one send, but
+    // never ack processing in transportRx(). retransmit() never waits for
+    // it: a slot that falls due behind an in-flight send is left for the
+    // next pass of the state thread.
     std::mutex txSendMtx_;
 
     // Time values
@@ -432,14 +432,20 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     // Must be called with txMtx_ released.
     void releaseHeaders(std::vector<std::shared_ptr<rogue::protocols::rssi::Header> >& heads);
 
-    // Method to transit a frame with proper updates
-    void transportTx(std::shared_ptr<rogue::protocols::rssi::Header> head, bool seqUpdate, bool txReset);
+    // Method to transit a frame with proper updates. With admit set the frame
+    // is application data: it is sent only while the link is open and the
+    // negotiated window has room, and false is returned when it is not.
+    bool transportTx(std::shared_ptr<rogue::protocols::rssi::Header> head,
+                     bool seqUpdate,
+                     bool txReset,
+                     bool admit = false);
 
-    // Method to retransmit a frame
+    // Method to retransmit a frame: 1 sent, 0 not due, -1 limit reached,
+    // 2 due but left for the next pass because another send is in flight.
     int8_t retransmit(uint8_t id);
 
-    // Retransmit decision for one tx slot: 1 due, 0 not due, -1 limit reached.
-    // Caller holds txMtx_.
+    // Retransmit decision for one tx slot: 1 due, 0 not due or peer busy,
+    // -1 limit reached. Caller holds txMtx_.
     int8_t retranDue(const std::shared_ptr<rogue::protocols::rssi::Header>& head);
 
     /** Convert rssi time to time structure */
