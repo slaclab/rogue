@@ -9,6 +9,8 @@
 # contained in the LICENSE.txt file.
 #-----------------------------------------------------------------------------
 
+from collections import Counter
+
 import pytest
 
 try:
@@ -26,15 +28,14 @@ from pyrogue.pydm.widgets.time_plotter import ColorSelector
 
 def test_give_back_color_returns_color_to_pool():
     cs = ColorSelector()
-    poolSize = len(cs._colorList)
+    original = Counter(cs._colorList)
 
     color = cs.take_color('x')
-    assert color not in cs._colorList
-    assert len(cs._colorList) == poolSize - 1
+    # The palette can contain multiple copies of the selected color.
+    assert Counter(cs._colorList) + Counter([color]) == original
 
     cs.give_back_color('x')
-    assert color in cs._colorList
-    assert len(cs._colorList) == poolSize
+    assert Counter(cs._colorList) == original
 
 
 def test_give_back_color_allows_color_to_be_taken_again():
