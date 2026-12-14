@@ -136,11 +136,9 @@ void rim::Hub::doTransaction(rim::TransactionPtr tran) {
             subTran->type_    = tran->type();
             subTransactions.push_back(subTran);
 
-            log_->debug("Created subTransaction %" PRIu32 ", parent=%" PRIu32 ", iter=%" PRIx32 ", size=%" PRIu32
-                        ", address=%" PRIx64,
+            log_->debug("Created subTransaction %" PRIu32 ", parent=%" PRIu32 ", size=%" PRIu32 ", address=%" PRIx64,
                         subTran->id_,
                         tran->id_,
-                        subTran->iter_,
                         subTran->size_,
                         subTran->address_);
         }
