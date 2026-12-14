@@ -81,12 +81,11 @@ class Process(pr.Device):
         self.add(pr.LocalVariable(
             name='Progress',
             mode='RO',
-            units='Pct',
             value=0.0,
             disp = '{:1.2f}',
             localSet=self._clampProgressValue,
             pollInterval=1.0,
-            description='Percent complete: 0 - 100 %.'))
+            description='Fractional completion: 0.0 - 1.0.'))
 
         self.add(pr.LocalVariable(
             name='Message',
@@ -295,7 +294,7 @@ class Process(pr.Device):
                 self._process()
         except Exception as e:
             pr.logException(self._log,e)
-            self.Message.setDisp("Stopped after error!")
+            self.Message.setDisp(f"Error: {e}")
 
         self.Running.set(False)
 

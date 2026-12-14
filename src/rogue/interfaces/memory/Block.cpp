@@ -378,7 +378,7 @@ bool rim::Block::checkTransaction() {
 
         if (err != "") {
             throw(rogue::GeneralError::create("Block::checkTransaction",
-                                              "Transaction error for block %s with address 0x%.8x. Error %s",
+                                              "Transaction error for block %s with address 0x%.8" PRIx64 ". Error %s",
                                               path_.c_str(),
                                               address(),
                                               err.c_str()));
@@ -500,7 +500,7 @@ void rim::Block::addVariables(std::vector<rim::VariablePtr> variables) {
                     if (anyBits(excMask, (*vit)->bitOffset_[x], (*vit)->bitSize_[x]))
                         throw(rogue::GeneralError::create(
                             "Block::addVariables",
-                            "Variable bit overlap detected for block %s with address 0x%.8x and variable %s",
+                            "Variable bit overlap detected for block %s with address 0x%.8" PRIx64 " and variable %s",
                             path_.c_str(),
                             address(),
                             (*vit)->name_.c_str()));
@@ -520,9 +520,8 @@ void rim::Block::addVariables(std::vector<rim::VariablePtr> variables) {
                 }
 
                 bLog_->debug(
-                    "Adding variable %s to block %s at offset 0x%.8x, bitIdx=%i, bitOffset %i, bitSize %i, mode %s, "
-                    "verifyEn "
-                    "%d " PRIx64,
+                    "Adding variable %s to block %s at offset 0x%.8" PRIx64
+                    ", bitIdx=%i, bitOffset %i, bitSize %i, mode %s, verifyEn %d",
                     (*vit)->name_.c_str(),
                     path_.c_str(),
                     offset_,
@@ -545,7 +544,7 @@ void rim::Block::addVariables(std::vector<rim::VariablePtr> variables) {
                     if (anyBits(excMask, x * (*vit)->valueStride_ + (*vit)->bitOffset_[0], (*vit)->valueBits_))
                         throw(rogue::GeneralError::create(
                             "Block::addVariables",
-                            "Variable bit overlap detected for block %s with address 0x%.8x and variable %s",
+                            "Variable bit overlap detected for block %s with address 0x%.8" PRIx64 " and variable %s",
                             path_.c_str(),
                             address(),
                             (*vit)->name_.c_str()));
@@ -565,8 +564,8 @@ void rim::Block::addVariables(std::vector<rim::VariablePtr> variables) {
                 }
 
                 bLog_->debug(
-                    "Adding variable %s to block %s at offset 0x%.8x, index=%i, valueOffset=%i, valueBits %i, mode %s, "
-                    "verifyEn %d",
+                    "Adding variable %s to block %s at offset 0x%.8" PRIx64
+                    ", index=%i, valueOffset=%i, valueBits %i, mode %s, verifyEn %d",
                     (*vit)->name_.c_str(),
                     path_.c_str(),
                     offset_,
@@ -583,7 +582,8 @@ void rim::Block::addVariables(std::vector<rim::VariablePtr> variables) {
     for (x = 0; x < size_; x++) {
         if (oleMask[x] & excMask[x])
             throw(rogue::GeneralError::create("Block::addVariables",
-                                              "Variable bit mask overlap detected for block %s with address 0x%.8x",
+                                              "Variable bit mask overlap detected for block %s with address "
+                                              "0x%.8" PRIx64,
                                               path_.c_str(),
                                               address()));
 
