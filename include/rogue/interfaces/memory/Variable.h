@@ -1143,8 +1143,9 @@ class VariableWrap : public rogue::interfaces::memory::Variable,
      *
      * @details
      * Converts the Python value to shadow memory using the setter selected by
-     * the variable's model. The call is a no-op when no setter is configured
-     * or when the owning block is in Python transaction mode.
+     * the variable's model. The call returns without updating shadow memory
+     * if the setter pointer is null or the owning block has blocked Python
+     * transactions.
      *
      * Exposed as `_set()` in Python.
      *
