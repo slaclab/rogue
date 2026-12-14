@@ -151,7 +151,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classrogue_1_1interfaces_1_1stream_1_1RateDrop.html#ae763fab025cf0a3c94821b66435e8c59">   81</a></span><span class="keywordtype">void</span> ris::RateDrop::acceptFrame(<a class="code hl_typedef" href="namespacerogue_1_1interfaces_1_1stream.html#aabbfca1143d6d05a2bb0afc11e667778">ris::FramePtr</a> frame) {</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keyword">struct </span>timeval currTime;</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="comment">// Dropping based upon frame count, if countPeriod_ is zero we never drop</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="comment">// Count mode: forward one frame, then drop dropTarget_ frames (dropTarget_ == 0 never drops)</span></div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">if</span> (!periodFlag_) {</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">if</span> (dropCount_++ == dropTarget_) {</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            sendFrame(frame);</div>
