@@ -714,7 +714,7 @@ class ColorSelector():
 
     def give_back_color(self, channel: str) -> None:
 
-        color = self.currentDict.pop(channel)
+        color = self._currentDict.pop(channel)
         self._colorList.append(color)
         random.shuffle(self._colorList)
 
