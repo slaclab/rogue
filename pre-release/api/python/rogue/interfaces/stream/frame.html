@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frame &mdash; Rogue v6.17.0-5-gd9ebaf149 documentation</title>
+  <title>Frame &mdash; Rogue v6.17.0-25-gd448f8c92 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=7ceb31c1"></script>
+      <script src="../../../../../_static/documentation_options.js?v=03bce61e"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -312,7 +312,8 @@
 <dt class="sig sig-object py" id="rogue.interfaces.stream.Frame.setFirstUser">
 <span class="sig-name descname"><span class="pre">setFirstUser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fuser</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.interfaces.stream.Frame.setFirstUser" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/interfaces/stream/frame.html#_CPPv4N5rogue10interfaces6stream5Frame12setFirstUserE7uint8_t" title="rogue::interfaces::stream::Frame::setFirstUser"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::interfaces::stream::Frame::setFirstUser()</span></code></a></p>
-<p>Sets the lower 8-bit user field in flags (SSI/Axi-Stream). Exposed as <code class="docutils literal notranslate"><span class="pre">setFirstUser()</span></code> to Python.</p>
+<p>Sets the lower 8-bit user field in flags (SSI/Axi-Stream).</p>
+<p>Replaces the lower 8 bits of the flag field and leaves the upper 8 bits (last user) unchanged. Exposed as <code class="docutils literal notranslate"><span class="pre">setFirstUser()</span></code> to Python.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>fuser</strong> – 8-bit first-user value.</p>
@@ -337,7 +338,8 @@
 <dt class="sig sig-object py" id="rogue.interfaces.stream.Frame.setLastUser">
 <span class="sig-name descname"><span class="pre">setLastUser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fuser</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.interfaces.stream.Frame.setLastUser" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/interfaces/stream/frame.html#_CPPv4N5rogue10interfaces6stream5Frame11setLastUserE7uint8_t" title="rogue::interfaces::stream::Frame::setLastUser"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::interfaces::stream::Frame::setLastUser()</span></code></a></p>
-<p>Sets the upper 8-bit user field in flags (SSI/Axi-Stream). Exposed as <code class="docutils literal notranslate"><span class="pre">setLastUser()</span></code> to Python.</p>
+<p>Sets the upper 8-bit user field in flags (SSI/Axi-Stream).</p>
+<p>Replaces the upper 8 bits of the flag field and leaves the lower 8 bits (first user) unchanged. Exposed as <code class="docutils literal notranslate"><span class="pre">setLastUser()</span></code> to Python.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>fuser</strong> – 8-bit last-user value.</p>
