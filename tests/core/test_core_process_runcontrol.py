@@ -252,6 +252,19 @@ def test_process_progress_helper_api_clamps_and_tracks_steps():
         assert root.Proc.Progress.value() == 0.0
 
 
+def test_process_progress_metadata_describes_fraction():
+    with LocalRoot() as root:
+        # Progress stores a clamped 0.0 to 1.0 fraction, so the metadata must
+        # not advertise percent units or a 0 to 100 range.
+        assert root.Proc.Progress.units is None
+        assert '1.0' in root.Proc.Progress.description
+        assert 'Pct' not in root.Proc.Progress.description
+        assert '%' not in root.Proc.Progress.description
+
+        root.Proc.setProgress(1.0)
+        assert root.Proc.Progress.valueDisp() == '1.00'
+
+
 def test_process_progress_recomputes_on_direct_state_writes():
     with LocalRoot() as root:
         root.Proc.Step.set(5)

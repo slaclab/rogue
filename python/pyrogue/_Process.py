@@ -81,12 +81,11 @@ class Process(pr.Device):
         self.add(pr.LocalVariable(
             name='Progress',
             mode='RO',
-            units='Pct',
             value=0.0,
             disp = '{:1.2f}',
             localSet=self._clampProgressValue,
             pollInterval=1.0,
-            description='Percent complete: 0 - 100 %.'))
+            description='Fractional completion: 0.0 - 1.0.'))
 
         self.add(pr.LocalVariable(
             name='Message',

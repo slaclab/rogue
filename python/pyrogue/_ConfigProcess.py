@@ -40,7 +40,7 @@ class LoadConfigProcess(pr.Process):
 
     The ``Stop`` command has no effect because the underlying YAML load
     operations are not interruptible.  Any error during the operation is
-    captured in ``Message`` and ``Progress`` is set to 100 %.
+    captured in ``Message`` and ``Progress`` is set to 1.0.
 
     Parameters
     ----------
@@ -141,7 +141,7 @@ class SaveConfigProcess(pr.Process):
 
     The ``Stop`` command has no effect because the underlying YAML save
     operations are not interruptible.  Any error during the operation is
-    captured in ``Message`` and ``Progress`` is set to 100 %.
+    captured in ``Message`` and ``Progress`` is set to 1.0.
 
     Parameters
     ----------
