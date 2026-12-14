@@ -6,6 +6,14 @@ rogue_add_cpp_test(rogue-cpp-stream-frame-pool
       no-python
 )
 
+rogue_add_cpp_test(rogue-cpp-stream-frame-user-flags
+   SOURCES
+      test_frame_user_flags.cpp
+   LABELS
+      cpp-core
+      no-python
+)
+
 rogue_add_cpp_test(rogue-cpp-stream-iterator
    SOURCES
       test_iterator.cpp
