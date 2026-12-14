@@ -79,4 +79,17 @@ TEST_CASE("Prbs resetCount() does not wrap the next TX/RX rate sample") {
     CHECK(rx->getRxRate() > 0.0);
     CHECK(rx->getRxRate() < 1000.0);
     CHECK(rx->getRxBw() < 1000.0 * size);
+
+    // Idle for a full window before resetting. The first frame must count
+    // immediately, but the idle time must not trigger a new rate sample.
+    waitRateWindow();
+    tx->resetCount();
+    rx->resetCount();
+    tx->genFrame(size);
+    CHECK_EQ(tx->getTxCount(), 1u);
+    CHECK_EQ(rx->getRxCount(), 1u);
+    CHECK(tx->getTxRate() == 0.0);
+    CHECK(tx->getTxBw() == 0.0);
+    CHECK(rx->getRxRate() == 0.0);
+    CHECK(rx->getRxBw() == 0.0);
 }

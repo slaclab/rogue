@@ -349,6 +349,11 @@ void ru::Prbs::resetCount() {
     lastTxBytes_ = 0;
     lastRxCount_ = 0;
     lastRxBytes_ = 0;
+
+    // Exclude idle time before the reset from both sampling windows.
+    gettimeofday(&lastTxTime_, NULL);
+    lastRxTime_ = lastTxTime_;
+
     txRate_      = 0.0;
     txBw_        = 0.0;
     rxRate_      = 0.0;
