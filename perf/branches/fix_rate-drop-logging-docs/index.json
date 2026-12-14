@@ -5,6 +5,14 @@
   "history": [
     {
       "ref_name": "fix/rate-drop-logging-docs",
+      "sha": "026e5be14f61d639f724fc21aab3851b6e4ca166",
+      "short_sha": "026e5be",
+      "published_at": "2026-12-14T20:59:29Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49389623662",
+      "summary_url": "/rogue/perf/branches/fix_rate-drop-logging-docs/history/026e5be14f61d639f724fc21aab3851b6e4ca166.json"
+    },
+    {
+      "ref_name": "fix/rate-drop-logging-docs",
       "sha": "27cd844fa8e1a5704ec842b0607aae755b8c476b",
       "short_sha": "27cd844",
       "published_at": "2026-11-29T06:17:42Z",
@@ -14,10 +22,10 @@
   ],
   "latest": {
     "ref_name": "fix/rate-drop-logging-docs",
-    "sha": "27cd844fa8e1a5704ec842b0607aae755b8c476b",
-    "short_sha": "27cd844",
-    "published_at": "2026-11-29T06:17:42Z",
-    "run_url": "https://github.com/slaclab/rogue/actions/runs/46232198048",
+    "sha": "026e5be14f61d639f724fc21aab3851b6e4ca166",
+    "short_sha": "026e5be",
+    "published_at": "2026-12-14T20:59:29Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/49389623662",
     "summary_url": "/rogue/perf/branches/fix_rate-drop-logging-docs/latest.json"
   }
 }
