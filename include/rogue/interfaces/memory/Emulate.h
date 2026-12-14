@@ -42,6 +42,8 @@ namespace memory {
  *
  * @details
  * Responds to memory read and write transactions and allocates backing memory on demand.
+ * The emulator advertises transaction size limits to masters but does not
+ * enforce them or check address alignment.
  * This is primarily used for testing Rogue memory trees without hardware.
  */
 class Emulate : public Slave {
@@ -70,8 +72,8 @@ class Emulate : public Slave {
      * is shared across Rogue graph connections or exposed to Python.
      * It returns `std::shared_ptr` ownership compatible with Rogue pointer typedefs.
      *
-     * @param min Minimum transaction size this emulator can accept, in bytes.
-     * @param max Maximum transaction size this emulator can accept, in bytes.
+     * @param min Minimum transaction size advertised to masters, in bytes.
+     * @param max Maximum transaction size advertised to masters, in bytes.
      * @return Shared pointer to the created emulator.
      */
     static std::shared_ptr<rogue::interfaces::memory::Emulate> create(uint32_t min, uint32_t max);
@@ -88,8 +90,8 @@ class Emulate : public Slave {
      * This constructor is a low-level C++ allocation path.
      * Prefer `create()` when shared ownership or Python exposure is required.
      *
-     * @param min Minimum transaction size this emulator can accept, in bytes.
-     * @param max Maximum transaction size this emulator can accept, in bytes.
+     * @param min Minimum transaction size advertised to masters, in bytes.
+     * @param max Maximum transaction size advertised to masters, in bytes.
      */
     Emulate(uint32_t min, uint32_t max);
 
