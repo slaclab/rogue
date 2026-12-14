@@ -29,3 +29,11 @@ rogue_add_cpp_test(rogue-cpp-protocols-packetizer-core-lifetime
       cpp-core
       no-python
 )
+
+rogue_add_cpp_test(rogue-cpp-protocols-packetizer-empty-frame
+   SOURCES
+      test_empty_frame.cpp
+   LABELS
+      cpp-core
+      no-python
+)
