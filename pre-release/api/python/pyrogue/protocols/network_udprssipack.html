@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UdpRssiPack &mdash; Rogue v6.17.0-41-ge372ea7b4 documentation</title>
+  <title>UdpRssiPack &mdash; Rogue v6.17.0-46-gb746add4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=fa52f1c6"></script>
+      <script src="../../../../_static/documentation_options.js?v=37be2b96"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -209,13 +209,14 @@ for communication over network links.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pyrogue.protocols.UdpRssiPack.application">
 <span class="sig-name descname"><span class="pre">application</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dest</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pyrogue/protocols/_Network.html#UdpRssiPack.application"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyrogue.protocols.UdpRssiPack.application" title="Link to this definition"></a></dt>
-<dd><p>Get the application interface for connecting to a destination.</p>
+<dd><p>Get the packetizer application endpoint for a destination.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>dest</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Destination protocol/device to connect to.</p>
+<dd class="field-odd"><p><strong>dest</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Packetizer destination ID (TDEST, 0-255) whose application
+endpoint is returned.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Application interface for the packetizer.</p>
+<dd class="field-even"><p>Application endpoint for the requested destination.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="../../rogue/protocols/packetizer/application.html#rogue.protocols.packetizer.Application" title="rogue.protocols.packetizer.Application"><code class="xref py py-class docutils literal notranslate"><span class="pre">Application</span></code></a></span></p>
