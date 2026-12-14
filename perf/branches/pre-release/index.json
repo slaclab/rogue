@@ -5,6 +5,14 @@
   "history": [
     {
       "ref_name": "pre-release",
+      "sha": "64b470c019d715a8e052030f9c100cc748f255d5",
+      "short_sha": "64b470c",
+      "published_at": "2026-12-14T22:00:39Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49402339818",
+      "summary_url": "/rogue/perf/branches/pre-release/history/64b470c019d715a8e052030f9c100cc748f255d5.json"
+    },
+    {
+      "ref_name": "pre-release",
       "sha": "fad0bba7da625d3b947bf1fe91800c61bdd85bd6",
       "short_sha": "fad0bba",
       "published_at": "2026-12-14T21:07:40Z",
@@ -154,22 +162,14 @@
       "published_at": "2026-11-07T04:02:07Z",
       "run_url": "https://github.com/slaclab/rogue/actions/runs/42336143221",
       "summary_url": "/rogue/perf/branches/pre-release/history/7206e0aaf33048e21f148e1a2f76d2349339e758.json"
-    },
-    {
-      "ref_name": "pre-release",
-      "sha": "66b586ae5a60585b9b7f4369bc2fec068e2cca6a",
-      "short_sha": "66b586a",
-      "published_at": "2026-11-07T03:53:57Z",
-      "run_url": "https://github.com/slaclab/rogue/actions/runs/42335567803",
-      "summary_url": "/rogue/perf/branches/pre-release/history/66b586ae5a60585b9b7f4369bc2fec068e2cca6a.json"
     }
   ],
   "latest": {
     "ref_name": "pre-release",
-    "sha": "fad0bba7da625d3b947bf1fe91800c61bdd85bd6",
-    "short_sha": "fad0bba",
-    "published_at": "2026-12-14T21:07:40Z",
-    "run_url": "https://github.com/slaclab/rogue/actions/runs/49389852905",
+    "sha": "64b470c019d715a8e052030f9c100cc748f255d5",
+    "short_sha": "64b470c",
+    "published_at": "2026-12-14T22:00:39Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/49402339818",
     "summary_url": "/rogue/perf/branches/pre-release/latest.json"
   }
 }
