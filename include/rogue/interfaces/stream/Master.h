@@ -186,7 +186,7 @@ class Master : public rogue::EnableSharedFromThis<rogue::interfaces::stream::Mas
      * @brief Stops frame generation and shuts down associated threads.
      *
      * @details
-     * Exposed as `stop()` in Python.
+     * Exposed as `_stop()` in Python.
      *
      * This is the primary subclass hook on `Master`. Override when the
      * subclass owns background activity or transport resources that require

@@ -121,7 +121,7 @@ void ris::Buffer::adjustTail(int32_t value) {
     // Increasing tail size
     if (value > 0 && static_cast<uint32_t>(value) > (rawSize_ - (headRoom_ + tailRoom_)))
         throw(rogue::GeneralError::create("Buffer::adjustTail",
-                                          "Attempt to increase header by %" PRIi32 " in buffer with size %" PRIu32,
+                                          "Attempt to increase tail by %" PRIi32 " in buffer with size %" PRIu32,
                                           value,
                                           (rawSize_ - (headRoom_ + tailRoom_))));
 
