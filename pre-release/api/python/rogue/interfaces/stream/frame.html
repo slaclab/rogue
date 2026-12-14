@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frame &mdash; Rogue v6.17.0-57-g54a6ae56e documentation</title>
+  <title>Frame &mdash; Rogue v6.17.0-68-g155f510bf documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=3c179900"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7ab64cf2"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -196,11 +196,11 @@
 <dt class="sig sig-object py" id="rogue.interfaces.stream.Frame.getSize">
 <span class="sig-name descname"><span class="pre">getSize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#rogue.interfaces.stream.Frame.getSize" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/interfaces/stream/frame.html#_CPPv4N5rogue10interfaces6stream5Frame7getSizeEv" title="rogue::interfaces::stream::Frame::getSize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::interfaces::stream::Frame::getSize()</span></code></a></p>
-<p>Returns total raw frame capacity in bytes.</p>
-<p>This function returns the full buffer size. Exposed as <code class="docutils literal notranslate"><span class="pre">getSize()</span></code> in Python.</p>
+<p>Returns total payload-capable frame capacity in bytes.</p>
+<p>Sum of the underlying buffer sizes minus their header and tail reservations. Exposed as <code class="docutils literal notranslate"><span class="pre">getSize()</span></code> in Python.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Total raw buffer size of frame in bytes.</p>
+<dd class="field-odd"><p>Total payload-capable frame capacity in bytes.</p>
 </dd>
 </dl>
 </dd></dl>

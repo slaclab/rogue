@@ -139,7 +139,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:abeaa1812591830ce728a83075bcb400e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the frame contains no buffers.  <br /></td></tr>
 <tr class="separator:abeaa1812591830ce728a83075bcb400e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae18b2ebade7c22f6e6ff2ca6047410a9" id="r_ae18b2ebade7c22f6e6ff2ca6047410a9"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#ae18b2ebade7c22f6e6ff2ca6047410a9">getSize</a> ()</td></tr>
-<tr class="memdesc:ae18b2ebade7c22f6e6ff2ca6047410a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns total raw frame capacity in bytes.  <br /></td></tr>
+<tr class="memdesc:ae18b2ebade7c22f6e6ff2ca6047410a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns total payload-capable frame capacity in bytes.  <br /></td></tr>
 <tr class="separator:ae18b2ebade7c22f6e6ff2ca6047410a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84a26b8dd545c2dc3a489b3596c4a4d0" id="r_a84a26b8dd545c2dc3a489b3596c4a4d0"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#a84a26b8dd545c2dc3a489b3596c4a4d0">getAvailable</a> ()</td></tr>
 <tr class="memdesc:a84a26b8dd545c2dc3a489b3596c4a4d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns remaining available payload space in bytes.  <br /></td></tr>
@@ -1019,10 +1019,10 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns total raw frame capacity in bytes. </p>
-<p>This function returns the full buffer size.</p>
-<p>Exposed as <code><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#ae18b2ebade7c22f6e6ff2ca6047410a9" title="Returns total raw frame capacity in bytes.">getSize()</a></code> in Python.</p>
-<dl class="section return"><dt>Returns</dt><dd>Total raw buffer size of frame in bytes. </dd></dl>
+<p>Returns total payload-capable frame capacity in bytes. </p>
+<p>Sum of the underlying buffer sizes minus their header and tail reservations.</p>
+<p>Exposed as <code><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#ae18b2ebade7c22f6e6ff2ca6047410a9" title="Returns total payload-capable frame capacity in bytes.">getSize()</a></code> in Python.</p>
+<dl class="section return"><dt>Returns</dt><dd>Total payload-capable frame capacity in bytes. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="Frame_8cpp_source.html#l00144">144</a> of file <a class="el" href="Frame_8cpp_source.html">Frame.cpp</a>.</p>
 

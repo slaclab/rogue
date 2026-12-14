@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frame Iterator &mdash; Rogue v6.17.0-57-g54a6ae56e documentation</title>
+  <title>Frame Iterator &mdash; Rogue v6.17.0-68-g155f510bf documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=3c179900"></script>
+      <script src="../../../../_static/documentation_options.js?v=7ab64cf2"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -275,10 +275,10 @@ Pointer </p>
 <span id="_CPPv3N5rogue10interfaces6stream13FrameIteratorppEi"></span><span id="_CPPv2N5rogue10interfaces6stream13FrameIteratorppEi"></span><span id="rogue::interfaces::stream::FrameIterator::inc-operator__i"></span><span class="target" id="classrogue_1_1interfaces_1_1stream_1_1FrameIterator_1a3ea2048f9e413d11cf9e940626b2c3bd"></span><span class="n"><span class="pre">rogue</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5rogue10interfaces6stream13FrameIteratorE" title="rogue::interfaces::stream::FrameIterator"><span class="n"><span class="pre">FrameIterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">++</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream13FrameIteratorppEi" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/FrameIterator_8h_source.html#l00168"><span class="pre">[header]</span></a> <a class="rogue-source-link reference external" href="../../../../_doxygen/FrameIterator_8cpp_source.html#l00170"><span class="pre">[impl]</span></a></dt>
 <dd><p>Postfix-increments iterator by one byte. </p>
 <p>post Increment</p>
-<p>Increment the current iterator position by a single location and return a reference to the previous iterator position. This results in a copy of the iterator being created before the increment.</p>
+<p>Increment the current iterator position by a single location and return a copy of the iterator at the previous position. This results in a copy of the iterator being created before the increment.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Reference to iterator at the old position. </p>
+<dd class="field-odd"><p>Copy of the iterator at the old position. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -301,10 +301,10 @@ Pointer </p>
 <span id="_CPPv3N5rogue10interfaces6stream13FrameIteratormmEi"></span><span id="_CPPv2N5rogue10interfaces6stream13FrameIteratormmEi"></span><span id="rogue::interfaces::stream::FrameIterator::dec-operator__i"></span><span class="target" id="classrogue_1_1interfaces_1_1stream_1_1FrameIterator_1a988b7ae226846c6ed7f2e12ee698b21c"></span><span class="n"><span class="pre">rogue</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5rogue10interfaces6stream13FrameIteratorE" title="rogue::interfaces::stream::FrameIterator"><span class="n"><span class="pre">FrameIterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">--</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream13FrameIteratormmEi" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/FrameIterator_8h_source.html#l00191"><span class="pre">[header]</span></a> <a class="rogue-source-link reference external" href="../../../../_doxygen/FrameIterator_8cpp_source.html#l00183"><span class="pre">[impl]</span></a></dt>
 <dd><p>Postfix-decrements iterator by one byte. </p>
 <p>post Decrement</p>
-<p>Decrement the current iterator position by a single location and return a reference to the previous iterator position. This results in a copy of the iterator being created before the decrement.</p>
+<p>Decrement the current iterator position by a single location and return a copy of the iterator at the previous position. This results in a copy of the iterator being created before the decrement.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Reference to iterator at the old position. </p>
+<dd class="field-odd"><p>Copy of the iterator at the old position. </p>
 </dd>
 </dl>
 </dd></dl>
