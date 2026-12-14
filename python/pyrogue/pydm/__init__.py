@@ -30,6 +30,14 @@ if TYPE_CHECKING:
     from pydm import Display
 
 
+def _parseTitleArg(arg: str) -> str:
+    """Remove one matching pair of wrapper quotes from a title argument."""
+    title = arg.split('=', 1)[1].strip()
+    if len(title) >= 2 and title[0] in ("'", '"') and title[-1] == title[0]:
+        return title[1:-1]
+    return title
+
+
 def _constructDisplay(
     *,
     display: type[Display] | None,

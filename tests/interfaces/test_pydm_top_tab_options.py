@@ -39,8 +39,8 @@ class FakeTabWidget:
 
 
 @contextlib.contextmanager
-def _stubbedPydmTop(terminalLog, ipythonLog, tabLog):
-    modulePath = Path(__file__).resolve().parents[2] / "python/pyrogue/pydm/pydmTop.py"
+def _stubbedPydmTop(terminalLog, ipythonLog, tabLog, filename="pydmTop.py"):
+    modulePath = Path(__file__).resolve().parents[2] / "python/pyrogue/pydm" / filename
 
     fakePydm = types.ModuleType("pydm")
 
@@ -96,19 +96,13 @@ def _stubbedPydmTop(terminalLog, ipythonLog, tabLog):
     fakeWidgets.DebugTree = lambda parent=None, init_channel=None: object()
     fakeWidgets.TerminalPanel = makeTerminal
     fakeWidgets.IPythonPanel = makeIPython
-
-    fakePyrogue = types.ModuleType("pyrogue")
-    fakePyrogue.__path__ = []
-    fakePyroguePydm = types.ModuleType("pyrogue.pydm")
-    fakePyroguePydm.__path__ = []
+    fakeWidgets.TimePlotter = lambda parent=None, init_channel=None: object()
 
     saved = {}
     for name, module in {
         "pydm": fakePydm,
         "qtpy": fakeQtpy,
         "qtpy.QtWidgets": fakeQtWidgets,
-        "pyrogue": fakePyrogue,
-        "pyrogue.pydm": fakePyroguePydm,
         "pyrogue.pydm.widgets": fakeWidgets,
     }.items():
         saved[name] = sys.modules.get(name)
@@ -159,6 +153,25 @@ def _module():
 
 def _labels(tab):
     return [label for _widget, label in tab.tabs]
+
+
+@pytest.mark.parametrize("filename,display", [
+    ("pydmTop.py", "DefaultTop"),
+    ("TimePlotTop.py", "TimePlotTop"),
+])
+@pytest.mark.parametrize("arg,expected", [
+    ("title='Gain=2'", "Gain=2"),
+    ("title='Detector \"A\"'", 'Detector "A"'),
+    ("title='Operators''", "Operators'"),
+    ('title="Run 1"', "Run 1"),
+    ("title=Beam's", "Beam's"),
+    ("title='sizeX=12'", "sizeX=12"),
+    ("title=''", ""),
+])
+def test_display_title(filename, display, arg, expected):
+    with _stubbedPydmTop([], [], [], filename) as module:
+        top = getattr(module, display)(args=[arg])
+        assert top.windowTitle == expected
 
 
 # ---------------------------------------------------------------------------

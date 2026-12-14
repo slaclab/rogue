@@ -14,6 +14,7 @@
 #-----------------------------------------------------------------------------
 import os
 
+from pyrogue.pydm import _parseTitleArg
 from pyrogue.pydm.widgets import TimePlotter
 
 from pydm import Display
@@ -47,12 +48,12 @@ class TimePlotTop(Display):
             args = []
 
         for a in args:
-            if 'sizeX=' in a:
+            if a.startswith('sizeX='):
                 self.sizeX = int(a.split('=')[1])
-            if 'sizeY=' in a:
+            elif a.startswith('sizeY='):
                 self.sizeY = int(a.split('=')[1])
-            if 'title=' in a:
-                self.title = a.split('=', 1)[1].strip().strip('\'"')
+            elif a.startswith('title='):
+                self.title = _parseTitleArg(a)
 
         if self.title is None:
             self.title = "Rogue Server: {}".format(os.getenv('ROGUE_SERVERS'))
