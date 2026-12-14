@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:19:30Z",
+  "generated_at": "2026-12-14T19:11:08Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,41 +307,18 @@
       }
     },
     {
-      "ref_name": "fix-rssi-server-synack-ack",
-      "ref_slug": "fix-rssi-server-synack-ack",
-      "latest_url": "/rogue/perf/branches/fix-rssi-server-synack-ack/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-rssi-server-synack-ack",
-          "sha": "40512d439ea7a6aa4e9c5c7608e75e5f8f188c0b",
-          "short_sha": "40512d4",
-          "published_at": "2026-12-14T18:19:30Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/49356284072",
-          "summary_url": "/rogue/perf/branches/fix-rssi-server-synack-ack/history/40512d439ea7a6aa4e9c5c7608e75e5f8f188c0b.json"
-        },
-        {
-          "ref_name": "fix-rssi-server-synack-ack",
-          "sha": "b1fb95639f6695b56b432c3233b290426962c78c",
-          "short_sha": "b1fb956",
-          "published_at": "2026-11-17T17:56:05Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/44141318342",
-          "summary_url": "/rogue/perf/branches/fix-rssi-server-synack-ack/history/b1fb95639f6695b56b432c3233b290426962c78c.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-rssi-server-synack-ack",
-        "sha": "40512d439ea7a6aa4e9c5c7608e75e5f8f188c0b",
-        "short_sha": "40512d4",
-        "published_at": "2026-12-14T18:19:30Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49356284072",
-        "summary_url": "/rogue/perf/branches/fix-rssi-server-synack-ack/latest.json"
-      }
-    },
-    {
       "ref_name": "update-agent-guidance",
       "ref_slug": "update-agent-guidance",
       "latest_url": "/rogue/perf/branches/update-agent-guidance/latest.json",
       "history": [
+        {
+          "ref_name": "update-agent-guidance",
+          "sha": "b948a899312e619fee82caa48f9692eec0831d49",
+          "short_sha": "b948a89",
+          "published_at": "2026-12-14T19:11:08Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49367757925",
+          "summary_url": "/rogue/perf/branches/update-agent-guidance/history/b948a899312e619fee82caa48f9692eec0831d49.json"
+        },
         {
           "ref_name": "update-agent-guidance",
           "sha": "0099960eb013b51b57c6bae5f777d1f3172a0936",
@@ -353,10 +330,10 @@
       ],
       "latest": {
         "ref_name": "update-agent-guidance",
-        "sha": "0099960eb013b51b57c6bae5f777d1f3172a0936",
-        "short_sha": "0099960",
-        "published_at": "2026-12-14T18:00:32Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49353038241",
+        "sha": "b948a899312e619fee82caa48f9692eec0831d49",
+        "short_sha": "b948a89",
+        "published_at": "2026-12-14T19:11:08Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49367757925",
         "summary_url": "/rogue/perf/branches/update-agent-guidance/latest.json"
       }
     },
@@ -389,29 +366,6 @@
         "published_at": "2026-12-14T17:47:59Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/49350627916",
         "summary_url": "/rogue/perf/branches/poll-with-read-blocks/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-packetizer-v1-empty-frame",
-      "ref_slug": "fix-packetizer-v1-empty-frame",
-      "latest_url": "/rogue/perf/branches/fix-packetizer-v1-empty-frame/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-packetizer-v1-empty-frame",
-          "sha": "6df5c9813217b7f12e36ef68a92eb71296ee7169",
-          "short_sha": "6df5c98",
-          "published_at": "2026-12-02T03:40:01Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46802116441",
-          "summary_url": "/rogue/perf/branches/fix-packetizer-v1-empty-frame/history/6df5c9813217b7f12e36ef68a92eb71296ee7169.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-packetizer-v1-empty-frame",
-        "sha": "6df5c9813217b7f12e36ef68a92eb71296ee7169",
-        "short_sha": "6df5c98",
-        "published_at": "2026-12-02T03:40:01Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46802116441",
-        "summary_url": "/rogue/perf/branches/fix-packetizer-v1-empty-frame/latest.json"
       }
     },
     {
@@ -458,306 +412,6 @@
         "published_at": "2026-12-02T03:20:01Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46800631827",
         "summary_url": "/rogue/perf/branches/fix_prbs-reset-rate-baselines/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/hls-parser-remote-variable-add",
-      "ref_slug": "fix_hls-parser-remote-variable-add",
-      "latest_url": "/rogue/perf/branches/fix_hls-parser-remote-variable-add/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/hls-parser-remote-variable-add",
-          "sha": "2c7cffc29d89f73a2974853225122a8571003a83",
-          "short_sha": "2c7cffc",
-          "published_at": "2026-12-02T03:07:49Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46799183677",
-          "summary_url": "/rogue/perf/branches/fix_hls-parser-remote-variable-add/history/2c7cffc29d89f73a2974853225122a8571003a83.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/hls-parser-remote-variable-add",
-        "sha": "2c7cffc29d89f73a2974853225122a8571003a83",
-        "short_sha": "2c7cffc",
-        "published_at": "2026-12-02T03:07:49Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46799183677",
-        "summary_url": "/rogue/perf/branches/fix_hls-parser-remote-variable-add/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-examples-map-header-kwarg",
-      "ref_slug": "fix-examples-map-header-kwarg",
-      "latest_url": "/rogue/perf/branches/fix-examples-map-header-kwarg/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-examples-map-header-kwarg",
-          "sha": "d2fca8ae547233768bf294a0a81f93c239027176",
-          "short_sha": "d2fca8a",
-          "published_at": "2026-12-02T03:02:56Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46797193015",
-          "summary_url": "/rogue/perf/branches/fix-examples-map-header-kwarg/history/d2fca8ae547233768bf294a0a81f93c239027176.json"
-        },
-        {
-          "ref_name": "fix-examples-map-header-kwarg",
-          "sha": "e720a5ad3af461b4af635d7db02956b339b8d0ad",
-          "short_sha": "e720a5a",
-          "published_at": "2026-12-02T02:43:37Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46796112455",
-          "summary_url": "/rogue/perf/branches/fix-examples-map-header-kwarg/history/e720a5ad3af461b4af635d7db02956b339b8d0ad.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-examples-map-header-kwarg",
-        "sha": "d2fca8ae547233768bf294a0a81f93c239027176",
-        "short_sha": "d2fca8a",
-        "published_at": "2026-12-02T03:02:56Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46797193015",
-        "summary_url": "/rogue/perf/branches/fix-examples-map-header-kwarg/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-epicsv4-rpc-error-str",
-      "ref_slug": "fix-epicsv4-rpc-error-str",
-      "latest_url": "/rogue/perf/branches/fix-epicsv4-rpc-error-str/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-epicsv4-rpc-error-str",
-          "sha": "dfb9092395e275f8481ac8703ded869950fd27ce",
-          "short_sha": "dfb9092",
-          "published_at": "2026-12-02T02:38:23Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46795340596",
-          "summary_url": "/rogue/perf/branches/fix-epicsv4-rpc-error-str/history/dfb9092395e275f8481ac8703ded869950fd27ce.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-epicsv4-rpc-error-str",
-        "sha": "dfb9092395e275f8481ac8703ded869950fd27ce",
-        "short_sha": "dfb9092",
-        "published_at": "2026-12-02T02:38:23Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46795340596",
-        "summary_url": "/rogue/perf/branches/fix-epicsv4-rpc-error-str/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-pydm-title-arg",
-      "ref_slug": "fix-pydm-title-arg",
-      "latest_url": "/rogue/perf/branches/fix-pydm-title-arg/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-pydm-title-arg",
-          "sha": "dc1cbce081bd257c5a3c4d0d204d6ca9cbcca262",
-          "short_sha": "dc1cbce",
-          "published_at": "2026-12-02T02:27:42Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46794328469",
-          "summary_url": "/rogue/perf/branches/fix-pydm-title-arg/history/dc1cbce081bd257c5a3c4d0d204d6ca9cbcca262.json"
-        },
-        {
-          "ref_name": "fix-pydm-title-arg",
-          "sha": "880f6c6ff00a44fa9c56e3c17b2a198051502ab3",
-          "short_sha": "880f6c6",
-          "published_at": "2026-12-02T02:18:40Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46792992010",
-          "summary_url": "/rogue/perf/branches/fix-pydm-title-arg/history/880f6c6ff00a44fa9c56e3c17b2a198051502ab3.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-pydm-title-arg",
-        "sha": "dc1cbce081bd257c5a3c4d0d204d6ca9cbcca262",
-        "short_sha": "dc1cbce",
-        "published_at": "2026-12-02T02:27:42Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46794328469",
-        "summary_url": "/rogue/perf/branches/fix-pydm-title-arg/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-time-plotter-color-list",
-      "ref_slug": "fix-time-plotter-color-list",
-      "latest_url": "/rogue/perf/branches/fix-time-plotter-color-list/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-time-plotter-color-list",
-          "sha": "e4e05ced580a9664327a537424aca2a4fc9d2ceb",
-          "short_sha": "e4e05ce",
-          "published_at": "2026-12-02T02:20:55Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46793202475",
-          "summary_url": "/rogue/perf/branches/fix-time-plotter-color-list/history/e4e05ced580a9664327a537424aca2a4fc9d2ceb.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-time-plotter-color-list",
-        "sha": "e4e05ced580a9664327a537424aca2a4fc9d2ceb",
-        "short_sha": "e4e05ce",
-        "published_at": "2026-12-02T02:20:55Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46793202475",
-        "summary_url": "/rogue/perf/branches/fix-time-plotter-color-list/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/frame-user-field-setters",
-      "ref_slug": "fix_frame-user-field-setters",
-      "latest_url": "/rogue/perf/branches/fix_frame-user-field-setters/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/frame-user-field-setters",
-          "sha": "9dbde277fa63fd2061fc071162c4a5bfd73e7a7a",
-          "short_sha": "9dbde27",
-          "published_at": "2026-12-02T02:08:13Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46791308420",
-          "summary_url": "/rogue/perf/branches/fix_frame-user-field-setters/history/9dbde277fa63fd2061fc071162c4a5bfd73e7a7a.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/frame-user-field-setters",
-        "sha": "9dbde277fa63fd2061fc071162c4a5bfd73e7a7a",
-        "short_sha": "9dbde27",
-        "published_at": "2026-12-02T02:08:13Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46791308420",
-        "summary_url": "/rogue/perf/branches/fix_frame-user-field-setters/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/time-plotter-color-selector-1484",
-      "ref_slug": "fix_time-plotter-color-selector-1484",
-      "latest_url": "/rogue/perf/branches/fix_time-plotter-color-selector-1484/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/time-plotter-color-selector-1484",
-          "sha": "3ce9ecf1cfa0d1bc4c1e9c046099369fae69bd16",
-          "short_sha": "3ce9ecf",
-          "published_at": "2026-12-02T02:07:50Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46791493325",
-          "summary_url": "/rogue/perf/branches/fix_time-plotter-color-selector-1484/history/3ce9ecf1cfa0d1bc4c1e9c046099369fae69bd16.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/time-plotter-color-selector-1484",
-        "sha": "3ce9ecf1cfa0d1bc4c1e9c046099369fae69bd16",
-        "short_sha": "3ce9ecf",
-        "published_at": "2026-12-02T02:07:50Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46791493325",
-        "summary_url": "/rogue/perf/branches/fix_time-plotter-color-selector-1484/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/buffer-adjust-tail-error-message",
-      "ref_slug": "fix_buffer-adjust-tail-error-message",
-      "latest_url": "/rogue/perf/branches/fix_buffer-adjust-tail-error-message/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/buffer-adjust-tail-error-message",
-          "sha": "535e31617fcd120eeef14887e15edb8c2f0f29f1",
-          "short_sha": "535e316",
-          "published_at": "2026-12-02T01:52:32Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46789544134",
-          "summary_url": "/rogue/perf/branches/fix_buffer-adjust-tail-error-message/history/535e31617fcd120eeef14887e15edb8c2f0f29f1.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/buffer-adjust-tail-error-message",
-        "sha": "535e31617fcd120eeef14887e15edb8c2f0f29f1",
-        "short_sha": "535e316",
-        "published_at": "2026-12-02T01:52:32Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46789544134",
-        "summary_url": "/rogue/perf/branches/fix_buffer-adjust-tail-error-message/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/block-64bit-address-format",
-      "ref_slug": "fix_block-64bit-address-format",
-      "latest_url": "/rogue/perf/branches/fix_block-64bit-address-format/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/block-64bit-address-format",
-          "sha": "7728cce65da26e95ddbac48169224f2d186f5d9f",
-          "short_sha": "7728cce",
-          "published_at": "2026-12-02T01:52:11Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46789536538",
-          "summary_url": "/rogue/perf/branches/fix_block-64bit-address-format/history/7728cce65da26e95ddbac48169224f2d186f5d9f.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/block-64bit-address-format",
-        "sha": "7728cce65da26e95ddbac48169224f2d186f5d9f",
-        "short_sha": "7728cce",
-        "published_at": "2026-12-02T01:52:11Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46789536538",
-        "summary_url": "/rogue/perf/branches/fix_block-64bit-address-format/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-srpv0-tail-hex-format",
-      "ref_slug": "fix-srpv0-tail-hex-format",
-      "latest_url": "/rogue/perf/branches/fix-srpv0-tail-hex-format/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-srpv0-tail-hex-format",
-          "sha": "9d110e70a28aa5ce10579ba202670770bfb53b64",
-          "short_sha": "9d110e7",
-          "published_at": "2026-12-02T01:44:43Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46788499296",
-          "summary_url": "/rogue/perf/branches/fix-srpv0-tail-hex-format/history/9d110e70a28aa5ce10579ba202670770bfb53b64.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-srpv0-tail-hex-format",
-        "sha": "9d110e70a28aa5ce10579ba202670770bfb53b64",
-        "short_sha": "9d110e7",
-        "published_at": "2026-12-02T01:44:43Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46788499296",
-        "summary_url": "/rogue/perf/branches/fix-srpv0-tail-hex-format/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-pyrogue-main-argparse-prog",
-      "ref_slug": "fix-pyrogue-main-argparse-prog",
-      "latest_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-pyrogue-main-argparse-prog",
-          "sha": "8245868e31822a1eed65c5a151e0639df50bb7c3",
-          "short_sha": "8245868",
-          "published_at": "2026-12-02T00:14:58Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46776126284",
-          "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/history/8245868e31822a1eed65c5a151e0639df50bb7c3.json"
-        },
-        {
-          "ref_name": "fix-pyrogue-main-argparse-prog",
-          "sha": "45c602e7a0026d1eb3529f964cdf28d07b681c38",
-          "short_sha": "45c602e",
-          "published_at": "2026-12-01T23:43:32Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46771115606",
-          "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/history/45c602e7a0026d1eb3529f964cdf28d07b681c38.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-pyrogue-main-argparse-prog",
-        "sha": "8245868e31822a1eed65c5a151e0639df50bb7c3",
-        "short_sha": "8245868",
-        "published_at": "2026-12-02T00:14:58Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46776126284",
-        "summary_url": "/rogue/perf/branches/fix-pyrogue-main-argparse-prog/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-setup-csh-pyqtdesignerpath",
-      "ref_slug": "fix-setup-csh-pyqtdesignerpath",
-      "latest_url": "/rogue/perf/branches/fix-setup-csh-pyqtdesignerpath/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-setup-csh-pyqtdesignerpath",
-          "sha": "0cda97c622f6a0d58b5ea07f3829830e6f9e98e2",
-          "short_sha": "0cda97c",
-          "published_at": "2026-12-02T00:14:20Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46775755664",
-          "summary_url": "/rogue/perf/branches/fix-setup-csh-pyqtdesignerpath/history/0cda97c622f6a0d58b5ea07f3829830e6f9e98e2.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-setup-csh-pyqtdesignerpath",
-        "sha": "0cda97c622f6a0d58b5ea07f3829830e6f9e98e2",
-        "short_sha": "0cda97c",
-        "published_at": "2026-12-02T00:14:20Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46775755664",
-        "summary_url": "/rogue/perf/branches/fix-setup-csh-pyqtdesignerpath/latest.json"
       }
     },
     {
@@ -836,29 +490,6 @@
         "published_at": "2026-11-30T01:23:26Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46333765732",
         "summary_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/packetizer-settimeout-binding",
-      "ref_slug": "fix_packetizer-settimeout-binding",
-      "latest_url": "/rogue/perf/branches/fix_packetizer-settimeout-binding/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/packetizer-settimeout-binding",
-          "sha": "3f8a90672507dc0424c0c9d717f25461dfb7f3aa",
-          "short_sha": "3f8a906",
-          "published_at": "2026-11-30T00:54:11Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46330833595",
-          "summary_url": "/rogue/perf/branches/fix_packetizer-settimeout-binding/history/3f8a90672507dc0424c0c9d717f25461dfb7f3aa.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/packetizer-settimeout-binding",
-        "sha": "3f8a90672507dc0424c0c9d717f25461dfb7f3aa",
-        "short_sha": "3f8a906",
-        "published_at": "2026-11-30T00:54:11Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46330833595",
-        "summary_url": "/rogue/perf/branches/fix_packetizer-settimeout-binding/latest.json"
       }
     },
     {
@@ -1020,29 +651,6 @@
         "published_at": "2026-11-30T00:18:04Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46326422044",
         "summary_url": "/rogue/perf/branches/docs-rocev2-rnr-legend-1512/latest.json"
-      }
-    },
-    {
-      "ref_name": "ESROGUE-1510-process-progress-units",
-      "ref_slug": "ESROGUE-1510-process-progress-units",
-      "latest_url": "/rogue/perf/branches/ESROGUE-1510-process-progress-units/latest.json",
-      "history": [
-        {
-          "ref_name": "ESROGUE-1510-process-progress-units",
-          "sha": "95a2f083e86d40769cdfa8f29cdf36f4de60db37",
-          "short_sha": "95a2f08",
-          "published_at": "2026-11-30T00:16:53Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46327101023",
-          "summary_url": "/rogue/perf/branches/ESROGUE-1510-process-progress-units/history/95a2f083e86d40769cdfa8f29cdf36f4de60db37.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "ESROGUE-1510-process-progress-units",
-        "sha": "95a2f083e86d40769cdfa8f29cdf36f4de60db37",
-        "short_sha": "95a2f08",
-        "published_at": "2026-11-30T00:16:53Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46327101023",
-        "summary_url": "/rogue/perf/branches/ESROGUE-1510-process-progress-units/latest.json"
       }
     },
     {
@@ -1526,29 +1134,6 @@
         "published_at": "2026-11-29T16:13:57Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46282033067",
         "summary_url": "/rogue/perf/branches/docs-version-pythonversion-brief/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/packetizer-controller-phantom-stop",
-      "ref_slug": "fix_packetizer-controller-phantom-stop",
-      "latest_url": "/rogue/perf/branches/fix_packetizer-controller-phantom-stop/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/packetizer-controller-phantom-stop",
-          "sha": "68af9b156292c29d328b35d02ecca942b74fbe87",
-          "short_sha": "68af9b1",
-          "published_at": "2026-11-29T16:12:07Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46280790726",
-          "summary_url": "/rogue/perf/branches/fix_packetizer-controller-phantom-stop/history/68af9b156292c29d328b35d02ecca942b74fbe87.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/packetizer-controller-phantom-stop",
-        "sha": "68af9b156292c29d328b35d02ecca942b74fbe87",
-        "short_sha": "68af9b1",
-        "published_at": "2026-11-29T16:12:07Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46280790726",
-        "summary_url": "/rogue/perf/branches/fix_packetizer-controller-phantom-stop/latest.json"
       }
     },
     {

@@ -5,6 +5,14 @@
   "history": [
     {
       "ref_name": "update-agent-guidance",
+      "sha": "b948a899312e619fee82caa48f9692eec0831d49",
+      "short_sha": "b948a89",
+      "published_at": "2026-12-14T19:11:08Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49367757925",
+      "summary_url": "/rogue/perf/branches/update-agent-guidance/history/b948a899312e619fee82caa48f9692eec0831d49.json"
+    },
+    {
+      "ref_name": "update-agent-guidance",
       "sha": "0099960eb013b51b57c6bae5f777d1f3172a0936",
       "short_sha": "0099960",
       "published_at": "2026-12-14T18:00:32Z",
@@ -14,10 +22,10 @@
   ],
   "latest": {
     "ref_name": "update-agent-guidance",
-    "sha": "0099960eb013b51b57c6bae5f777d1f3172a0936",
-    "short_sha": "0099960",
-    "published_at": "2026-12-14T18:00:32Z",
-    "run_url": "https://github.com/slaclab/rogue/actions/runs/49353038241",
+    "sha": "b948a899312e619fee82caa48f9692eec0831d49",
+    "short_sha": "b948a89",
+    "published_at": "2026-12-14T19:11:08Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/49367757925",
     "summary_url": "/rogue/perf/branches/update-agent-guidance/latest.json"
   }
 }
