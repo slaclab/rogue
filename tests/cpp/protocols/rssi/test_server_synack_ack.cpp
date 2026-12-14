@@ -148,7 +148,17 @@ TEST_CASE("rpr::Server acknowledges the client's SYN sequence before any data ar
         gotSynAck = rogue_test::waitUntil([&] { return peer->findSynAck(synAck); }, 500);
     }
     REQUIRE(gotSynAck);
-    CHECK_EQ(synAck.acknowledge, ClientSequence);
+    REQUIRE_EQ(synAck.acknowledge, ClientSequence);
+
+    // Complete the three-way handshake before expecting the server to open.
+    // The final ACK uses the first DATA sequence without consuming it (RSSI-CONN-01).
+    rpr::HeaderPtr ack = rpr::Header::create(pool->acceptReq(rpr::Header::HeaderSize, false));
+    ack->ack           = true;
+    ack->sequence      = static_cast<uint8_t>(ClientSequence + 1);
+    ack->acknowledge   = synAck.sequence;
+    ack->update();
+    server->transport()->acceptFrame(ack->getFrame());
+
     REQUIRE(rogue_test::waitUntil([&] { return server->getOpen(); }, 2000));
 
     // The first NULL keepalive goes out before the application side has
