@@ -281,12 +281,25 @@ def test_poll_pause_during_wait_defers_due_reads_until_resume(blocked, monkeypat
         assert dev.batches == before + [(expected,)]
 
 
-def test_poll_hook_batches_by_immediate_owner_and_keeps_selection(wait_until):
+class UnhashableDevice(SequencedDevice):
+    __hash__ = None
+
+
+class EqualDevice(SequencedDevice):
+    def __eq__(self, other):
+        return isinstance(other, EqualDevice)
+
+    def __hash__(self):
+        return 0
+
+
+@pytest.mark.parametrize('device_type', [SequencedDevice, UnhashableDevice, EqualDevice])
+def test_poll_hook_batches_by_immediate_owner_and_keeps_selection(device_type, wait_until):
     from conftest import MemoryRoot
 
     root = MemoryRoot(initRead=False, initWrite=False)
-    first = SequencedDevice(name='FirstDevice', memBase=root._mem)
-    second = SequencedDevice(name='SecondDevice', memBase=root._mem, offset=0x100)
+    first = device_type(name='FirstDevice', memBase=root._mem)
+    second = device_type(name='SecondDevice', memBase=root._mem, offset=0x100)
     root.add(first)
     root.add(second)
     with root:

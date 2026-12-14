@@ -161,8 +161,9 @@ class PollQueue(object):
         """Run by the poll thread"""
         while True:
             with self._condLock:
-                # Check all polling controls under the same lock as dispatch.
-                # PollEn can change during either a timed wait or a pollBlock().
+                # Hold the scheduler lock from the readiness check through the
+                # last waitTransaction so another thread entering pollBlock()
+                # cannot interrupt a batch. A stop must wake even a paused queue.
                 self._condLock.wait_for(
                     lambda: not self._run or (
                         not self.empty() and not self.paused() and self.blockCount == 0))
@@ -170,6 +171,8 @@ class PollQueue(object):
                     self._log.info("PollQueue thread exiting")
                     return
 
+                # A new entry can move the next deadline earlier, and PollEn
+                # can change while we sleep. Recheck both on every wakeup.
                 waitTime = (self.peek().readTime - datetime.datetime.now()).total_seconds()
                 if waitTime > 0:
                     self._log.debug("Poll thread sleeping for %s", waitTime)
@@ -178,10 +181,11 @@ class PollQueue(object):
 
                 self._log.debug("Global reference count: %s", sys.getrefcount(None))
 
-                # Start update capture
+                # Coalesce listener updates across direct reads and Device overrides.
                 with self._root.updateGroup():
 
-                    # Pop all timed out entries from the queue
+                    # Use one cutoff for the batch. Blocks that become due while
+                    # reads are in progress belong to the next pass.
                     now = datetime.datetime.now()
                     blockEntries = []
                     deviceBlocks = {}
@@ -189,30 +193,40 @@ class PollQueue(object):
                         self._log.debug("Polling Block %s", entry.block.path)
                         blockEntries.append(entry)
                         try:
+                            # Variables sharing a Block share an immediate owner.
+                            # Only decorated overrides accept selected polls.
+                            # Legacy overrides may treat a poll as a bulk read.
                             variables = entry.block.variables
                             device = variables[0].parent if variables else None
                             if device is not None and getattr(device.readBlocks, '_pollWithReadBlocks', False):
-                                deviceBlocks.setdefault(device, []).append(entry.block)
+                                # Drivers can compare equal or be unhashable. Keep
+                                # the Device itself alongside its batch for dispatch.
+                                _, blocks = deviceBlocks.setdefault(id(device), (device, []))
+                                blocks.append(entry.block)
                             else:
                                 pr.startTransaction(entry.block, type=rogue.interfaces.memory.Read)
                         except Exception as e:
                             pr.logException(self._log, e)
 
-                        # Update the entry with new read time
+                        # Keep each Block on its own interval, even if its read
+                        # failed or its Device will skip this batch while disabled.
                         entry.readTime = now + entry.interval
                         entry.count = next(self._counter)
-                        # Push the updated entry back into the queue
                         heapq.heappush(self._pq, entry)
 
-                    # Start ordinary reads first so they can overlap a device's
-                    # synchronous acquisition. Only marked overrides get batches.
-                    for device, blocks in deviceBlocks.items():
+                    # Direct reads are already in flight and can overlap a
+                    # synchronous acquisition. Each Device gets only its own
+                    # due Blocks, so its override must not recurse into children.
+                    for device, blocks in deviceBlocks.values():
                         try:
                             if device.enable.value() is True:
                                 device.readBlocks(recurse=False, blocks=blocks)
                         except Exception as e:
                             pr.logException(self._log, e)
 
+                    # Wait on the original Blocks even if an override reordered
+                    # its list or raised after starting only some reads. Drivers
+                    # finish any extra transactions inside their overrides.
                     for entry in blockEntries:
                         try:
                             pr.waitTransaction(entry.block)
