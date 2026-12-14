@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HLS Register Interface Parser &mdash; Rogue v6.17.0-34-gc8ee85286 documentation</title>
+  <title>HLS Register Interface Parser &mdash; Rogue v6.17.0-41-ge372ea7b4 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../_static/slac-favicon-192.png"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=295ab349"></script>
+      <script src="../../../_static/documentation_options.js?v=fa52f1c6"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -134,8 +134,8 @@
 <span id="utilities-hls-reg-interf-parser"></span><h1>HLS Register Interface Parser<a class="headerlink" href="#hls-register-interface-parser" title="Link to this heading"></a></h1>
 <p>The module <code class="xref py py-mod docutils literal notranslate"><span class="pre">_RegInterfParser</span></code> parses HLS-generated
 register header macros and generates a starter Rogue application file
-(<code class="docutils literal notranslate"><span class="pre">application.py</span></code>) containing <cite>RemoteVariable</cite>, <cite>RemoteCommand</cite>, or
-<cite>MemoryDevice</cite> definitions.</p>
+(<code class="docutils literal notranslate"><span class="pre">application.py</span></code>) containing <cite>RemoteVariable</cite> or <cite>RemoteCommand</cite>
+definitions.</p>
 <section id="why-this-utility-exists">
 <h2>Why This Utility Exists<a class="headerlink" href="#why-this-utility-exists" title="Link to this heading"></a></h2>
 <p>HLS flows often generate AXI addressable register maps described in <code class="docutils literal notranslate"><span class="pre">*_hw.h</span></code>
@@ -147,7 +147,6 @@ Rogue tree scaffold so software can quickly mirror the hardware map.</p>
 <p>Run the parser module with one output mode:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pyrogue.utilities.hls._RegInterfParser<span class="w"> </span>--remoteVariable
 python<span class="w"> </span>-m<span class="w"> </span>pyrogue.utilities.hls._RegInterfParser<span class="w"> </span>--remoteCommand
-python<span class="w"> </span>-m<span class="w"> </span>pyrogue.utilities.hls._RegInterfParser<span class="w"> </span>--memoryDevice
 </pre></div>
 </div>
 <p>At runtime, the tool prompts for a zip file path. It extracts the archive,
@@ -159,7 +158,7 @@ families, and writes <code class="docutils literal notranslate"><span class="pre
 <ol class="arabic simple">
 <li><p>Build/export your HLS project artifacts.</p></li>
 <li><p>Provide the generated archive to this utility.</p></li>
-<li><p>Select output type (<cite>RemoteVariable</cite>, <cite>RemoteCommand</cite>, or <cite>MemoryDevice</cite>).</p></li>
+<li><p>Select output type (<cite>RemoteVariable</cite> or <cite>RemoteCommand</cite>).</p></li>
 <li><p>Review/edit the generated <code class="docutils literal notranslate"><span class="pre">application.py</span></code> and integrate it into your
 project’s Rogue tree.</p></li>
 </ol>
