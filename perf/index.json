@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:44:06Z",
+  "generated_at": "2026-12-14T20:29:32Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -12,10 +12,10 @@
     },
     "pre-release": {
       "ref_name": "pre-release",
-      "sha": "a61a33ce2e6b0b404491fb6c5519d331e37b964c",
-      "short_sha": "a61a33c",
-      "published_at": "2026-12-14T19:44:06Z",
-      "run_url": "https://github.com/slaclab/rogue/actions/runs/49368734440",
+      "sha": "3ea214c6429bcf63bec04bb4e4023408cf4c7e58",
+      "short_sha": "3ea214c",
+      "published_at": "2026-12-14T20:29:32Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49383802491",
       "summary_url": "/rogue/perf/refs/pre-release/latest.json"
     }
   },
@@ -136,6 +136,14 @@
       "ref_slug": "pre-release",
       "latest_url": "/rogue/perf/branches/pre-release/latest.json",
       "history": [
+        {
+          "ref_name": "pre-release",
+          "sha": "3ea214c6429bcf63bec04bb4e4023408cf4c7e58",
+          "short_sha": "3ea214c",
+          "published_at": "2026-12-14T20:29:32Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49383802491",
+          "summary_url": "/rogue/perf/branches/pre-release/history/3ea214c6429bcf63bec04bb4e4023408cf4c7e58.json"
+        },
         {
           "ref_name": "pre-release",
           "sha": "a61a33ce2e6b0b404491fb6c5519d331e37b964c",
@@ -287,22 +295,14 @@
           "published_at": "2026-11-07T03:45:07Z",
           "run_url": "https://github.com/slaclab/rogue/actions/runs/42334927058",
           "summary_url": "/rogue/perf/branches/pre-release/history/0670590516a039fce6b14484a014266104dc9dd6.json"
-        },
-        {
-          "ref_name": "pre-release",
-          "sha": "78dc8db0d200f23a31d84d6b8a3bc943ebbcdf0b",
-          "short_sha": "78dc8db",
-          "published_at": "2026-11-07T03:32:53Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/42333997966",
-          "summary_url": "/rogue/perf/branches/pre-release/history/78dc8db0d200f23a31d84d6b8a3bc943ebbcdf0b.json"
         }
       ],
       "latest": {
         "ref_name": "pre-release",
-        "sha": "a61a33ce2e6b0b404491fb6c5519d331e37b964c",
-        "short_sha": "a61a33c",
-        "published_at": "2026-12-14T19:44:06Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49368734440",
+        "sha": "3ea214c6429bcf63bec04bb4e4023408cf4c7e58",
+        "short_sha": "3ea214c",
+        "published_at": "2026-12-14T20:29:32Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49383802491",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
       }
     },
@@ -493,29 +493,6 @@
       }
     },
     {
-      "ref_name": "docs-packetizer-threading-1504",
-      "ref_slug": "docs-packetizer-threading-1504",
-      "latest_url": "/rogue/perf/branches/docs-packetizer-threading-1504/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-packetizer-threading-1504",
-          "sha": "2ac2ffb91b31db5adf7769f19862a7989e1c3036",
-          "short_sha": "2ac2ffb",
-          "published_at": "2026-11-30T00:45:58Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46330012260",
-          "summary_url": "/rogue/perf/branches/docs-packetizer-threading-1504/history/2ac2ffb91b31db5adf7769f19862a7989e1c3036.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-packetizer-threading-1504",
-        "sha": "2ac2ffb91b31db5adf7769f19862a7989e1c3036",
-        "short_sha": "2ac2ffb",
-        "published_at": "2026-11-30T00:45:58Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46330012260",
-        "summary_url": "/rogue/perf/branches/docs-packetizer-threading-1504/latest.json"
-      }
-    },
-    {
       "ref_name": "fix-docs-hub-examples",
       "ref_slug": "fix-docs-hub-examples",
       "latest_url": "/rogue/perf/branches/fix-docs-hub-examples/latest.json",
@@ -536,29 +513,6 @@
         "published_at": "2026-11-30T00:42:35Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46329624434",
         "summary_url": "/rogue/perf/branches/fix-docs-hub-examples/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs/rssi-loc-try-period-units",
-      "ref_slug": "docs_rssi-loc-try-period-units",
-      "latest_url": "/rogue/perf/branches/docs_rssi-loc-try-period-units/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/rssi-loc-try-period-units",
-          "sha": "0a059b136d55a23b0df1077ae7cf58d9f024665c",
-          "short_sha": "0a059b1",
-          "published_at": "2026-11-30T00:38:01Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46329290902",
-          "summary_url": "/rogue/perf/branches/docs_rssi-loc-try-period-units/history/0a059b136d55a23b0df1077ae7cf58d9f024665c.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/rssi-loc-try-period-units",
-        "sha": "0a059b136d55a23b0df1077ae7cf58d9f024665c",
-        "short_sha": "0a059b1",
-        "published_at": "2026-11-30T00:38:01Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46329290902",
-        "summary_url": "/rogue/perf/branches/docs_rssi-loc-try-period-units/latest.json"
       }
     },
     {
@@ -1640,29 +1594,6 @@
         "published_at": "2026-11-29T04:30:48Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46224415401",
         "summary_url": "/rogue/perf/branches/docs_remove-stray-device-tree-node/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-rssi-gil-on-transport",
-      "ref_slug": "fix-rssi-gil-on-transport",
-      "latest_url": "/rogue/perf/branches/fix-rssi-gil-on-transport/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-rssi-gil-on-transport",
-          "sha": "bdd4357d033a596e0f583a78675df23073c1c953",
-          "short_sha": "bdd4357",
-          "published_at": "2026-11-16T21:07:16Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/43955704968",
-          "summary_url": "/rogue/perf/branches/fix-rssi-gil-on-transport/history/bdd4357d033a596e0f583a78675df23073c1c953.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-rssi-gil-on-transport",
-        "sha": "bdd4357d033a596e0f583a78675df23073c1c953",
-        "short_sha": "bdd4357",
-        "published_at": "2026-11-16T21:07:16Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/43955704968",
-        "summary_url": "/rogue/perf/branches/fix-rssi-gil-on-transport/latest.json"
       }
     },
     {
