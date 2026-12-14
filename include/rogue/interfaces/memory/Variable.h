@@ -425,13 +425,18 @@ class Variable {
      * @brief Shifts variable offset and packed bit fields downward.
      *
      * @details
-     * Used by `Block` during mapping/normalization to convert an absolute bit layout
-     * into block-local coordinates and to recompute cached transfer boundaries.
-     * This updates derived members such as byte coverage, fast-copy regions, and
-     * per-value low/high transaction byte ranges.
+     * Called by the `Variable` constructor with `shift = 0, minSize = 1` to
+     * initialize the derived layout, and by `pyrogue.Device._buildBlocks`
+     * (through the `_shiftOffsetDown` Python binding) to convert an absolute
+     * byte offset into block-local coordinates. This updates derived members
+     * such as byte coverage, fast-copy regions, and per-value low/high
+     * transaction byte ranges.
      *
-     * @param shift Number of bits to shift down.
-     * @param minSize Minimum alignment/size constraint in bits.
+     * @param shift Number of bytes to subtract from the variable offset. The
+     *              packed bit offsets advance by `shift * 8` so the absolute
+     *              bit positions are unchanged.
+     * @param minSize Minimum access size in bytes used to align the computed
+     *                byte ranges.
      */
     void shiftOffsetDown(uint32_t shift, uint32_t minSize);
 
