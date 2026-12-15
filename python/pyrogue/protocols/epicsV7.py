@@ -844,7 +844,8 @@ class EpicsPvServer(object):
 
         softioc has no programmatic stop API; the IOC thread is a daemon and
         will exit automatically when the process exits. The shared PVA server
-        and DynamicProvider are stopped, and all SharedPVs are closed.
+        is stopped, all SharedPVs are closed, and the DynamicProvider
+        reference is released.
         """
         if self._pva_server is not None:
             try:
