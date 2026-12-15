@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LinuxTerminal &mdash; Rogue v6.17.0-99-g9377a0174 documentation</title>
+  <title>LinuxTerminal &mdash; Rogue v6.17.0-101-g898c5ced3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=67d1000e"></script>
+      <script src="../../../../_static/documentation_options.js?v=91816733"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -296,7 +296,8 @@ the feature costs nothing until the tab is actually opened.</p>
 <p>The view is dark themed and keeps a bounded scrollback above the live
 screen, so output can be scrolled back through. Scrolling up pins the view
 in place; new output only follows the bottom when the view is already there.</p>
-<p>Rendering is monochrome. <code class="docutils literal notranslate"><span class="pre">pyte</span></code> does not implement the alternate screen
+<p>Colors and text attributes (bold, italic, underline, strikethrough,
+reverse) are rendered. <code class="docutils literal notranslate"><span class="pre">pyte</span></code> does not implement the alternate screen
 buffer, so full screen programs such as <code class="docutils literal notranslate"><span class="pre">vim</span></code> and <code class="docutils literal notranslate"><span class="pre">htop</span></code> work but leave
 their last frame behind on exit instead of restoring the previous screen.</p>
 <dl class="field-list simple">
