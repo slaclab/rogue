@@ -68,7 +68,7 @@ class VariableWaitClass(object):
         w.arm()
         w.wait()
 
-    getValues() can be called to get the final version of the tiles after the test passed.
+    get_values() can be called to get the final version of the values after the test passed.
 
     Parameters
     ----------
