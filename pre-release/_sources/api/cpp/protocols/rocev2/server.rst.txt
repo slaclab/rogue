@@ -114,7 +114,7 @@ Class Reference
       :param fpgaQpn: FPGA QP number (24-bit)
       :param fpgaRqPsn: FPGA receive-queue starting PSN
       :param pmtu: Path MTU enum (1=256, 2=512, 3=1024, 4=2048, 5=4096; default: 5)
-      :param minRnrTimer: IB-spec RNR timer code (1=0.01ms, 14=1ms, 18=4ms, 22=16ms, 31=491ms; default: 1)
+      :param minRnrTimer: IB-spec RNR timer code (1=0.01ms, 14=1.28ms, 18=5.12ms, 22=20.48ms, 31=491.52ms; default: 1)
 
    .. cpp:function:: uint32_t getQpn() const
 
@@ -152,7 +152,7 @@ Class Reference
 
       ``stream::Slave`` override. RoCEv2 RX is currently one-directional
       (FPGA-to-host); ``acceptFrame()`` is intentionally a no-op for v1
-      (TX support is tracked in FUT-01).
+      (TX support is not implemented).
 
    .. cpp:function:: static void setup_python()
 

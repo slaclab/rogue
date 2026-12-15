@@ -476,7 +476,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>               fpgaQpn, fpgaRqPsn, minRnrTimer);</div>
 <div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span> </div>
 <div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    <span class="comment">// Pre-post all receive WRs BEFORE moving to RTR so no incoming</span></div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    <span class="comment">// RDMA WRITE-with-Immediate finds an empty RQ (which would cause RNR).</span></div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    <span class="comment">// RDMA SEND-with-Immediate finds an empty RQ (which would cause RNR).</span></div>
 <div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; numBufs_; ++i) postRecvWr(i);</div>
 <div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    log_-&gt;info(<span class="stringliteral">&quot;Pre-posted %u recv WRs&quot;</span>, numBufs_);</div>
 <div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span> </div>
