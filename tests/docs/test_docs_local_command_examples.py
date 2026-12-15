@@ -8,11 +8,11 @@
 # contained in the LICENSE.txt file.
 #-----------------------------------------------------------------------------
 
-"""Execute the ``@self.command`` examples in local_command.rst.
+"""Execute the LocalCommand examples in local_command.rst.
 
 docs/src/pyrogue_tree/core/local_command.rst inlines its snippets as
 ``.. code-block:: python`` directives rather than ``literalinclude`` files, so
-nothing else ever imports them. These tests pull the decorator examples out of
+nothing else ever imports them. These tests pull the command examples out of
 the RST, exec them, and invoke the documented commands against a local ``Root``
 so the published snippets cannot drift away from the real ``Device`` method
 signatures they call.
@@ -48,14 +48,14 @@ def python_code_blocks(path):
     return blocks
 
 
-def load_device_defining(symbol):
-    """Exec the one documented snippet containing ``symbol`` and return its MyDevice."""
+def load_example_class(symbol, class_name='MyDevice'):
+    """Execute the snippet containing ``symbol`` and return the requested class."""
     matches = [b for b in python_code_blocks(PAGE) if symbol in b]
     assert len(matches) == 1, f'expected one snippet containing {symbol!r}, found {len(matches)}'
 
     namespace = {}
     exec(compile(matches[0], str(PAGE), 'exec'), namespace)
-    return namespace['MyDevice']
+    return namespace[class_name]
 
 
 class ExampleRoot(pr.Root):
@@ -64,11 +64,29 @@ class ExampleRoot(pr.Root):
         self.add(device_cls(name='MyDevice'))
 
 
+def test_config_root_example_loads_yaml(tmp_path):
+    """The example command coexists with Root.LoadConfig and applies the file."""
+    config_root = load_example_class('class ConfigRoot', 'ConfigRoot')
+    root = config_root(name='root', pollEn=False)
+    root.add(pr.LocalVariable(name='Level', value=0, mode='RW'))
+    target = tmp_path / 'config.yml'
+    target.write_text('root:\n  Level: 37\n')
+
+    with root:
+        assert root.LoadConfigFile is not root.LoadConfig
+        root.LoadConfigFile(str(target))
+        assert root.Level.value() == 37
+
+        root.Level.set(0)
+        root.LoadConfigFile()
+        assert root.Level.value() == 37
+
+
 def test_save_snapshot_decorator_example_writes_yaml(tmp_path):
     """The SaveSnapshot example calls Device.saveYaml with a complete signature."""
     target = tmp_path / 'snapshot.yml'
 
-    with ExampleRoot(load_device_defining('def SaveSnapshot')) as root:
+    with ExampleRoot(load_example_class('def SaveSnapshot')) as root:
         root.MyDevice.SaveSnapshot(str(target))
 
     assert target.is_file()
@@ -77,7 +95,7 @@ def test_save_snapshot_decorator_example_writes_yaml(tmp_path):
 
 def test_report_path_decorator_example_prints_command_path(capsys):
     """The ReportPath example receives the command node and reports its path."""
-    with ExampleRoot(load_device_defining('def ReportPath')) as root:
+    with ExampleRoot(load_example_class('def ReportPath')) as root:
         root.MyDevice.ReportPath()
 
     assert 'Command path: root.MyDevice.ReportPath' in capsys.readouterr().out

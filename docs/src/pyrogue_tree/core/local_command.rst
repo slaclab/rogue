@@ -116,7 +116,7 @@ an option string.
            super().__init__(**kwargs)
 
            self.add(pr.LocalCommand(
-               name='LoadConfig',
+               name='LoadConfigFile',
                description='Load configuration from a YAML file',
                value='',
                function=self._load_config,
@@ -125,9 +125,9 @@ an option string.
        def _load_config(self, arg):
            self.loadYaml(name=arg, writeEach=False, modes=['RW', 'WO'])
 
-Here, ``value=''`` establishes the default argument shape and lets the command
-be called either as ``LoadConfig('/path/file.yml')`` or by reusing the stored
-default argument.
+``Root`` already provides ``LoadConfig``, so this example gives the custom command
+a distinct name. Call ``root.LoadConfigFile('/path/file.yml')`` to pass a path
+or ``root.LoadConfigFile()`` to reuse the stored argument, initially ``''``.
 
 Using the ``@self.command`` Decorator
 -------------------------------------
