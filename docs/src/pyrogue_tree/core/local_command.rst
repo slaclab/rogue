@@ -68,9 +68,17 @@ The common invocation forms are:
 * ``cmd(arg)``
 * ``cmd.call(arg)``
 
-If the callback accepts ``arg``, then ``value=...`` becomes the command's
-default argument. Calling the command without an explicit argument uses that
-stored default.
+If the callback accepts ``arg``, ``value`` sets the default argument. Both
+``cmd()`` and ``cmd(None)`` use that default, even after a call with an
+explicit argument. The same rule applies to ``call()`` and ``callDisp()``.
+
+Before the first call, ``cmd.get()`` returns the configured default. After
+each successful call, ``cmd.get()`` and listener updates report the argument
+passed to the callback. A failed call leaves the last successful argument
+unchanged.
+
+Earlier versions reused the previous argument when you omitted it. To repeat
+the last successful argument explicitly, use ``cmd(cmd.get())``.
 
 Example Patterns
 ================
@@ -126,8 +134,10 @@ an option string.
            self.loadYaml(name=arg, writeEach=False, modes=['RW', 'WO'])
 
 ``Root`` already provides ``LoadConfig``, so this example gives the custom command
-a distinct name. Call ``root.LoadConfigFile('/path/file.yml')`` to pass a path
-or ``root.LoadConfigFile()`` to reuse the stored argument, initially ``''``.
+a distinct name. Call ``root.LoadConfigFile('/path/file.yml')`` to load a file.
+To reload that file, use ``root.LoadConfigFile(root.LoadConfigFile.get())``.
+Calling ``root.LoadConfigFile()`` passes the default ``''``, which ``loadYaml``
+rejects as an invalid path.
 
 Using the ``@self.command`` Decorator
 -------------------------------------

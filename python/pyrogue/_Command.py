@@ -161,9 +161,9 @@ class BaseCommand(pr.BaseVariable):
 
             ret = self._functionWrap(function=self._function, root=self.root, dev=self.parent, cmd=self, arg=arg)
 
-            # Set arg to local variable if not a remote variable
-            if self._arg and not isinstance(self,RemoteCommand):
-                self._default = arg
+            # Publish the successful local argument without changing the next call's default.
+            if self._arg and not isinstance(self, RemoteCommand):
+                self._lastArg = arg
                 self._queueUpdate()
 
             return ret
@@ -403,7 +403,7 @@ class BaseCommand(pr.BaseVariable):
         return None
 
     def get(self, read: bool = True, index: int = -1) -> Any:
-        """Return the cached command argument value.
+        """Return the last successful argument, or the configured default before the first call.
 
         Parameters
         ----------
@@ -412,7 +412,8 @@ class BaseCommand(pr.BaseVariable):
         index : int, optional (default = -1)
             Unused for commands.
         """
-        return self._default
+        # Device defaults can override the constructor value when the tree is attached.
+        return getattr(self, '_lastArg', self._default)
 
     def _genDocs(self, file: Any) -> None:
         """Emit Sphinx documentation for this command."""
