@@ -248,7 +248,8 @@ class LinuxTerminal(QPlainTextEdit):
     screen, so output can be scrolled back through. Scrolling up pins the view
     in place; new output only follows the bottom when the view is already there.
 
-    Rendering is monochrome. ``pyte`` does not implement the alternate screen
+    Colors and text attributes (bold, italic, underline, strikethrough,
+    reverse) are rendered. ``pyte`` does not implement the alternate screen
     buffer, so full screen programs such as ``vim`` and ``htop`` work but leave
     their last frame behind on exit instead of restoring the previous screen.
 
