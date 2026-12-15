@@ -2293,7 +2293,7 @@ class LinkVariable(BaseVariable):
             raise e
 
 
-    def __getBlocks(self) -> list[pr.Block]:
+    def __getBlocks(self) -> list[rim.Block | pr.LocalBlock]:
         """Collect dependency blocks recursively for this link variable."""
         b = []
         for d in self.dependencies:
@@ -2310,7 +2310,7 @@ class LinkVariable(BaseVariable):
         self.__depBlocks = self.__getBlocks()
 
     @property
-    def depBlocks(self) -> list[pr.Block]:
+    def depBlocks(self) -> list[rim.Block | pr.LocalBlock]:
         """Return a list of blocks that this LinkVariable depends on."""
         return self.__depBlocks
 
