@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T18:20:53Z",
+  "generated_at": "2026-12-15T18:25:40Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,34 +307,26 @@
       }
     },
     {
-      "ref_name": "docs/epicsv7-dynamicprovider-comments",
-      "ref_slug": "docs_epicsv7-dynamicprovider-comments",
-      "latest_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/latest.json",
+      "ref_name": "docs-uart-logging-debug-live",
+      "ref_slug": "docs-uart-logging-debug-live",
+      "latest_url": "/rogue/perf/branches/docs-uart-logging-debug-live/latest.json",
       "history": [
         {
-          "ref_name": "docs/epicsv7-dynamicprovider-comments",
-          "sha": "b428ac6a75f94b35665f488ef0f08495867c2cdc",
-          "short_sha": "b428ac6",
-          "published_at": "2026-12-15T18:20:53Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/49611839648",
-          "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/history/b428ac6a75f94b35665f488ef0f08495867c2cdc.json"
-        },
-        {
-          "ref_name": "docs/epicsv7-dynamicprovider-comments",
-          "sha": "77875935048a66e75261a6a4197add6c30ef2809",
-          "short_sha": "7787593",
-          "published_at": "2026-11-29T16:25:18Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46283024928",
-          "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/history/77875935048a66e75261a6a4197add6c30ef2809.json"
+          "ref_name": "docs-uart-logging-debug-live",
+          "sha": "e699f7ad7becfb6f1a6e81efaa993af79c63d35b",
+          "short_sha": "e699f7a",
+          "published_at": "2026-12-15T18:25:40Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49611838013",
+          "summary_url": "/rogue/perf/branches/docs-uart-logging-debug-live/history/e699f7ad7becfb6f1a6e81efaa993af79c63d35b.json"
         }
       ],
       "latest": {
-        "ref_name": "docs/epicsv7-dynamicprovider-comments",
-        "sha": "b428ac6a75f94b35665f488ef0f08495867c2cdc",
-        "short_sha": "b428ac6",
-        "published_at": "2026-12-15T18:20:53Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49611839648",
-        "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/latest.json"
+        "ref_name": "docs-uart-logging-debug-live",
+        "sha": "e699f7ad7becfb6f1a6e81efaa993af79c63d35b",
+        "short_sha": "e699f7a",
+        "published_at": "2026-12-15T18:25:40Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49611838013",
+        "summary_url": "/rogue/perf/branches/docs-uart-logging-debug-live/latest.json"
       }
     },
     {
