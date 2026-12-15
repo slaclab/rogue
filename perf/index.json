@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:21:24Z",
+  "generated_at": "2026-12-15T18:20:53Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,6 +307,37 @@
       }
     },
     {
+      "ref_name": "docs/epicsv7-dynamicprovider-comments",
+      "ref_slug": "docs_epicsv7-dynamicprovider-comments",
+      "latest_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/epicsv7-dynamicprovider-comments",
+          "sha": "b428ac6a75f94b35665f488ef0f08495867c2cdc",
+          "short_sha": "b428ac6",
+          "published_at": "2026-12-15T18:20:53Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49611839648",
+          "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/history/b428ac6a75f94b35665f488ef0f08495867c2cdc.json"
+        },
+        {
+          "ref_name": "docs/epicsv7-dynamicprovider-comments",
+          "sha": "77875935048a66e75261a6a4197add6c30ef2809",
+          "short_sha": "7787593",
+          "published_at": "2026-11-29T16:25:18Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46283024928",
+          "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/history/77875935048a66e75261a6a4197add6c30ef2809.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/epicsv7-dynamicprovider-comments",
+        "sha": "b428ac6a75f94b35665f488ef0f08495867c2cdc",
+        "short_sha": "b428ac6",
+        "published_at": "2026-12-15T18:20:53Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49611839648",
+        "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/latest.json"
+      }
+    },
+    {
       "ref_name": "fix-local-command-default",
       "ref_slug": "fix-local-command-default",
       "latest_url": "/rogue/perf/branches/fix-local-command-default/latest.json",
@@ -555,29 +586,6 @@
       }
     },
     {
-      "ref_name": "docs/data-receiver-group-semantics",
-      "ref_slug": "docs_data-receiver-group-semantics",
-      "latest_url": "/rogue/perf/branches/docs_data-receiver-group-semantics/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/data-receiver-group-semantics",
-          "sha": "1c608bafa49870b486b98bdcb480c426e4fe52f3",
-          "short_sha": "1c608ba",
-          "published_at": "2026-11-30T00:25:38Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46327956096",
-          "summary_url": "/rogue/perf/branches/docs_data-receiver-group-semantics/history/1c608bafa49870b486b98bdcb480c426e4fe52f3.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/data-receiver-group-semantics",
-        "sha": "1c608bafa49870b486b98bdcb480c426e4fe52f3",
-        "short_sha": "1c608ba",
-        "published_at": "2026-11-30T00:25:38Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46327956096",
-        "summary_url": "/rogue/perf/branches/docs_data-receiver-group-semantics/latest.json"
-      }
-    },
-    {
       "ref_name": "fix-stream-writer-flags-comment",
       "ref_slug": "fix-stream-writer-flags-comment",
       "latest_url": "/rogue/perf/branches/fix-stream-writer-flags-comment/latest.json",
@@ -647,75 +655,6 @@
       }
     },
     {
-      "ref_name": "docs/pgp2b-sideband-snippet-1513",
-      "ref_slug": "docs_pgp2b-sideband-snippet-1513",
-      "latest_url": "/rogue/perf/branches/docs_pgp2b-sideband-snippet-1513/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/pgp2b-sideband-snippet-1513",
-          "sha": "42a148186a4298e1af0d9d35402ba5c3f7098f72",
-          "short_sha": "42a1481",
-          "published_at": "2026-11-30T00:10:37Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46326436423",
-          "summary_url": "/rogue/perf/branches/docs_pgp2b-sideband-snippet-1513/history/42a148186a4298e1af0d9d35402ba5c3f7098f72.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/pgp2b-sideband-snippet-1513",
-        "sha": "42a148186a4298e1af0d9d35402ba5c3f7098f72",
-        "short_sha": "42a1481",
-        "published_at": "2026-11-30T00:10:37Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46326436423",
-        "summary_url": "/rogue/perf/branches/docs_pgp2b-sideband-snippet-1513/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-uart-logging-debug-live",
-      "ref_slug": "docs-uart-logging-debug-live",
-      "latest_url": "/rogue/perf/branches/docs-uart-logging-debug-live/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-uart-logging-debug-live",
-          "sha": "85ed97bd5c0063dc4f5bf56bd8a47feec64da453",
-          "short_sha": "85ed97b",
-          "published_at": "2026-11-30T00:02:04Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46325685765",
-          "summary_url": "/rogue/perf/branches/docs-uart-logging-debug-live/history/85ed97bd5c0063dc4f5bf56bd8a47feec64da453.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-uart-logging-debug-live",
-        "sha": "85ed97bd5c0063dc4f5bf56bd8a47feec64da453",
-        "short_sha": "85ed97b",
-        "published_at": "2026-11-30T00:02:04Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46325685765",
-        "summary_url": "/rogue/perf/branches/docs-uart-logging-debug-live/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/docs-virtual-client-examples",
-      "ref_slug": "fix_docs-virtual-client-examples",
-      "latest_url": "/rogue/perf/branches/fix_docs-virtual-client-examples/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/docs-virtual-client-examples",
-          "sha": "f7be5ef437540bb99a9bdb1601beff5b8172fddf",
-          "short_sha": "f7be5ef",
-          "published_at": "2026-11-30T00:01:19Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46325794268",
-          "summary_url": "/rogue/perf/branches/fix_docs-virtual-client-examples/history/f7be5ef437540bb99a9bdb1601beff5b8172fddf.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/docs-virtual-client-examples",
-        "sha": "f7be5ef437540bb99a9bdb1601beff5b8172fddf",
-        "short_sha": "f7be5ef",
-        "published_at": "2026-11-30T00:01:19Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46325794268",
-        "summary_url": "/rogue/perf/branches/fix_docs-virtual-client-examples/latest.json"
-      }
-    },
-    {
       "ref_name": "docs-block-model-pytype",
       "ref_slug": "docs-block-model-pytype",
       "latest_url": "/rogue/perf/branches/docs-block-model-pytype/latest.json",
@@ -739,29 +678,6 @@
       }
     },
     {
-      "ref_name": "docs-simpleclient-issue-1526",
-      "ref_slug": "docs-simpleclient-issue-1526",
-      "latest_url": "/rogue/perf/branches/docs-simpleclient-issue-1526/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-simpleclient-issue-1526",
-          "sha": "f1def05cbec5b9288a3c82e7d5fea125d4447229",
-          "short_sha": "f1def05",
-          "published_at": "2026-11-29T16:32:17Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46283718862",
-          "summary_url": "/rogue/perf/branches/docs-simpleclient-issue-1526/history/f1def05cbec5b9288a3c82e7d5fea125d4447229.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-simpleclient-issue-1526",
-        "sha": "f1def05cbec5b9288a3c82e7d5fea125d4447229",
-        "short_sha": "f1def05",
-        "published_at": "2026-11-29T16:32:17Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46283718862",
-        "summary_url": "/rogue/perf/branches/docs-simpleclient-issue-1526/latest.json"
-      }
-    },
-    {
       "ref_name": "fix-udprssipack-application-docstring",
       "ref_slug": "fix-udprssipack-application-docstring",
       "latest_url": "/rogue/perf/branches/fix-udprssipack-application-docstring/latest.json",
@@ -782,52 +698,6 @@
         "published_at": "2026-11-29T16:31:59Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46283747263",
         "summary_url": "/rogue/perf/branches/fix-udprssipack-application-docstring/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/terminal-docstring-colors",
-      "ref_slug": "fix_terminal-docstring-colors",
-      "latest_url": "/rogue/perf/branches/fix_terminal-docstring-colors/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/terminal-docstring-colors",
-          "sha": "428336a17baf818c96e62be6ec72b2cb2ebe7b23",
-          "short_sha": "428336a",
-          "published_at": "2026-11-29T16:27:38Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46283141659",
-          "summary_url": "/rogue/perf/branches/fix_terminal-docstring-colors/history/428336a17baf818c96e62be6ec72b2cb2ebe7b23.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/terminal-docstring-colors",
-        "sha": "428336a17baf818c96e62be6ec72b2cb2ebe7b23",
-        "short_sha": "428336a",
-        "published_at": "2026-11-29T16:27:38Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46283141659",
-        "summary_url": "/rogue/perf/branches/fix_terminal-docstring-colors/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs/epicsv7-dynamicprovider-comments",
-      "ref_slug": "docs_epicsv7-dynamicprovider-comments",
-      "latest_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/epicsv7-dynamicprovider-comments",
-          "sha": "77875935048a66e75261a6a4197add6c30ef2809",
-          "short_sha": "7787593",
-          "published_at": "2026-11-29T16:25:18Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46283024928",
-          "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/history/77875935048a66e75261a6a4197add6c30ef2809.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/epicsv7-dynamicprovider-comments",
-        "sha": "77875935048a66e75261a6a4197add6c30ef2809",
-        "short_sha": "7787593",
-        "published_at": "2026-11-29T16:25:18Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46283024928",
-        "summary_url": "/rogue/perf/branches/docs_epicsv7-dynamicprovider-comments/latest.json"
       }
     },
     {
