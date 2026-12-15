@@ -91,9 +91,9 @@ path, following the pattern ``pyrogue.UartMemory.<device>``.
 At ``DEBUG`` level the logger reports each transaction as it is processed:
 the ``w``/``r`` command string sent for every 32-bit word, the completion of
 each word (including the data returned by reads), and a summary line with the
-address and size once the full transaction completes. Transaction failures such
-as timeouts, malformed responses, and non-zero status codes are reported through
-the transaction error path rather than the logger.
+address and size once the full transaction completes. Transaction failures are
+reported through the transaction error path. Unexpected exceptions during
+response processing are also logged.
 
 Related Topics
 ==============
