@@ -22,7 +22,7 @@ Use ``--server`` to select another endpoint:
 
 .. code-block:: bash
 
-   python -m pyrogue --server=localhost:9099
+   python -m pyrogue gui --server=localhost:9099
 
 For GUI mode, ``--server`` may also be a comma-separated host list:
 
