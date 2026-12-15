@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T01:06:41Z",
+  "generated_at": "2026-12-15T01:47:41Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -12,10 +12,10 @@
     },
     "pre-release": {
       "ref_name": "pre-release",
-      "sha": "da16b0eef284e66b0060862d596562291dba7057",
-      "short_sha": "da16b0e",
-      "published_at": "2026-12-15T01:06:41Z",
-      "run_url": "https://github.com/slaclab/rogue/actions/runs/49434156095",
+      "sha": "cbf4e565c8f94f1c19cc02d87321d58c8ef587dd",
+      "short_sha": "cbf4e56",
+      "published_at": "2026-12-15T01:47:41Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49440324336",
       "summary_url": "/rogue/perf/refs/pre-release/latest.json"
     }
   },
@@ -136,6 +136,14 @@
       "ref_slug": "pre-release",
       "latest_url": "/rogue/perf/branches/pre-release/latest.json",
       "history": [
+        {
+          "ref_name": "pre-release",
+          "sha": "cbf4e565c8f94f1c19cc02d87321d58c8ef587dd",
+          "short_sha": "cbf4e56",
+          "published_at": "2026-12-15T01:47:41Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49440324336",
+          "summary_url": "/rogue/perf/branches/pre-release/history/cbf4e565c8f94f1c19cc02d87321d58c8ef587dd.json"
+        },
         {
           "ref_name": "pre-release",
           "sha": "da16b0eef284e66b0060862d596562291dba7057",
@@ -287,22 +295,14 @@
           "published_at": "2026-11-07T04:26:49Z",
           "run_url": "https://github.com/slaclab/rogue/actions/runs/42337992491",
           "summary_url": "/rogue/perf/branches/pre-release/history/4d1913487bcb1dbe61c29dab673be2aad52f3c5e.json"
-        },
-        {
-          "ref_name": "pre-release",
-          "sha": "31089ebe52b0d603db4c3c3c14815e424357090e",
-          "short_sha": "31089eb",
-          "published_at": "2026-11-07T04:17:15Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/42337288737",
-          "summary_url": "/rogue/perf/branches/pre-release/history/31089ebe52b0d603db4c3c3c14815e424357090e.json"
         }
       ],
       "latest": {
         "ref_name": "pre-release",
-        "sha": "da16b0eef284e66b0060862d596562291dba7057",
-        "short_sha": "da16b0e",
-        "published_at": "2026-12-15T01:06:41Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49434156095",
+        "sha": "cbf4e565c8f94f1c19cc02d87321d58c8ef587dd",
+        "short_sha": "cbf4e56",
+        "published_at": "2026-12-15T01:47:41Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49440324336",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
       }
     },
@@ -693,75 +693,6 @@
       }
     },
     {
-      "ref_name": "fix-depblocks-block-annotation",
-      "ref_slug": "fix-depblocks-block-annotation",
-      "latest_url": "/rogue/perf/branches/fix-depblocks-block-annotation/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-depblocks-block-annotation",
-          "sha": "0a900bedbbb11841414537fe7c209b781cdadf1b",
-          "short_sha": "0a900be",
-          "published_at": "2026-11-29T23:53:25Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46324872646",
-          "summary_url": "/rogue/perf/branches/fix-depblocks-block-annotation/history/0a900bedbbb11841414537fe7c209b781cdadf1b.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-depblocks-block-annotation",
-        "sha": "0a900bedbbb11841414537fe7c209b781cdadf1b",
-        "short_sha": "0a900be",
-        "published_at": "2026-11-29T23:53:25Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46324872646",
-        "summary_url": "/rogue/perf/branches/fix-depblocks-block-annotation/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/device-membase-rim-slave-1516",
-      "ref_slug": "fix_device-membase-rim-slave-1516",
-      "latest_url": "/rogue/perf/branches/fix_device-membase-rim-slave-1516/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/device-membase-rim-slave-1516",
-          "sha": "77b95e87f442f040783fe84f097161ec7d732672",
-          "short_sha": "77b95e8",
-          "published_at": "2026-11-29T23:52:01Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46324889328",
-          "summary_url": "/rogue/perf/branches/fix_device-membase-rim-slave-1516/history/77b95e87f442f040783fe84f097161ec7d732672.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/device-membase-rim-slave-1516",
-        "sha": "77b95e87f442f040783fe84f097161ec7d732672",
-        "short_sha": "77b95e8",
-        "published_at": "2026-11-29T23:52:01Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46324889328",
-        "summary_url": "/rogue/perf/branches/fix_device-membase-rim-slave-1516/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-device-command-decorator",
-      "ref_slug": "docs-device-command-decorator",
-      "latest_url": "/rogue/perf/branches/docs-device-command-decorator/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-device-command-decorator",
-          "sha": "b00e6cb42f970987ff5a89a586d303db6876a61d",
-          "short_sha": "b00e6cb",
-          "published_at": "2026-11-29T16:58:26Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46286013395",
-          "summary_url": "/rogue/perf/branches/docs-device-command-decorator/history/b00e6cb42f970987ff5a89a586d303db6876a61d.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-device-command-decorator",
-        "sha": "b00e6cb42f970987ff5a89a586d303db6876a61d",
-        "short_sha": "b00e6cb",
-        "published_at": "2026-11-29T16:58:26Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46286013395",
-        "summary_url": "/rogue/perf/branches/docs-device-command-decorator/latest.json"
-      }
-    },
-    {
       "ref_name": "fix/docs-local-command-saveyaml-readfirst",
       "ref_slug": "fix_docs-local-command-saveyaml-readfirst",
       "latest_url": "/rogue/perf/branches/fix_docs-local-command-saveyaml-readfirst/latest.json",
@@ -805,52 +736,6 @@
         "published_at": "2026-11-29T16:51:04Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46285482274",
         "summary_url": "/rogue/perf/branches/docs-block-model-pytype/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-float6-float4-bitsize",
-      "ref_slug": "docs-float6-float4-bitsize",
-      "latest_url": "/rogue/perf/branches/docs-float6-float4-bitsize/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-float6-float4-bitsize",
-          "sha": "871c6016ea589f2a3bbabc2d0a5257dafa602348",
-          "short_sha": "871c601",
-          "published_at": "2026-11-29T16:46:44Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46285158707",
-          "summary_url": "/rogue/perf/branches/docs-float6-float4-bitsize/history/871c6016ea589f2a3bbabc2d0a5257dafa602348.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-float6-float4-bitsize",
-        "sha": "871c6016ea589f2a3bbabc2d0a5257dafa602348",
-        "short_sha": "871c601",
-        "published_at": "2026-11-29T16:46:44Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46285158707",
-        "summary_url": "/rogue/perf/branches/docs-float6-float4-bitsize/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/node-match-return-annotation",
-      "ref_slug": "fix_node-match-return-annotation",
-      "latest_url": "/rogue/perf/branches/fix_node-match-return-annotation/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/node-match-return-annotation",
-          "sha": "ae4d67395443ff9b1fb921a289d2c55933231fe8",
-          "short_sha": "ae4d673",
-          "published_at": "2026-11-29T16:40:06Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46284392189",
-          "summary_url": "/rogue/perf/branches/fix_node-match-return-annotation/history/ae4d67395443ff9b1fb921a289d2c55933231fe8.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/node-match-return-annotation",
-        "sha": "ae4d67395443ff9b1fb921a289d2c55933231fe8",
-        "short_sha": "ae4d673",
-        "published_at": "2026-11-29T16:40:06Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46284392189",
-        "summary_url": "/rogue/perf/branches/fix_node-match-return-annotation/latest.json"
       }
     },
     {
