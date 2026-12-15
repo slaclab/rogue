@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T21:41:28Z",
+  "generated_at": "2026-12-15T22:22:49Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -12,10 +12,10 @@
     },
     "pre-release": {
       "ref_name": "pre-release",
-      "sha": "037930af4ee6c312e8ec1fc6b2bb7137cc83feed",
-      "short_sha": "037930a",
-      "published_at": "2026-12-15T21:41:28Z",
-      "run_url": "https://github.com/slaclab/rogue/actions/runs/49652940122",
+      "sha": "2efeb1ced5c403b12eb743caf8aca48404b5d5a5",
+      "short_sha": "2efeb1c",
+      "published_at": "2026-12-15T22:22:49Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49658502157",
       "summary_url": "/rogue/perf/refs/pre-release/latest.json"
     }
   },
@@ -136,6 +136,14 @@
       "ref_slug": "pre-release",
       "latest_url": "/rogue/perf/branches/pre-release/latest.json",
       "history": [
+        {
+          "ref_name": "pre-release",
+          "sha": "2efeb1ced5c403b12eb743caf8aca48404b5d5a5",
+          "short_sha": "2efeb1c",
+          "published_at": "2026-12-15T22:22:49Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49658502157",
+          "summary_url": "/rogue/perf/branches/pre-release/history/2efeb1ced5c403b12eb743caf8aca48404b5d5a5.json"
+        },
         {
           "ref_name": "pre-release",
           "sha": "037930af4ee6c312e8ec1fc6b2bb7137cc83feed",
@@ -287,22 +295,14 @@
           "published_at": "2026-11-09T20:04:57Z",
           "run_url": "https://github.com/slaclab/rogue/actions/runs/42688345743",
           "summary_url": "/rogue/perf/branches/pre-release/history/99e660781b55ee2758a7ea8957bf1e92b40fa9ad.json"
-        },
-        {
-          "ref_name": "pre-release",
-          "sha": "41cd7bb57572dd59bfe021828f2af467b14b9296",
-          "short_sha": "41cd7bb",
-          "published_at": "2026-11-07T06:31:34Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/42342363965",
-          "summary_url": "/rogue/perf/branches/pre-release/history/41cd7bb57572dd59bfe021828f2af467b14b9296.json"
         }
       ],
       "latest": {
         "ref_name": "pre-release",
-        "sha": "037930af4ee6c312e8ec1fc6b2bb7137cc83feed",
-        "short_sha": "037930a",
-        "published_at": "2026-12-15T21:41:28Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49652940122",
+        "sha": "2efeb1ced5c403b12eb743caf8aca48404b5d5a5",
+        "short_sha": "2efeb1c",
+        "published_at": "2026-12-15T22:22:49Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49658502157",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
       }
     },
@@ -327,37 +327,6 @@
         "published_at": "2026-12-15T17:21:24Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/49599323878",
         "summary_url": "/rogue/perf/branches/fix-local-command-default/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix/docs-local-command-saveyaml-readfirst",
-      "ref_slug": "fix_docs-local-command-saveyaml-readfirst",
-      "latest_url": "/rogue/perf/branches/fix_docs-local-command-saveyaml-readfirst/latest.json",
-      "history": [
-        {
-          "ref_name": "fix/docs-local-command-saveyaml-readfirst",
-          "sha": "792e3f01e3551bc590eb2ac96ac76b807db7abb2",
-          "short_sha": "792e3f0",
-          "published_at": "2026-12-15T03:13:06Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/49440272789",
-          "summary_url": "/rogue/perf/branches/fix_docs-local-command-saveyaml-readfirst/history/792e3f01e3551bc590eb2ac96ac76b807db7abb2.json"
-        },
-        {
-          "ref_name": "fix/docs-local-command-saveyaml-readfirst",
-          "sha": "a620fca0c937d1cc7e64de8145067200f0be65cf",
-          "short_sha": "a620fca",
-          "published_at": "2026-11-29T16:53:59Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46285783962",
-          "summary_url": "/rogue/perf/branches/fix_docs-local-command-saveyaml-readfirst/history/a620fca0c937d1cc7e64de8145067200f0be65cf.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix/docs-local-command-saveyaml-readfirst",
-        "sha": "792e3f01e3551bc590eb2ac96ac76b807db7abb2",
-        "short_sha": "792e3f0",
-        "published_at": "2026-12-15T03:13:06Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49440272789",
-        "summary_url": "/rogue/perf/branches/fix_docs-local-command-saveyaml-readfirst/latest.json"
       }
     },
     {
@@ -521,75 +490,6 @@
         "published_at": "2026-11-30T00:42:35Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46329624434",
         "summary_url": "/rogue/perf/branches/fix-docs-hub-examples/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-process-error-message-1511",
-      "ref_slug": "fix-process-error-message-1511",
-      "latest_url": "/rogue/perf/branches/fix-process-error-message-1511/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-process-error-message-1511",
-          "sha": "4bcc06e6d79840f843d0f8d94f25a10d4faa7ea1",
-          "short_sha": "4bcc06e",
-          "published_at": "2026-11-30T00:16:18Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46327095721",
-          "summary_url": "/rogue/perf/branches/fix-process-error-message-1511/history/4bcc06e6d79840f843d0f8d94f25a10d4faa7ea1.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-process-error-message-1511",
-        "sha": "4bcc06e6d79840f843d0f8d94f25a10d4faa7ea1",
-        "short_sha": "4bcc06e",
-        "published_at": "2026-11-30T00:16:18Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46327095721",
-        "summary_url": "/rogue/perf/branches/fix-process-error-message-1511/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-block-model-pytype",
-      "ref_slug": "docs-block-model-pytype",
-      "latest_url": "/rogue/perf/branches/docs-block-model-pytype/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-block-model-pytype",
-          "sha": "1dc18405c445c358f452beee235d9d1447734fc9",
-          "short_sha": "1dc1840",
-          "published_at": "2026-11-29T16:51:04Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46285482274",
-          "summary_url": "/rogue/perf/branches/docs-block-model-pytype/history/1dc18405c445c358f452beee235d9d1447734fc9.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-block-model-pytype",
-        "sha": "1dc18405c445c358f452beee235d9d1447734fc9",
-        "short_sha": "1dc1840",
-        "published_at": "2026-11-29T16:51:04Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46285482274",
-        "summary_url": "/rogue/perf/branches/docs-block-model-pytype/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-udprssipack-application-docstring",
-      "ref_slug": "fix-udprssipack-application-docstring",
-      "latest_url": "/rogue/perf/branches/fix-udprssipack-application-docstring/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-udprssipack-application-docstring",
-          "sha": "edcbaaeec9a2477350e182ca7e0ae48654dab59f",
-          "short_sha": "edcbaae",
-          "published_at": "2026-11-29T16:31:59Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46283747263",
-          "summary_url": "/rogue/perf/branches/fix-udprssipack-application-docstring/history/edcbaaeec9a2477350e182ca7e0ae48654dab59f.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-udprssipack-application-docstring",
-        "sha": "edcbaaeec9a2477350e182ca7e0ae48654dab59f",
-        "short_sha": "edcbaae",
-        "published_at": "2026-11-29T16:31:59Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46283747263",
-        "summary_url": "/rogue/perf/branches/fix-udprssipack-application-docstring/latest.json"
       }
     },
     {
@@ -774,98 +674,6 @@
         "published_at": "2026-11-29T05:08:47Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46227231468",
         "summary_url": "/rogue/perf/branches/fix-gpib-docs-extra-attr-key/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs/commandline-cmd-arg-1556",
-      "ref_slug": "docs_commandline-cmd-arg-1556",
-      "latest_url": "/rogue/perf/branches/docs_commandline-cmd-arg-1556/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/commandline-cmd-arg-1556",
-          "sha": "b893da02679ab276748c1fbf9fc6b3044a902b7e",
-          "short_sha": "b893da0",
-          "published_at": "2026-11-29T05:00:41Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46226637133",
-          "summary_url": "/rogue/perf/branches/docs_commandline-cmd-arg-1556/history/b893da02679ab276748c1fbf9fc6b3044a902b7e.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/commandline-cmd-arg-1556",
-        "sha": "b893da02679ab276748c1fbf9fc6b3044a902b7e",
-        "short_sha": "b893da0",
-        "published_at": "2026-11-29T05:00:41Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46226637133",
-        "summary_url": "/rogue/perf/branches/docs_commandline-cmd-arg-1556/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-logging-remove-local-paths",
-      "ref_slug": "docs-logging-remove-local-paths",
-      "latest_url": "/rogue/perf/branches/docs-logging-remove-local-paths/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-logging-remove-local-paths",
-          "sha": "addae51a06d2367e45c2ebbe065df36ed7d5ef5d",
-          "short_sha": "addae51",
-          "published_at": "2026-11-29T04:59:52Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46226597168",
-          "summary_url": "/rogue/perf/branches/docs-logging-remove-local-paths/history/addae51a06d2367e45c2ebbe065df36ed7d5ef5d.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-logging-remove-local-paths",
-        "sha": "addae51a06d2367e45c2ebbe065df36ed7d5ef5d",
-        "short_sha": "addae51",
-        "published_at": "2026-11-29T04:59:52Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46226597168",
-        "summary_url": "/rogue/perf/branches/docs-logging-remove-local-paths/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-build-rdma-core-deps",
-      "ref_slug": "docs-build-rdma-core-deps",
-      "latest_url": "/rogue/perf/branches/docs-build-rdma-core-deps/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-build-rdma-core-deps",
-          "sha": "1ffb13073e308ddf83a5ab24495a3d23183d3306",
-          "short_sha": "1ffb130",
-          "published_at": "2026-11-29T04:52:52Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46226145884",
-          "summary_url": "/rogue/perf/branches/docs-build-rdma-core-deps/history/1ffb13073e308ddf83a5ab24495a3d23183d3306.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-build-rdma-core-deps",
-        "sha": "1ffb13073e308ddf83a5ab24495a3d23183d3306",
-        "short_sha": "1ffb130",
-        "published_at": "2026-11-29T04:52:52Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46226145884",
-        "summary_url": "/rogue/perf/branches/docs-build-rdma-core-deps/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs/remove-stray-device-tree-node",
-      "ref_slug": "docs_remove-stray-device-tree-node",
-      "latest_url": "/rogue/perf/branches/docs_remove-stray-device-tree-node/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/remove-stray-device-tree-node",
-          "sha": "67d0ab7c2d41420ac295330edc0a4cea5cc9c26b",
-          "short_sha": "67d0ab7",
-          "published_at": "2026-11-29T04:30:48Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46224415401",
-          "summary_url": "/rogue/perf/branches/docs_remove-stray-device-tree-node/history/67d0ab7c2d41420ac295330edc0a4cea5cc9c26b.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/remove-stray-device-tree-node",
-        "sha": "67d0ab7c2d41420ac295330edc0a4cea5cc9c26b",
-        "short_sha": "67d0ab7",
-        "published_at": "2026-11-29T04:30:48Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46224415401",
-        "summary_url": "/rogue/perf/branches/docs_remove-stray-device-tree-node/latest.json"
       }
     },
     {
