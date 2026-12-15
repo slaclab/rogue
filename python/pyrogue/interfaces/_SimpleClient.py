@@ -12,7 +12,7 @@
 #
 # >> py.sys.setdlopenflags(int32(bitor(2, 8)));
 #
-# c = py.SimpleClient.SimpleClient("localhost",9099);
+# c = py.pyrogue.interfaces.SimpleClient("localhost",9099);
 # c.get("dummyTree.Time")
 #
 #-----------------------------------------------------------------------------
@@ -46,7 +46,7 @@ class SimpleClient(object):
 
     >> py.sys.setdlopenflags(int32(bitor(2, 8)));
 
-    >> c = py.SimpleClient.SimpleClient("localhost",9099);
+    >> c = py.pyrogue.interfaces.SimpleClient("localhost",9099);
 
     >> c.get("dummyTree.Time")
 
@@ -254,7 +254,7 @@ class SimpleClient(object):
         Parameters
         ----------
         path : str
-            Path of the variable to set
+            Path of the command to execute
 
         arg : obj
             Command argument, in native or string form
