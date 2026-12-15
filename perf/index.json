@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:13:06Z",
+  "generated_at": "2026-12-15T15:21:27Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -12,10 +12,10 @@
     },
     "pre-release": {
       "ref_name": "pre-release",
-      "sha": "cbf4e565c8f94f1c19cc02d87321d58c8ef587dd",
-      "short_sha": "cbf4e56",
-      "published_at": "2026-12-15T01:47:41Z",
-      "run_url": "https://github.com/slaclab/rogue/actions/runs/49440324336",
+      "sha": "d190c2042fd2f7864ee26b29dbdf4c3d6bd3a79d",
+      "short_sha": "d190c20",
+      "published_at": "2026-12-15T15:21:27Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49573058029",
       "summary_url": "/rogue/perf/refs/pre-release/latest.json"
     }
   },
@@ -136,6 +136,14 @@
       "ref_slug": "pre-release",
       "latest_url": "/rogue/perf/branches/pre-release/latest.json",
       "history": [
+        {
+          "ref_name": "pre-release",
+          "sha": "d190c2042fd2f7864ee26b29dbdf4c3d6bd3a79d",
+          "short_sha": "d190c20",
+          "published_at": "2026-12-15T15:21:27Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49573058029",
+          "summary_url": "/rogue/perf/branches/pre-release/history/d190c2042fd2f7864ee26b29dbdf4c3d6bd3a79d.json"
+        },
         {
           "ref_name": "pre-release",
           "sha": "cbf4e565c8f94f1c19cc02d87321d58c8ef587dd",
@@ -287,22 +295,14 @@
           "published_at": "2026-11-07T04:49:12Z",
           "run_url": "https://github.com/slaclab/rogue/actions/runs/42339677795",
           "summary_url": "/rogue/perf/branches/pre-release/history/b794680868d0f8c48960f430e5a52078c85f1879.json"
-        },
-        {
-          "ref_name": "pre-release",
-          "sha": "4d1913487bcb1dbe61c29dab673be2aad52f3c5e",
-          "short_sha": "4d19134",
-          "published_at": "2026-11-07T04:26:49Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/42337992491",
-          "summary_url": "/rogue/perf/branches/pre-release/history/4d1913487bcb1dbe61c29dab673be2aad52f3c5e.json"
         }
       ],
       "latest": {
         "ref_name": "pre-release",
-        "sha": "cbf4e565c8f94f1c19cc02d87321d58c8ef587dd",
-        "short_sha": "cbf4e56",
-        "published_at": "2026-12-15T01:47:41Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49440324336",
+        "sha": "d190c2042fd2f7864ee26b29dbdf4c3d6bd3a79d",
+        "short_sha": "d190c20",
+        "published_at": "2026-12-15T15:21:27Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49573058029",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
       }
     },
@@ -421,37 +421,6 @@
         "published_at": "2026-12-14T21:18:06Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/49393523882",
         "summary_url": "/rogue/perf/branches/docs_emulate-min-max-param-1537/latest.json"
-      }
-    },
-    {
-      "ref_name": "update-agent-guidance",
-      "ref_slug": "update-agent-guidance",
-      "latest_url": "/rogue/perf/branches/update-agent-guidance/latest.json",
-      "history": [
-        {
-          "ref_name": "update-agent-guidance",
-          "sha": "b948a899312e619fee82caa48f9692eec0831d49",
-          "short_sha": "b948a89",
-          "published_at": "2026-12-14T19:11:08Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/49367757925",
-          "summary_url": "/rogue/perf/branches/update-agent-guidance/history/b948a899312e619fee82caa48f9692eec0831d49.json"
-        },
-        {
-          "ref_name": "update-agent-guidance",
-          "sha": "0099960eb013b51b57c6bae5f777d1f3172a0936",
-          "short_sha": "0099960",
-          "published_at": "2026-12-14T18:00:32Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/49353038241",
-          "summary_url": "/rogue/perf/branches/update-agent-guidance/history/0099960eb013b51b57c6bae5f777d1f3172a0936.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "update-agent-guidance",
-        "sha": "b948a899312e619fee82caa48f9692eec0831d49",
-        "short_sha": "b948a89",
-        "published_at": "2026-12-14T19:11:08Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49367757925",
-        "summary_url": "/rogue/perf/branches/update-agent-guidance/latest.json"
       }
     },
     {
