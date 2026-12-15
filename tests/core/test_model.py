@@ -29,6 +29,22 @@ def test_model_helper_functions_and_instance_cache():
     assert pr.UInt(16) is not pr.UInt(32)
 
 
+@pytest.mark.parametrize(
+    ("value", "bit_size", "expected"),
+    [
+        (0b1010, 4, -6),
+        (0b0110, 4, 6),
+        (0b1000, 4, -8),
+        (0b0111, 4, 7),
+        (0xFF, 8, -1),
+        (0x80, 8, -128),
+    ],
+)
+def test_twos_complement_returns_signed_value_when_sign_bit_set(value, bit_size, expected):
+    # Pins the docstring example: twosComplement(0b1010, 4) is -6, not 0b0110.
+    assert pr.twosComplement(value, bit_size) == expected
+
+
 def test_uint_and_reversed_models_round_trip():
     model = pr.UInt(12)
     assert model.name == "UInt12"
