@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UART Memory &mdash; Rogue v6.17.0-101-g898c5ced3 documentation</title>
+  <title>UART Memory &mdash; Rogue v6.17.0-118-g63bc59103 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../_static/slac-favicon-192.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=91816733"></script>
+      <script src="../../_static/documentation_options.js?v=71ca9a7d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -214,9 +214,12 @@ path, following the pattern <code class="docutils literal notranslate"><span cla
 <span class="n">pr</span><span class="o">.</span><span class="n">setLogLevel</span><span class="p">(</span><span class="s1">'pyrogue.UartMemory'</span><span class="p">,</span> <span class="s1">'DEBUG'</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The current implementation has several transaction-level debug statements in
-the code commented out, so enabling the logger is most useful when those debug
-calls are active or when additional UART diagnostics are added.</p>
+<p>At <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> level the logger reports each transaction as it is processed:
+the <code class="docutils literal notranslate"><span class="pre">w</span></code>/<code class="docutils literal notranslate"><span class="pre">r</span></code> command string sent for every 32-bit word, the completion of
+each word (including the data returned by reads), and a summary line with the
+address and size once the full transaction completes. Transaction failures are
+reported through the transaction error path. Unexpected exceptions during
+response processing are also logged.</p>
 </section>
 <section id="related-topics">
 <h2>Related Topics<a class="headerlink" href="#related-topics" title="Link to this heading"></a></h2>

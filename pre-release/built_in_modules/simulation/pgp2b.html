@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pgp2bSim &mdash; Rogue v6.17.0-101-g898c5ced3 documentation</title>
+  <title>Pgp2bSim &mdash; Rogue v6.17.0-118-g63bc59103 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../_static/slac-favicon-192.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=91816733"></script>
+      <script src="../../_static/documentation_options.js?v=71ca9a7d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -211,13 +211,15 @@ simulated PGP endpoint. Internally it uses <code class="docutils literal notrans
 
     <span class="n">pis</span><span class="o">.</span><span class="n">connectPgp2bSim</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
 
-    <span class="c1"># Register sideband callbacks on each endpoint.</span>
-    <span class="n">a</span><span class="o">.</span><span class="n">setRecvCb</span><span class="p">(</span><span class="n">on_a_sideband</span><span class="p">)</span>
-    <span class="n">b</span><span class="o">.</span><span class="n">setRecvCb</span><span class="p">(</span><span class="n">on_b_sideband</span><span class="p">)</span>
+    <span class="c1"># Register sideband callbacks on each endpoint's SideBandSim member.</span>
+    <span class="c1"># Note: connectPgp2bSim() installed cross-forwarding callbacks</span>
+    <span class="c1"># (a.sb to b.sb.send and vice versa); setRecvCb() replaces them.</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">sb</span><span class="o">.</span><span class="n">setRecvCb</span><span class="p">(</span><span class="n">on_a_sideband</span><span class="p">)</span>
+    <span class="n">b</span><span class="o">.</span><span class="n">sb</span><span class="o">.</span><span class="n">setRecvCb</span><span class="p">(</span><span class="n">on_b_sideband</span><span class="p">)</span>
 
     <span class="c1"># Inject sideband data from either endpoint.</span>
-    <span class="n">a</span><span class="o">.</span><span class="n">sendOpCode</span><span class="p">(</span><span class="mh">0x3A</span><span class="p">)</span>
-    <span class="n">b</span><span class="o">.</span><span class="n">sendRemData</span><span class="p">(</span><span class="mh">0x55</span><span class="p">)</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">sb</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">opCode</span><span class="o">=</span><span class="mh">0x3A</span><span class="p">)</span>
+    <span class="n">b</span><span class="o">.</span><span class="n">sb</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">remData</span><span class="o">=</span><span class="mh">0x55</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
