@@ -55,11 +55,11 @@ class ZmqClient {
     // Logger instance.
     std::shared_ptr<rogue::Logging> log_;
 
-    // Warn/poll period in milliseconds (drives ZMQ_RCVTIMEO). Each time it
-    // trips, the recv loop accumulates the elapsed wait and keeps waiting. A
-    // warning is logged on the first wake at which a full second has elapsed,
-    // then a "still waiting" warning on the first wake at which at least 30 s
-    // have elapsed since the previous log.
+    // Warn/poll period in milliseconds (drives ZMQ_RCVTIMEO).
+    // While retrying, the receive loop logs its first warning once the
+    // accumulated wait reaches one second. Subsequent warnings occur when
+    // the whole-second wait counter advances by at least 30 seconds.
+    // Reaching the failure deadline takes precedence over logging a retry warning.
     uint32_t timeout_;
 
     // Absolute wait deadline in milliseconds. Once the accumulated wait reaches
@@ -131,11 +131,13 @@ class ZmqClient {
      * @brief Sets request timeout behavior.
      *
      * @details
-     * The recv loop in `send()` / `sendString()` wakes every `warnTime`
-     * milliseconds. It logs a warning on the first wake at which a full second
-     * of waiting has elapsed, then a "still waiting" warning on the first wake
-     * at which at least 30 s have elapsed since the previous log, and keeps
-     * waiting until the accumulated wait reaches `failTime`, at which point it
+     * The receive loop in `send()` / `sendString()` wakes every `warnTime`
+     * milliseconds. While retrying, the receive loop logs its first warning
+     * once the accumulated wait reaches one second. Subsequent warnings occur
+     * when the whole-second wait counter advances by at least 30 seconds.
+     * Reaching the failure deadline takes precedence over logging a retry warning.
+     *
+     * When the accumulated wait reaches a nonzero `failTime`, the loop
      * throws `rogue::GeneralError`. `failTime == 0` (default) installs no
      * deadline and retries forever, preserving the historic contract that
      * downstream callers (notably `pysmurf`) rely on. Use `failTime == warnTime`
