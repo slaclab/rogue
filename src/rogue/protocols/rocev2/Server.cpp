@@ -401,7 +401,7 @@ void rpr::Server::completeConnection(uint32_t fpgaQpn, uint32_t fpgaRqPsn,
                fpgaQpn, fpgaRqPsn, minRnrTimer);
 
     // Pre-post all receive WRs BEFORE moving to RTR so no incoming
-    // RDMA WRITE-with-Immediate finds an empty RQ (which would cause RNR).
+    // RDMA SEND-with-Immediate finds an empty RQ (which would cause RNR).
     for (uint32_t i = 0; i < numBufs_; ++i) postRecvWr(i);
     log_->info("Pre-posted %u recv WRs", numBufs_);
 
