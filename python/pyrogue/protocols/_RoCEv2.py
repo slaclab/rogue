@@ -493,7 +493,7 @@ class RoCEv2Server(pr.Device):
         """Return a channel-filtered view (channel id from immediate value bits [7:0]).
 
         The RDMA SEND-with-Immediate carries the channel id in the low 8
-        bits of the immediate value (Server.cpp runThread decodes
+        bits of the immediate value (Server.cpp processCompletion decodes
         `ntohl(wc.imm_data) & 0xFF`), so valid channel ids are 0..255.  Out-
         of-range values would previously blow up with `OverflowError` inside
         the Filter ctor — validate up front and raise a clear
@@ -503,7 +503,7 @@ class RoCEv2Server(pr.Device):
             raise rogue.GeneralError(
                 "RoCEv2Server.getChannel",
                 f"channel must be in the range 0..255 (bits [7:0] of the "
-                f"RDMA immediate value, see Server.cpp::runThread); "
+                f"RDMA immediate value, see Server.cpp::processCompletion); "
                 f"got {channel}")
         filt = rogue.interfaces.stream.Filter(False, channel)
         self._server >> filt
