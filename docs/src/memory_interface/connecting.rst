@@ -46,11 +46,16 @@ The helper form is useful when code style or readability favors explicit calls.
 C++
 ---
 
-The operator syntax is intended for Python. The C++ ``operator>>`` and
-``operator<<`` only accept an lvalue of exactly ``std::shared_ptr<Slave>`` or
-``std::shared_ptr<Master>`` and cannot be chained, so use the
-``rogueBusConnect`` macro from ``rogue/Helpers.h`` (which expands to a
-``setSlave()`` call) instead:
+C++ supports ``*master >> slave`` and ``*slave << master`` for individual
+memory connections. The right operand must bind to a non-const reference,
+``SlavePtr&`` for ``>>`` or ``MasterPtr&`` for ``<<``. Use a named pointer of
+the required type because converting a derived pointer creates a temporary.
+
+Each operator returns a reference to the same base pointer. For example,
+connecting a master to a hub with ``>>`` returns a ``SlavePtr&``, which hides
+the hub's ``Master`` interface needed for the next ``>>``. To connect both
+sides of a hub directly with derived pointers, use the ``rogueBusConnect``
+macro from ``rogue/Helpers.h``. Each call expands to ``setSlave()``.
 
 .. code-block:: cpp
 
