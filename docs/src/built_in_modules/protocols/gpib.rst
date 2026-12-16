@@ -122,13 +122,14 @@ Instrument Example
                key='VOLT',
            ))
 
-           # Writes send "OUTP <value>", reads send "OUTP?"
+           # This instrument accepts "OUTP 0" or "OUTP 1" and replies to "OUTP?" with 0 or 1.
            self.add(pr.RemoteVariable(
                name='OutputEnable',
                offset=0x04,
                bitSize=1,
                base=pr.Bool,
                mode='RW',
+               disp={False: '0', True: '1'},
                key='OUTP',
            ))
 
