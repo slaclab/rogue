@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:00:29Z",
+  "generated_at": "2026-12-16T21:16:11Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,26 +307,34 @@
       }
     },
     {
-      "ref_name": "fix-gpib-docs-extra-attr-key",
-      "ref_slug": "fix-gpib-docs-extra-attr-key",
-      "latest_url": "/rogue/perf/branches/fix-gpib-docs-extra-attr-key/latest.json",
+      "ref_name": "docs/cpp-connect-snippets-1550",
+      "ref_slug": "docs_cpp-connect-snippets-1550",
+      "latest_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/latest.json",
       "history": [
         {
-          "ref_name": "fix-gpib-docs-extra-attr-key",
-          "sha": "e4c4666c0c9087ddcef2ba9deae33c81486be66c",
-          "short_sha": "e4c4666",
-          "published_at": "2026-12-16T18:00:29Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/49864346639",
-          "summary_url": "/rogue/perf/branches/fix-gpib-docs-extra-attr-key/history/e4c4666c0c9087ddcef2ba9deae33c81486be66c.json"
+          "ref_name": "docs/cpp-connect-snippets-1550",
+          "sha": "10e5f142d13c0b9368eb997b0ade7b821f183e7e",
+          "short_sha": "10e5f14",
+          "published_at": "2026-12-16T21:16:11Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49904740502",
+          "summary_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/history/10e5f142d13c0b9368eb997b0ade7b821f183e7e.json"
+        },
+        {
+          "ref_name": "docs/cpp-connect-snippets-1550",
+          "sha": "74ad6b1d0b35c04ef287f4f3001bdfe8228e0e9e",
+          "short_sha": "74ad6b1",
+          "published_at": "2026-11-29T05:26:54Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46228676166",
+          "summary_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/history/74ad6b1d0b35c04ef287f4f3001bdfe8228e0e9e.json"
         }
       ],
       "latest": {
-        "ref_name": "fix-gpib-docs-extra-attr-key",
-        "sha": "e4c4666c0c9087ddcef2ba9deae33c81486be66c",
-        "short_sha": "e4c4666",
-        "published_at": "2026-12-16T18:00:29Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49864346639",
-        "summary_url": "/rogue/perf/branches/fix-gpib-docs-extra-attr-key/latest.json"
+        "ref_name": "docs/cpp-connect-snippets-1550",
+        "sha": "10e5f142d13c0b9368eb997b0ade7b821f183e7e",
+        "short_sha": "10e5f14",
+        "published_at": "2026-12-16T21:16:11Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49904740502",
+        "summary_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/latest.json"
       }
     },
     {
@@ -605,29 +613,6 @@
         "published_at": "2026-11-29T06:17:07Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46232135972",
         "summary_url": "/rogue/perf/branches/docs-cpp-api-class-name-prefix/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs/cpp-connect-snippets-1550",
-      "ref_slug": "docs_cpp-connect-snippets-1550",
-      "latest_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/cpp-connect-snippets-1550",
-          "sha": "74ad6b1d0b35c04ef287f4f3001bdfe8228e0e9e",
-          "short_sha": "74ad6b1",
-          "published_at": "2026-11-29T05:26:54Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46228676166",
-          "summary_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/history/74ad6b1d0b35c04ef287f4f3001bdfe8228e0e9e.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/cpp-connect-snippets-1550",
-        "sha": "74ad6b1d0b35c04ef287f4f3001bdfe8228e0e9e",
-        "short_sha": "74ad6b1",
-        "published_at": "2026-11-29T05:26:54Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46228676166",
-        "summary_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/latest.json"
       }
     },
     {
