@@ -50,16 +50,42 @@ Equivalent helper functions are also available:
 C++ Usage
 ---------
 
-In C++, operator syntax works the same way, but chained expressions require
-pointer dereferencing and can become harder to read.
+In C++, use ``<<`` and ``>>`` to connect one link at a time. Dereference the
+left operand to call the stream object's operator. Here the splitter acts as
+a slave when it receives frames from the combiner and as a master when it
+sends frames to the sink.
 
 .. code-block:: cpp
 
-   *(*(*src >> fifo) >> rate) >> writer->getChannel(0);
-   *epA == epB;
+   #include <rogue/protocols/batcher/CombinerV1.h>
+   #include <rogue/protocols/batcher/SplitterV1.h>
 
-For readability, many users prefer helper macros from
-``#include "rogue/Helpers.h"``:
+   namespace ris = rogue::interfaces::stream;
+   namespace rpb = rogue::protocols::batcher;
+
+   int main() {
+       auto combiner = rpb::CombinerV1::create(2);
+       auto splitter = rpb::SplitterV1::create();
+       ris::MasterPtr src = combiner;
+       ris::SlavePtr dst = ris::Slave::create();
+
+       *splitter << src;
+       *splitter >> dst;
+       return 0;
+   }
+
+The right operand binds to a non-const reference, ``MasterPtr&`` for ``<<``
+and ``SlavePtr&`` for ``>>``. Use a named pointer of the required type.
+For example, passing ``combiner`` directly would create a temporary
+``MasterPtr`` that cannot bind to ``MasterPtr&``.
+
+Each operator returns a reference to that base pointer. Even when the
+destination is a splitter, ``>>`` returns a ``SlavePtr&``, so the next
+``>>`` cannot access the splitter's ``Master`` interface. Likewise, ``<<``
+returns a ``MasterPtr&`` that exposes no ``Slave`` interface.
+
+The helper macros in ``rogue/Helpers.h`` call ``addSlave()`` and also accept
+derived pointers and temporary results such as ``writer->getChannel(0)``.
 
 .. code-block:: cpp
 
@@ -123,6 +149,7 @@ C++
    #include "rogue/interfaces/stream/Fifo.h"
    #include "rogue/interfaces/stream/RateDrop.h"
    #include "rogue/utilities/fileio/StreamWriter.h"
+   #include "rogue/utilities/fileio/StreamWriterChannel.h"
 
    namespace rha = rogue::hardware::axi;
    namespace ris = rogue::interfaces::stream;
@@ -144,22 +171,15 @@ C++
       rogueStreamConnect(rate, writer->getChannel(1));
       rogueStreamConnect(dma, debug);
 
-      // Equivalent operator-style form:
-      // *(*(*dma >> fifo) >> rate) >> writer->getChannel(1);
-      // *dma >> debug;
-
       return 0;
    }
 
 Bi-directional links (DMA <-> TCP bridge)
 ==========================================
 
-When both endpoints implement stream master and stream slave behavior, ``==``
-creates symmetric links in both directions.
-
-This is common for bridge-style endpoints such as TCP links, where transmit and
-receive paths both need to be wired. Using ``==`` keeps the two directions
-paired and avoids accidentally connecting only half of the link.
+Both endpoints of a DMA-to-TCP bridge act as a master and a slave. Use
+``==`` in Python or ``rogueStreamConnectBiDir`` in C++ to connect both
+directions in one step.
 
 Python
 ------
@@ -180,6 +200,10 @@ Python
 C++
 ---
 
+The C++ stream ``operator==`` requires a dereferenced master on the left and
+a named ``SlavePtr`` on the right. Applying ``==`` directly to two shared
+pointers attempts a pointer comparison.
+
 .. code-block:: cpp
 
    #include "rogue/Helpers.h"
@@ -193,8 +217,7 @@ C++
       auto dma = rha::AxiStreamDma::create("/dev/datadev_0", 1, true);
       auto net = ris::TcpClient::create("192.168.1.10", 8000);
 
-      *dma == net;
-      // or: rogueStreamConnectBiDir(dma, net);
+      rogueStreamConnectBiDir(dma, net);
       return 0;
    }
 
