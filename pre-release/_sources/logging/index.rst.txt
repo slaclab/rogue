@@ -50,7 +50,7 @@ Python Logging In PyRogue
 =========================
 
 PyRogue nodes and many Python helper classes create loggers with
-``pyrogue.logInit()`` in [python/pyrogue/_Node.py](/Users/bareese/rogue/python/pyrogue/_Node.py).
+``pyrogue.logInit()`` in ``python/pyrogue/_Logging.py``.
 That function ultimately returns a standard Python logger from
 ``logging.getLogger(...)``.
 
@@ -73,7 +73,7 @@ Examples from current code:
 - A Device named ``Top.MyDevice`` will typically log under a name beginning
   with ``pyrogue.Device.<ClassName>.Top.MyDevice``.
 - The file reader uses ``pyrogue.FileReader`` in
-  [python/pyrogue/utilities/fileio/_FileReader.py](/Users/bareese/rogue/python/pyrogue/utilities/fileio/_FileReader.py).
+  ``python/pyrogue/utilities/fileio/_FileReader.py``.
 
 How To Enable Python Logging
 ----------------------------
@@ -247,7 +247,7 @@ Dynamic example:
 - ``pyrogue.stream.TcpCore.<addr>.Server.<port>``
 
 That dynamic pattern is constructed in
-[src/rogue/interfaces/stream/TcpCore.cpp](/Users/bareese/rogue/src/rogue/interfaces/stream/TcpCore.cpp).
+``src/rogue/interfaces/stream/TcpCore.cpp``.
 
 How To Enable C++ Logging
 -------------------------

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Logging In Rogue &mdash; Rogue v6.17.0-133-g44382cbb6 documentation</title>
+  <title>Logging In Rogue &mdash; Rogue v6.17.0-142-g60041263d documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f73d812a"></script>
+      <script src="../_static/documentation_options.js?v=b84bf0e1"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -156,7 +156,7 @@ configure it with <code class="docutils literal notranslate"><span class="pre">r
 <section id="python-logging-in-pyrogue">
 <h2>Python Logging In PyRogue<a class="headerlink" href="#python-logging-in-pyrogue" title="Link to this heading"></a></h2>
 <p>PyRogue nodes and many Python helper classes create loggers with
-<code class="docutils literal notranslate"><span class="pre">pyrogue.logInit()</span></code> in [python/pyrogue/_Node.py](/Users/bareese/rogue/python/pyrogue/_Node.py).
+<code class="docutils literal notranslate"><span class="pre">pyrogue.logInit()</span></code> in <code class="docutils literal notranslate"><span class="pre">python/pyrogue/_Logging.py</span></code>.
 That function ultimately returns a standard Python logger from
 <code class="docutils literal notranslate"><span class="pre">logging.getLogger(...)</span></code>.</p>
 <section id="logger-naming-rules">
@@ -176,7 +176,7 @@ logger names are often predictable once you know the object path.</p>
 <li><p>A Device named <code class="docutils literal notranslate"><span class="pre">Top.MyDevice</span></code> will typically log under a name beginning
 with <code class="docutils literal notranslate"><span class="pre">pyrogue.Device.&lt;ClassName&gt;.Top.MyDevice</span></code>.</p></li>
 <li><p>The file reader uses <code class="docutils literal notranslate"><span class="pre">pyrogue.FileReader</span></code> in
-[python/pyrogue/utilities/fileio/_FileReader.py](/Users/bareese/rogue/python/pyrogue/utilities/fileio/_FileReader.py).</p></li>
+<code class="docutils literal notranslate"><span class="pre">python/pyrogue/utilities/fileio/_FileReader.py</span></code>.</p></li>
 </ul>
 </section>
 <section id="how-to-enable-python-logging">
@@ -332,7 +332,7 @@ Rogue then prepends <code class="docutils literal notranslate"><span class="pre"
 <li><p><code class="docutils literal notranslate"><span class="pre">pyrogue.stream.TcpCore.&lt;addr&gt;.Server.&lt;port&gt;</span></code></p></li>
 </ul>
 <p>That dynamic pattern is constructed in
-[src/rogue/interfaces/stream/TcpCore.cpp](/Users/bareese/rogue/src/rogue/interfaces/stream/TcpCore.cpp).</p>
+<code class="docutils literal notranslate"><span class="pre">src/rogue/interfaces/stream/TcpCore.cpp</span></code>.</p>
 </section>
 <section id="how-to-enable-c-logging">
 <h3>How To Enable C++ Logging<a class="headerlink" href="#how-to-enable-c-logging" title="Link to this heading"></a></h3>
