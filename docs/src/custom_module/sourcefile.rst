@@ -15,12 +15,10 @@ This is the same source compiled by Rogue's own continuous integration as a
 downstream ``find_package(Rogue)`` smoke test (``tests/downstream/``), so the
 example here is guaranteed to compile and behave as shown.
 
-Wrapping the class in a PyRogue ``Device`` is covered in :ref:`custom_wrapper`.
+For the PyRogue walkthrough, use the :ref:`custom_frame_endpoints` below.
 
 * :ref:`interfaces_stream_sending`
 * :ref:`interfaces_stream_receiving`
-
-Build this module with the :ref:`custom_makefile` described in this section.
 
 The source uses a few key patterns worth noting:
 
@@ -104,9 +102,17 @@ The source uses a few key patterns worth noting:
    }
    #endif
 
-Once built and on ``PYTHONPATH``, the module is driven from Python by connecting
-it between a source and a sink, sending a frame, and checking the bytes come out
-inverted:
+To try the inverter with a Python-enabled Rogue installation, build the
+standalone example from the repository root.
+
+.. code-block:: bash
+
+   cmake -S tests/downstream -B build/inverter
+   cmake --build build/inverter
+   export PYTHONPATH="$PWD/build/inverter${PYTHONPATH:+:$PYTHONPATH}"
+
+Connect the inverter between a source and a sink, send a frame, and check
+that the bytes come out inverted.
 
 .. code-block:: python
 
@@ -138,6 +144,30 @@ inverted:
    source.sendData(payload)
 
    assert sink.frames[0] == bytes(b ^ 0xFF for b in payload)
+
+.. _custom_frame_endpoints:
+
+Frame Generator And Receiver
+============================
+
+The wrapper and test scripts use a second extension, ``MyModule``. Its two
+classes expose the counters and controls we will turn into PyRogue Variables
+and Commands.
+
+- ``MyCustomMaster`` sends one frame per ``myFrameGen()`` call. Set a positive
+  frame size in bytes before the first call. The payload counts up from zero,
+  wrapping every 256 bytes.
+- ``MyCustomSlave`` counts the frames and payload bytes it receives.
+
+The sender releases the frame lock before calling ``sendFrame()`` because the
+receiver takes that lock when it reads the payload size. Both endpoints use
+atomic counters so PyRogue can poll them during a transfer.
+
+The complete source is in ``examples/src/MyModule.cpp``.
+
+.. literalinclude:: examples/src/MyModule.cpp
+   :language: cpp
+   :start-at: #include "rogue/Directives.h"
 
 What To Explore Next
 ====================

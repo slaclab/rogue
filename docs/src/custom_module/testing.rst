@@ -4,15 +4,17 @@
 Testing The Custom Module
 =========================
 
-The following script tests the ``MyModule`` and ``MyWrapper``
-implementations from the :ref:`custom_makefile` and :ref:`custom_wrapper`
-steps (the fuller status-exposing classes introduced in :ref:`custom_wrapper`,
-built the same way as the :ref:`custom_sourcefile` example).
+First follow :ref:`custom_makefile` to put the compiled ``MyModule`` extension
+on ``PYTHONPATH``. From the repository root, switch to the directory containing
+:ref:`MyWrapper.py <custom_wrapper>` and the three scripts. Run all Python
+commands on this page from that directory.
 
-The three scripts on this page live in ``docs/src/custom_module/examples/``
-next to ``MyWrapper.py``. Run them from a directory where both ``MyWrapper``
-and the compiled ``MyModule`` are importable, for example by adding both to
-``PYTHONPATH``.
+.. code-block:: bash
+
+   cd docs/src/custom_module/examples
+
+The first script sets the frame size to 200 bytes and sends two frames.
+The sender and receiver counters should agree.
 
 Note that ``TestRoot.__init__`` only builds the tree. Entering the ``with``
 block is what starts it: ``Root.__enter__`` calls ``start()`` and

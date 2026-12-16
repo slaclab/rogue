@@ -61,12 +61,12 @@ class MyCustomMaster(pyrogue.Device):
         self._myMast = MyModule.MyCustomMaster()
 
         # Add read only frame count variable
-        self.add(pyrogue.LocalVariable(name='FrameCount', description='Total Frames Received',
+        self.add(pyrogue.LocalVariable(name='FrameCount', description='Total Frames Sent',
                                        mode='RO', pollInterval=1, value=0,
                                        localGet=self._myMast.getFrameCount))
 
         # Add read only byte count variable
-        self.add(pyrogue.LocalVariable(name='ByteCount', description='Total Bytes Received',
+        self.add(pyrogue.LocalVariable(name='ByteCount', description='Total Bytes Sent',
                                        mode='RO', pollInterval=1, value=0,
                                        localGet=self._myMast.getTotalBytes))
 

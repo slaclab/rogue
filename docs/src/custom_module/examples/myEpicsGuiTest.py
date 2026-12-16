@@ -41,8 +41,7 @@ class TestRoot(pyrogue.Root):
         self.epics = pyrogue.protocols.epicsV4.EpicsPvServer(base='myTest', root=self)
         self.addProtocol(self.epics)
 
-        # Add a ZMQ server for the GUI. port=0 lets the OS pick a free port,
-        # which is read back through zmqServer.address once the tree starts.
+        # port=0 lets Rogue choose an available port block for the GUI.
         self.zmqServer = pyrogue.interfaces.ZmqServer(root=self, addr='127.0.0.1', port=0)
         self.addInterface(self.zmqServer)
 

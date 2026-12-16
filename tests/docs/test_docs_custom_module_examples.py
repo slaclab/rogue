@@ -15,25 +15,20 @@ tests are what keep the published custom-module walkthrough runnable. In
 particular they pin the ``Root`` lifecycle contract the scripts rely on:
 ``with TestRoot() as r:`` must start the tree exactly once.
 
-The scripts import ``MyWrapper``, which wraps the compiled ``MyModule`` C++
-classes described in ``wrapper.rst``. Building that module is a manual step,
-so when it is not importable these tests install a pure-Python stand-in that
-exposes the same ``MyCustomMaster`` / ``MyCustomSlave`` API on top of the
-Rogue stream ``Master`` / ``Slave`` base classes.
+Build the same Boost.Python extension readers use so the scripts exercise
+the C++ stream connections and the Python bindings together.
 """
 
-import importlib.util
-import inspect
 import pathlib
 import platform
+import runpy
+import subprocess
 import sys
 import time
-import types
 
 import pytest
 
-import pyrogue.interfaces
-import rogue.interfaces.stream
+from pyrogue.interfaces import VirtualClient
 
 pytestmark = pytest.mark.integration
 
@@ -46,120 +41,35 @@ PROPAGATE_TIMEOUT = 5.0
 POLL_INTERVAL = 0.05
 
 
-# ---------------------------------------------------------------------------
-# Stand-in for the compiled MyModule described in wrapper.rst
-# ---------------------------------------------------------------------------
-
-class _StandInMaster(rogue.interfaces.stream.Master):
-    """Python twin of ``MyModule.MyCustomMaster``: counters plus a frame generator."""
-
-    def __init__(self):
-        super().__init__()
-        self._frameSize = 0
-        self._frameCount = 0
-        self._totalBytes = 0
-
-    def getFrameCount(self):
-        return self._frameCount
-
-    def getTotalBytes(self):
-        return self._totalBytes
-
-    def getFrameSize(self):
-        return self._frameSize
-
-    def setFrameSize(self, size):
-        self._frameSize = int(size)
-
-    def myFrameGen(self):
-        frame = self._reqFrame(self._frameSize, True)
-        with frame.lock():
-            frame.write(bytes(self._frameSize))
-        self._sendFrame(frame)
-        self._frameCount += 1
-        self._totalBytes += self._frameSize
-
-
-class _StandInSlave(rogue.interfaces.stream.Slave):
-    """Python twin of ``MyModule.MyCustomSlave``: counts received frames and bytes."""
-
-    def __init__(self):
-        super().__init__()
-        self._frameCount = 0
-        self._totalBytes = 0
-
-    def getFrameCount(self):
-        return self._frameCount
-
-    def getTotalBytes(self):
-        return self._totalBytes
-
-    def _acceptFrame(self, frame):
-        with frame.lock():
-            self._totalBytes += frame.getPayload()
-        self._frameCount += 1
-
-
 @pytest.fixture(scope='module', autouse=True)
-def my_module():
-    """Make ``import MyModule`` resolve, preferring a real compiled build."""
-    if importlib.util.find_spec('MyModule') is not None:
-        yield
-        return
+def my_module(tmp_path_factory):
+    """Build MyModule outside the source tree with the test interpreter."""
+    build = tmp_path_factory.mktemp('custom_module')
+    subprocess.run(['cmake', '-S', EXAMPLE_DIR, '-B', build,
+                    f'-DPython3_EXECUTABLE={sys.executable}'], check=True)
+    subprocess.run(['cmake', '--build', build], check=True)
 
-    module = types.ModuleType('MyModule')
-    module.MyCustomMaster = _StandInMaster
-    module.MyCustomSlave = _StandInSlave
-    sys.modules['MyModule'] = module
-    try:
-        yield
-    finally:
-        sys.modules.pop('MyModule', None)
-        sys.modules.pop('MyWrapper', None)
-
-
-def load_example(name):
-    """Import an example script by file name, without installing it."""
-    path = EXAMPLE_DIR / f'{name}.py'
-    assert path.is_file(), f'missing documented example: {path}'
-
-    if str(EXAMPLE_DIR) not in sys.path:
-        sys.path.insert(0, str(EXAMPLE_DIR))
-
-    spec = importlib.util.spec_from_file_location(f'docs_custom_module_{name}', path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    with pytest.MonkeyPatch.context() as patch:
+        patch.delitem(sys.modules, 'MyModule', raising=False)
+        patch.delitem(sys.modules, 'MyWrapper', raising=False)
+        patch.syspath_prepend(str(EXAMPLE_DIR))
+        patch.syspath_prepend(str(build))
+        import MyModule
+        assert pathlib.Path(MyModule.__file__).parent == build
+        try:
+            yield
+        finally:
+            sys.modules.pop('MyWrapper', None)
+            sys.modules.pop('MyModule', None)
 
 
-def _run_two_frames(root, wait_until, frameSize=200):
-    """Drive the tree the way testing.rst does and check both counters."""
-    root.testMaster.FrameSize.set(frameSize)
-    root.testMaster.MyFrameGen()
-    root.testMaster.MyFrameGen()
-
-    assert root.testMaster.FrameCount.get() == 2
-    assert root.testMaster.ByteCount.get() == 2 * frameSize
-    assert wait_until(lambda: root.testSlave.FrameCount.get() == 2)
-    assert root.testSlave.ByteCount.get() == 2 * frameSize
-
-
-# ---------------------------------------------------------------------------
-# testing.rst: myTest.py
-# ---------------------------------------------------------------------------
-
-def test_my_test_starts_once_and_counts_frames(wait_until):
-    """testing.rst promises 2 frames / 400 bytes at both ends of the stream.
-
-    ``TestRoot.__init__`` must leave starting to the context manager; a second
-    ``start()`` raises ``NodeError`` and leaks the root threads.
-    """
-    module = load_example('myTest')
-
-    with module.TestRoot() as root:
-        _run_two_frames(root, wait_until)
-
-    assert root.running is False
+def test_my_test_starts_once_and_counts_frames(capsys):
+    """Run the documented entry point, including Root startup and shutdown."""
+    script = runpy.run_path(str(EXAMPLE_DIR / 'myTest.py'), run_name='__main__')
+    output = capsys.readouterr().out
+    assert 'Sent 400 bytes in 2 frames' in output
+    assert 'Got  400 bytes in 2 frames' in output
+    assert script['r'].running is False
 
 
 # ---------------------------------------------------------------------------
@@ -213,10 +123,10 @@ def test_my_epics_test_serves_tree_over_pva(capsys):
     pytest.importorskip('p4p')
     from p4p.nt import NTURI
 
-    module = load_example('myEpicsTest')
+    script = runpy.run_path(str(EXAMPLE_DIR / 'myEpicsTest.py'))
     prefix = f'{EPICS_BASE}:MyRoot:testMaster'
 
-    with module.TestRoot() as root:
+    with script['TestRoot']() as root:
         root.epics.dump()
         dumped = capsys.readouterr().out
         assert f'{prefix}:MyFrameGen -> MyRoot.testMaster.MyFrameGen' in dumped
@@ -242,40 +152,42 @@ def test_my_epics_test_serves_tree_over_pva(capsys):
                 rpc_ctxt.rpc(cmd, uri.wrap(cmd))
 
             _wait_pv_value(ctxt, f'{prefix}:FrameCount', 2)
-            assert ctxt.get(f'{prefix}:ByteCount') == 420
+            _wait_pv_value(ctxt, f'{prefix}:ByteCount', 420)
             _wait_pv_value(ctxt, f'{EPICS_BASE}:MyRoot:testSlave:FrameCount', 2)
-            assert ctxt.get(f'{EPICS_BASE}:MyRoot:testSlave:ByteCount') == 420
+            _wait_pv_value(ctxt, f'{EPICS_BASE}:MyRoot:testSlave:ByteCount', 420)
 
 
 # ---------------------------------------------------------------------------
 # testing.rst: myEpicsGuiTest.py
 # ---------------------------------------------------------------------------
 
-def test_my_epics_gui_test_exposes_zmq_server_for_pydm(wait_until):
+def test_my_epics_gui_test_exposes_zmq_server_for_pydm(wait_until, monkeypatch):
     """testing.rst hands ``zmqServer.address`` to ``runPyDM(serverList=...)``.
 
     Stand in for the GUI with a VirtualClient on that address, which is the
     same client path PyDM uses, and make sure the tree is reachable.
     """
     pytest.importorskip('p4p')
-    module = load_example('myEpicsGuiTest')
+    import pyrogue.pydm
 
-    params = inspect.signature(module.pyrogue.pydm.runPyDM).parameters
-    assert 'serverList' in params and 'root' not in params
+    connected = []
 
-    with module.TestRoot() as root:
-        host, port = root.zmqServer.address.split(':')
+    def run_gui(*, serverList, title):
+        host, port = serverList.split(':')
         assert host == '127.0.0.1'
         assert int(port) > 0
 
-        pyrogue.interfaces.VirtualClient.ClientCache.clear()
-        client = pyrogue.interfaces.VirtualClient(addr=host, port=int(port))
+        client = VirtualClient(addr=host, port=int(port))
         try:
             assert client.root.name == 'MyRoot'
             client.root.testMaster.FrameSize.set(100)
             client.root.testMaster.MyFrameGen()
             assert wait_until(lambda: client.root.testSlave.ByteCount.get() == 100)
+            connected.append(title)
         finally:
             client.stop()
-            client._stop()
-            pyrogue.interfaces.VirtualClient.ClientCache.clear()
+
+    monkeypatch.setattr(VirtualClient, 'ClientCache', {})
+    monkeypatch.setattr(pyrogue.pydm, 'runPyDM', run_gui)
+    runpy.run_path(str(EXAMPLE_DIR / 'myEpicsGuiTest.py'), run_name='__main__')
+    assert connected == ['MyGui']
