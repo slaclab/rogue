@@ -50,7 +50,7 @@ own offset as the transaction passes through.
 
 .. literalinclude:: examples/hub_translation.py
    :language: python
-   :pyobject: MyTranslationDevice
+   :start-at: import pyrogue as pr
 
 This pattern is often easier to integrate as a ``Device`` than as a raw
 ``Hub``, because the ``Device`` participates naturally in the normal PyRogue
