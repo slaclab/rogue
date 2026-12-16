@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T21:31:44Z",
+  "generated_at": "2026-12-16T21:38:12Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,6 +307,37 @@
       }
     },
     {
+      "ref_name": "docs-custom-module-testing-scripts",
+      "ref_slug": "docs-custom-module-testing-scripts",
+      "latest_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json",
+      "history": [
+        {
+          "ref_name": "docs-custom-module-testing-scripts",
+          "sha": "a947d440fa83a8b92ed7ab893f26b3b038b9e953",
+          "short_sha": "a947d44",
+          "published_at": "2026-12-16T21:38:12Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/49909492367",
+          "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/history/a947d440fa83a8b92ed7ab893f26b3b038b9e953.json"
+        },
+        {
+          "ref_name": "docs-custom-module-testing-scripts",
+          "sha": "34836eec32a90b867d8a81718fc0df0ea7717457",
+          "short_sha": "34836ee",
+          "published_at": "2026-11-29T05:14:18Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46227659737",
+          "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/history/34836eec32a90b867d8a81718fc0df0ea7717457.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs-custom-module-testing-scripts",
+        "sha": "a947d440fa83a8b92ed7ab893f26b3b038b9e953",
+        "short_sha": "a947d44",
+        "published_at": "2026-12-16T21:38:12Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/49909492367",
+        "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json"
+      }
+    },
+    {
       "ref_name": "docs/cpp-connect-snippets-1550",
       "ref_slug": "docs_cpp-connect-snippets-1550",
       "latest_url": "/rogue/perf/branches/docs_cpp-connect-snippets-1550/latest.json",
@@ -567,29 +598,6 @@
         "published_at": "2026-11-29T06:17:07Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/46232135972",
         "summary_url": "/rogue/perf/branches/docs-cpp-api-class-name-prefix/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-custom-module-testing-scripts",
-      "ref_slug": "docs-custom-module-testing-scripts",
-      "latest_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-custom-module-testing-scripts",
-          "sha": "34836eec32a90b867d8a81718fc0df0ea7717457",
-          "short_sha": "34836ee",
-          "published_at": "2026-11-29T05:14:18Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46227659737",
-          "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/history/34836eec32a90b867d8a81718fc0df0ea7717457.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-custom-module-testing-scripts",
-        "sha": "34836eec32a90b867d8a81718fc0df0ea7717457",
-        "short_sha": "34836ee",
-        "published_at": "2026-11-29T05:14:18Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46227659737",
-        "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json"
       }
     },
     {
