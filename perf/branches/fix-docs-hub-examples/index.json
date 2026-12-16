@@ -5,6 +5,14 @@
   "history": [
     {
       "ref_name": "fix-docs-hub-examples",
+      "sha": "749ea46773f6b9086f7be2b4a2beca2631eb26be",
+      "short_sha": "749ea46",
+      "published_at": "2026-12-16T21:28:50Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49906866019",
+      "summary_url": "/rogue/perf/branches/fix-docs-hub-examples/history/749ea46773f6b9086f7be2b4a2beca2631eb26be.json"
+    },
+    {
+      "ref_name": "fix-docs-hub-examples",
       "sha": "135b972dedf8ce71387bac1877cf1bc7552f6778",
       "short_sha": "135b972",
       "published_at": "2026-11-30T00:42:35Z",
@@ -14,10 +22,10 @@
   ],
   "latest": {
     "ref_name": "fix-docs-hub-examples",
-    "sha": "135b972dedf8ce71387bac1877cf1bc7552f6778",
-    "short_sha": "135b972",
-    "published_at": "2026-11-30T00:42:35Z",
-    "run_url": "https://github.com/slaclab/rogue/actions/runs/46329624434",
+    "sha": "749ea46773f6b9086f7be2b4a2beca2631eb26be",
+    "short_sha": "749ea46",
+    "published_at": "2026-12-16T21:28:50Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/49906866019",
     "summary_url": "/rogue/perf/branches/fix-docs-hub-examples/latest.json"
   }
 }
