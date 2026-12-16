@@ -37,7 +37,9 @@ GpibDevice Workflow
 underlying instrument interface is command-oriented:
 
 - It creates a ``GpibController`` and installs it as ``memBase``.
-- It registers Variables that carry ``extraArgs={'key': ...}``.
+- It registers Variables created with a ``key`` keyword argument. ``BaseVariable``
+  stores unrecognized keyword arguments as extra attributes, and
+  ``GpibDevice.add()`` reads ``key`` back through ``getExtraAttribute()``.
 - Reads and verifies send ``<key>?``, parse the response with the Variable
   display/parser path, and return the encoded bytes to the transaction.
 - Writes decode the transaction bytes with the Variable Model and send
@@ -66,7 +68,7 @@ instrument command name.
                bitSize=32,
                base=pr.Float,
                mode='RW',
-               extraArgs={'key': 'VOLT'},
+               key='VOLT',
            ))
 
            self.add(pr.RemoteVariable(
@@ -76,7 +78,7 @@ instrument command name.
                bitSize=32,
                base=pr.Float,
                mode='RW',
-               extraArgs={'key': 'CURR'},
+               key='CURR',
            ))
 
 Key Constructor Arguments
@@ -117,17 +119,18 @@ Instrument Example
                bitSize=32,
                base=pr.Float,
                mode='RW',
-               extraArgs={'key': 'VOLT'},
+               key='VOLT',
            ))
 
-           # Writes send "OUTP <value>", reads send "OUTP?"
+           # This instrument accepts "OUTP 0" or "OUTP 1" and replies to "OUTP?" with 0 or 1.
            self.add(pr.RemoteVariable(
                name='OutputEnable',
                offset=0x04,
                bitSize=1,
                base=pr.Bool,
                mode='RW',
-               extraArgs={'key': 'OUTP'},
+               disp={False: '0', True: '1'},
+               key='OUTP',
            ))
 
    class MyRoot(pr.Root):
