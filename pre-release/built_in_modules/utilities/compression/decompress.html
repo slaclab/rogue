@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Decompressing Frames &mdash; Rogue v6.17.0-142-g60041263d documentation</title>
+  <title>Decompressing Frames &mdash; Rogue v6.17.0-145-ge19ebdea4 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../_static/slac-favicon-192.png"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=b84bf0e1"></script>
+      <script src="../../../_static/documentation_options.js?v=a0159e1b"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -178,6 +178,7 @@ inserted <code class="docutils literal notranslate"><span class="pre">StreamZip<
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/utilities/fileio/StreamReader.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/utilities/Prbs.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/utilities/StreamUnZip.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/Helpers.h&gt;</span>
 
 <span class="k">namespace</span><span class="w"> </span><span class="nn">ru</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">utilities</span><span class="p">;</span>
 <span class="k">namespace</span><span class="w"> </span><span class="nn">ruf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">utilities</span><span class="o">::</span><span class="nn">fileio</span><span class="p">;</span>
@@ -189,7 +190,8 @@ inserted <code class="docutils literal notranslate"><span class="pre">StreamZip<
 <span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">prbs</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">ru</span><span class="o">::</span><span class="n">Prbs</span><span class="o">::</span><span class="n">create</span><span class="p">();</span>
 
 <span class="w">    </span><span class="c1">// Pipeline: file replay -&gt; decompressor -&gt; PRBS checker.</span>
-<span class="w">    </span><span class="o">*</span><span class="n">reader</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">decomp</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">prbs</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rogueStreamConnect</span><span class="p">(</span><span class="n">reader</span><span class="p">,</span><span class="w"> </span><span class="n">decomp</span><span class="p">);</span>
+<span class="w">    </span><span class="n">rogueStreamConnect</span><span class="p">(</span><span class="n">decomp</span><span class="p">,</span><span class="w"> </span><span class="n">prbs</span><span class="p">);</span>
 
 <span class="w">    </span><span class="c1">// Run replay and wait for completion.</span>
 <span class="w">    </span><span class="n">reader</span><span class="o">-&gt;</span><span class="n">open</span><span class="p">(</span><span class="s">"myFile.dat.1"</span><span class="p">);</span>

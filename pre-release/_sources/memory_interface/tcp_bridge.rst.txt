@@ -96,7 +96,7 @@ C++ Server Example
       auto tcp = rim::TcpServer::create("*", 8000);
 
       // Connect the TCP bridge to the local memory Slave
-      *tcp >> srpv3;
+      rogueBusConnect(tcp, srpv3);
       return 0;
    }
 
@@ -118,7 +118,7 @@ C++ Client Example
       auto tcp = rim::TcpClient::create("192.168.1.1", 8000);
 
       // Connect the local Master to the remote bridge
-      *mst >> tcp;
+      rogueBusConnect(mst, tcp);
       return 0;
    }
 

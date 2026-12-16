@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Memory TCP Bridge &mdash; Rogue v6.17.0-142-g60041263d documentation</title>
+  <title>Memory TCP Bridge &mdash; Rogue v6.17.0-145-ge19ebdea4 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=b84bf0e1"></script>
+      <script src="../_static/documentation_options.js?v=a0159e1b"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -206,7 +206,7 @@ transactions remotely.</p>
 <span class="w">   </span><span class="k">auto</span><span class="w"> </span><span class="n">tcp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rim</span><span class="o">::</span><span class="n">TcpServer</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"*"</span><span class="p">,</span><span class="w"> </span><span class="mi">8000</span><span class="p">);</span>
 
 <span class="w">   </span><span class="c1">// Connect the TCP bridge to the local memory Slave</span>
-<span class="w">   </span><span class="o">*</span><span class="n">tcp</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">srpv3</span><span class="p">;</span>
+<span class="w">   </span><span class="n">rogueBusConnect</span><span class="p">(</span><span class="n">tcp</span><span class="p">,</span><span class="w"> </span><span class="n">srpv3</span><span class="p">);</span>
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -227,7 +227,7 @@ transactions remotely.</p>
 <span class="w">   </span><span class="k">auto</span><span class="w"> </span><span class="n">tcp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rim</span><span class="o">::</span><span class="n">TcpClient</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"192.168.1.1"</span><span class="p">,</span><span class="w"> </span><span class="mi">8000</span><span class="p">);</span>
 
 <span class="w">   </span><span class="c1">// Connect the local Master to the remote bridge</span>
-<span class="w">   </span><span class="o">*</span><span class="n">mst</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">tcp</span><span class="p">;</span>
+<span class="w">   </span><span class="n">rogueBusConnect</span><span class="p">(</span><span class="n">mst</span><span class="p">,</span><span class="w"> </span><span class="n">tcp</span><span class="p">);</span>
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
