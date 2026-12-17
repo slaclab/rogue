@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:18:25Z",
+  "generated_at": "2026-12-17T15:18:48Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -304,6 +304,29 @@
         "published_at": "2026-12-17T15:18:25Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/50084956991",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "fix-local-command-default",
+      "ref_slug": "fix-local-command-default",
+      "latest_url": "/rogue/perf/branches/fix-local-command-default/latest.json",
+      "history": [
+        {
+          "ref_name": "fix-local-command-default",
+          "sha": "d68407ad964abf1e30b1d75713d8a72f978ed914",
+          "short_sha": "d68407a",
+          "published_at": "2026-12-17T15:18:48Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/50084834326",
+          "summary_url": "/rogue/perf/branches/fix-local-command-default/history/d68407ad964abf1e30b1d75713d8a72f978ed914.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "fix-local-command-default",
+        "sha": "d68407ad964abf1e30b1d75713d8a72f978ed914",
+        "short_sha": "d68407a",
+        "published_at": "2026-12-17T15:18:48Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/50084834326",
+        "summary_url": "/rogue/perf/branches/fix-local-command-default/latest.json"
       }
     },
     {
