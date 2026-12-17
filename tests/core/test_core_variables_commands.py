@@ -261,6 +261,42 @@ def test_command_call_metadata_and_exceptions():
             root.Dev.CommandRaises()
 
 
+@pytest.mark.parametrize("defaults, expected", [({}, 0), ({"Echo": 7}, 7)])
+def test_local_command_keeps_default_separate_from_last_argument(defaults, expected):
+    root = pr.Root(pollEn=False)
+    dev = pr.Device(name="Dev", defaults=defaults)
+    root.add(dev)
+
+    @dev.command(value=0)
+    def Echo(arg):
+        if arg < 0:
+            raise ValueError("negative argument")
+        return arg
+
+    with root:
+        cmd = dev.Echo
+        assert cmd.get() == expected
+        updates = []
+        cmd.addListener(lambda path, value: updates.append(value.value))
+
+        assert cmd(16) == 16
+        root.waitOnUpdate()
+        assert cmd.get() == 16
+        with pytest.raises(ValueError, match="negative argument"):
+            cmd(-1)
+        assert cmd.get() == 16
+
+        assert cmd() == expected
+        root.waitOnUpdate()
+        assert cmd.get() == expected
+        assert updates == [16, expected]
+
+        assert cmd.call("23") == 23
+        assert cmd.get() == 23
+        assert cmd(None) == expected
+        assert cmd.get() == expected
+
+
 def test_local_command_call_blocks_until_completion():
     with CommandRoot() as root:
         start = time.perf_counter()

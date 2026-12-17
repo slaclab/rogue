@@ -78,7 +78,7 @@ def test_config_root_example_loads_yaml(tmp_path):
         assert root.Level.value() == 37
 
         root.Level.set(0)
-        root.LoadConfigFile()
+        root.LoadConfigFile(root.LoadConfigFile.get())
         assert root.Level.value() == 37
 
 
