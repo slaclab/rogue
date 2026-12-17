@@ -70,7 +70,7 @@ ru::Prbs::Prbs() {
     txLog_      = rogue::Logging::create("prbs.tx");
     txPeriod_   = 0;
 
-    // Init width = 32
+    // Init width = 32 bits
     width_     = 32;
     byteWidth_ = 4;
     minSize_   = 12;
@@ -157,10 +157,10 @@ void ru::Prbs::setTaps(uint32_t tapCnt, uint8_t* taps) {
 #ifndef NO_PYTHON
 
 //! Set taps, python
-void ru::Prbs::setTapsPy(boost::python::object p) {
+void ru::Prbs::setTapsPy(boost::python::object taps) {
     Py_buffer pyBuf;
 
-    if (PyObject_GetBuffer(p.ptr(), &pyBuf, PyBUF_SIMPLE) < 0)
+    if (PyObject_GetBuffer(taps.ptr(), &pyBuf, PyBUF_SIMPLE) < 0)
         throw(rogue::GeneralError("Prbs::setTapsPy", "Python Buffer Error"));
 
     setTaps(pyBuf.len, reinterpret_cast<uint8_t*>(pyBuf.buf));

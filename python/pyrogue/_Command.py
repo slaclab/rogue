@@ -28,6 +28,10 @@ class CommandError(Exception):
     pass
 
 
+# Placeholder for BaseCommand._lastArg until the first successful call
+_NO_LAST_ARG = object()
+
+
 class BaseCommand(pr.BaseVariable):
     """Base class for PyRogue commands.
 
@@ -100,6 +104,7 @@ class BaseCommand(pr.BaseVariable):
         self._thread = None
         self._lock = threading.Lock()
         self._retDisp = "{}"
+        self._lastArg = _NO_LAST_ARG
 
         if retValue is None:
             self._retTypeStr = None
@@ -161,9 +166,9 @@ class BaseCommand(pr.BaseVariable):
 
             ret = self._functionWrap(function=self._function, root=self.root, dev=self.parent, cmd=self, arg=arg)
 
-            # Set arg to local variable if not a remote variable
-            if self._arg and not isinstance(self,RemoteCommand):
-                self._default = arg
+            # Publish the successful local argument without changing the next call's default.
+            if self._arg and not isinstance(self, RemoteCommand):
+                self._lastArg = arg
                 self._queueUpdate()
 
             return ret
@@ -403,7 +408,7 @@ class BaseCommand(pr.BaseVariable):
         return None
 
     def get(self, read: bool = True, index: int = -1) -> Any:
-        """Return the cached command argument value.
+        """Return the last successful argument, or the configured default before the first call.
 
         Parameters
         ----------
@@ -412,7 +417,10 @@ class BaseCommand(pr.BaseVariable):
         index : int, optional (default = -1)
             Unused for commands.
         """
-        return self._default
+        # Read _default here, not a copy taken in __init__: Device defaults replace it when the tree is attached.
+        if self._lastArg is _NO_LAST_ARG:
+            return self._default
+        return self._lastArg
 
     def _genDocs(self, file: Any) -> None:
         """Emit Sphinx documentation for this command."""

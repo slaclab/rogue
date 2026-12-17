@@ -106,13 +106,14 @@ C++ Example
 .. code-block:: cpp
 
    #include <rogue/protocols/udp/Client.h>
+   #include <rogue/Helpers.h>
 
    namespace rpu = rogue::protocols::udp;
 
    auto udp = rpu::Client::create("10.0.0.5", 8192, true);
 
-   src >> udp;
-   udp >> dst;
+   rogueStreamConnect(src, udp);
+   rogueStreamConnect(udp, dst);
 
    udp->stop();
 

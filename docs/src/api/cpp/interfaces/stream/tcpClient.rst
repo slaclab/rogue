@@ -18,7 +18,7 @@ This C++ class is also exported into Python as ``rogue.interfaces.stream.TcpClie
 Python API page:
 - :doc:`/api/python/rogue/interfaces/stream/tcpclient`
 
-objects in C++ are referenced by the following shared pointer typedef:
+TcpClient objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::interfaces::stream::TcpClientPtr
 

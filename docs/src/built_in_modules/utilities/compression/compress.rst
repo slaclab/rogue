@@ -57,6 +57,7 @@ C++ Example
    #include <rogue/utilities/StreamZip.h>
    #include <rogue/utilities/fileio/StreamWriter.h>
    #include <rogue/utilities/fileio/StreamWriterChannel.h>
+   #include <rogue/Helpers.h>
 
    namespace ru  = rogue::utilities;
    namespace ruf = rogue::utilities::fileio;
@@ -73,7 +74,8 @@ C++ Example
        auto comp = ru::StreamZip::create();
 
        // Pipeline: PRBS source -> compressor -> file sink.
-       *prbs >> comp >> writer->getChannel(0);
+       rogueStreamConnect(prbs, comp);
+       rogueStreamConnect(comp, writer->getChannel(0));
 
        // Generate and capture compressed traffic.
        writer->open("test.dat");

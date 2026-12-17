@@ -32,7 +32,7 @@ Basic Usage
 
        root.AxiVersion.ScratchPad.set(0x100)
        root.AxiVersion.ScratchPad.setDisp('0x100')
-       root.SomeCommand.exec('0x100')
+       root.SomeCommand('0x100')
 
 Access To Metadata And Listeners
 ================================
@@ -64,7 +64,8 @@ Variable conditions are satisfied.
 
 .. code-block:: python
 
-   from pyrogue.interfaces import VirtualClient, VariableWait
+   from pyrogue import VariableWait
+   from pyrogue.interfaces import VirtualClient
 
    with VirtualClient(addr='localhost', port=9099) as client:
        root = client.root

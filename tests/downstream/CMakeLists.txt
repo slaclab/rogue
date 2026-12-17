@@ -64,7 +64,7 @@ if (DOWNSTREAM_NO_PYTHON)
    target_link_libraries(bit_inverter_check LINK_PUBLIC ${ROGUE_LIBRARIES})
 else()
    # Python-loadable module: BitInverter.so in the build dir for PYTHONPATH.
-   add_library(BitInverter SHARED src/BitInverter.cpp)
-   set_target_properties(BitInverter PROPERTIES PREFIX "" SUFFIX ".so")
-   target_link_libraries(BitInverter LINK_PUBLIC ${ROGUE_LIBRARIES})
+   # Let the interpreter supply Python symbols, as in the MyModule example.
+   Python3_add_library(BitInverter MODULE src/BitInverter.cpp)
+   target_link_libraries(BitInverter PRIVATE ${ROGUE_LIBRARIES_ONLY} ${Boost_LIBRARIES})
 endif()
