@@ -30,7 +30,7 @@ EXT_DIR = REPO_ROOT / 'docs' / 'src' / '_ext'
 def bindings():
     if str(EXT_DIR) not in sys.path:
         sys.path.insert(0, str(EXT_DIR))
-    core = pytest.importorskip('rogue_boostpython_core')
+    import rogue_boostpython_core as core
     return core.scan_bindings()
 
 
@@ -59,3 +59,37 @@ def test_stream_slave_ctor_falls_back_to_base_class(bindings):
     slave = bindings['rogue.interfaces.stream.Slave']
     assert slave.ctor_cpp_target == 'rogue::interfaces::stream::Slave'
     assert slave.ctor_doc
+
+
+def test_prbs_set_taps_uses_wrapper_doxygen(bindings):
+    """The Python wrapper takes one buffer. The C++ overload takes a count and a pointer."""
+    taps = method(bindings['rogue.utilities.Prbs'], 'setTaps')
+    assert taps.args == list(taps.params) == ['taps']
+    assert taps.binding_target == 'rogue::utilities::Prbs::setTapsPy'
+    assert taps.cpp_target == 'rogue::utilities::Prbs::setTaps'
+
+
+@pytest.mark.parametrize('name', ['read', 'write'])
+def test_frame_buffer_precedes_optional_offset(bindings, name):
+    frame_io = method(bindings['rogue.interfaces.stream.Frame'], name)
+    assert frame_io.signature == f'{name}(buffer, offset=0)'
+    assert list(frame_io.params) == ['buffer', 'offset']
+
+
+def test_frame_get_ba_finds_renamed_wrapper(bindings):
+    """getBa binds getBytearrayPy, so appending Py to the Python name would miss it."""
+    get_ba = method(bindings['rogue.interfaces.stream.Frame'], 'getBa')
+    assert list(get_ba.params) == ['offset', 'count']
+    assert get_ba.returns
+
+
+def test_stream_master_keeps_operator_and_internal_targets(bindings):
+    master = bindings['rogue.interfaces.stream.Master']
+    rshift = method(master, '__rshift__')
+    assert rshift.cpp_target == 'rogue::interfaces::stream::Master::rshiftPy'
+    assert rshift.brief
+
+    stop = method(master, '_stop')
+    assert stop.cpp_target == 'rogue::interfaces::stream::Master::stop'
+    assert stop.is_internal
+    assert stop.brief
