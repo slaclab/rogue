@@ -5,6 +5,14 @@
   "history": [
     {
       "ref_name": "fix-rssi-send-order",
+      "sha": "056abce8a4f624521d46f742dc14995a45fa3271",
+      "short_sha": "056abce",
+      "published_at": "2026-12-17T15:19:11Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/50085105109",
+      "summary_url": "/rogue/perf/branches/fix-rssi-send-order/history/056abce8a4f624521d46f742dc14995a45fa3271.json"
+    },
+    {
+      "ref_name": "fix-rssi-send-order",
       "sha": "8128946e4d7ee6343bb4de0a952e794619f326dc",
       "short_sha": "8128946",
       "published_at": "2026-12-17T08:50:13Z",
@@ -54,10 +62,10 @@
   ],
   "latest": {
     "ref_name": "fix-rssi-send-order",
-    "sha": "8128946e4d7ee6343bb4de0a952e794619f326dc",
-    "short_sha": "8128946",
-    "published_at": "2026-12-17T08:50:13Z",
-    "run_url": "https://github.com/slaclab/rogue/actions/runs/50012569528",
+    "sha": "056abce8a4f624521d46f742dc14995a45fa3271",
+    "short_sha": "056abce",
+    "published_at": "2026-12-17T15:19:11Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/50085105109",
     "summary_url": "/rogue/perf/branches/fix-rssi-send-order/latest.json"
   }
 }

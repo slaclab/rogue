@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:18:48Z",
+  "generated_at": "2026-12-17T15:19:11Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,64 +307,18 @@
       }
     },
     {
-      "ref_name": "fix-local-command-default",
-      "ref_slug": "fix-local-command-default",
-      "latest_url": "/rogue/perf/branches/fix-local-command-default/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-local-command-default",
-          "sha": "d68407ad964abf1e30b1d75713d8a72f978ed914",
-          "short_sha": "d68407a",
-          "published_at": "2026-12-17T15:18:48Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/50084834326",
-          "summary_url": "/rogue/perf/branches/fix-local-command-default/history/d68407ad964abf1e30b1d75713d8a72f978ed914.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-local-command-default",
-        "sha": "d68407ad964abf1e30b1d75713d8a72f978ed914",
-        "short_sha": "d68407a",
-        "published_at": "2026-12-17T15:18:48Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/50084834326",
-        "summary_url": "/rogue/perf/branches/fix-local-command-default/latest.json"
-      }
-    },
-    {
-      "ref_name": "rssi-null-window-credit",
-      "ref_slug": "rssi-null-window-credit",
-      "latest_url": "/rogue/perf/branches/rssi-null-window-credit/latest.json",
-      "history": [
-        {
-          "ref_name": "rssi-null-window-credit",
-          "sha": "fa36e8f17ad43c85fa00a2c16d7f77b3b85fecba",
-          "short_sha": "fa36e8f",
-          "published_at": "2026-12-17T09:03:25Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/50014939997",
-          "summary_url": "/rogue/perf/branches/rssi-null-window-credit/history/fa36e8f17ad43c85fa00a2c16d7f77b3b85fecba.json"
-        },
-        {
-          "ref_name": "rssi-null-window-credit",
-          "sha": "3e3d1d0ee58875f29e9d79beba4768cfa57da154",
-          "short_sha": "3e3d1d0",
-          "published_at": "2026-12-17T08:21:26Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/50007729397",
-          "summary_url": "/rogue/perf/branches/rssi-null-window-credit/history/3e3d1d0ee58875f29e9d79beba4768cfa57da154.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "rssi-null-window-credit",
-        "sha": "fa36e8f17ad43c85fa00a2c16d7f77b3b85fecba",
-        "short_sha": "fa36e8f",
-        "published_at": "2026-12-17T09:03:25Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/50014939997",
-        "summary_url": "/rogue/perf/branches/rssi-null-window-credit/latest.json"
-      }
-    },
-    {
       "ref_name": "fix-rssi-send-order",
       "ref_slug": "fix-rssi-send-order",
       "latest_url": "/rogue/perf/branches/fix-rssi-send-order/latest.json",
       "history": [
+        {
+          "ref_name": "fix-rssi-send-order",
+          "sha": "056abce8a4f624521d46f742dc14995a45fa3271",
+          "short_sha": "056abce",
+          "published_at": "2026-12-17T15:19:11Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/50085105109",
+          "summary_url": "/rogue/perf/branches/fix-rssi-send-order/history/056abce8a4f624521d46f742dc14995a45fa3271.json"
+        },
         {
           "ref_name": "fix-rssi-send-order",
           "sha": "8128946e4d7ee6343bb4de0a952e794619f326dc",
@@ -416,11 +370,42 @@
       ],
       "latest": {
         "ref_name": "fix-rssi-send-order",
-        "sha": "8128946e4d7ee6343bb4de0a952e794619f326dc",
-        "short_sha": "8128946",
-        "published_at": "2026-12-17T08:50:13Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/50012569528",
+        "sha": "056abce8a4f624521d46f742dc14995a45fa3271",
+        "short_sha": "056abce",
+        "published_at": "2026-12-17T15:19:11Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/50085105109",
         "summary_url": "/rogue/perf/branches/fix-rssi-send-order/latest.json"
+      }
+    },
+    {
+      "ref_name": "rssi-null-window-credit",
+      "ref_slug": "rssi-null-window-credit",
+      "latest_url": "/rogue/perf/branches/rssi-null-window-credit/latest.json",
+      "history": [
+        {
+          "ref_name": "rssi-null-window-credit",
+          "sha": "fa36e8f17ad43c85fa00a2c16d7f77b3b85fecba",
+          "short_sha": "fa36e8f",
+          "published_at": "2026-12-17T09:03:25Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/50014939997",
+          "summary_url": "/rogue/perf/branches/rssi-null-window-credit/history/fa36e8f17ad43c85fa00a2c16d7f77b3b85fecba.json"
+        },
+        {
+          "ref_name": "rssi-null-window-credit",
+          "sha": "3e3d1d0ee58875f29e9d79beba4768cfa57da154",
+          "short_sha": "3e3d1d0",
+          "published_at": "2026-12-17T08:21:26Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/50007729397",
+          "summary_url": "/rogue/perf/branches/rssi-null-window-credit/history/3e3d1d0ee58875f29e9d79beba4768cfa57da154.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "rssi-null-window-credit",
+        "sha": "fa36e8f17ad43c85fa00a2c16d7f77b3b85fecba",
+        "short_sha": "fa36e8f",
+        "published_at": "2026-12-17T09:03:25Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/50014939997",
+        "summary_url": "/rogue/perf/branches/rssi-null-window-credit/latest.json"
       }
     },
     {
