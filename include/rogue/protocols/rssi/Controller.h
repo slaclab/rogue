@@ -143,11 +143,9 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     // Held from header stamping through sendFrame() so frames reach the
     // transport in sequence and acknowledge order. Taken before txMtx_, which
     // is dropped before sendFrame() so an ack delivered by the transport
-    // inside that call can still be processed. A blocking transport send
-    // therefore delays the state thread's next NULL/ACK by one send, but
-    // never ack processing in transportRx(). retransmit() never waits for
-    // it: a slot that falls due behind an in-flight send is left for the
-    // next pass of the state thread.
+    // inside that call can still be processed. While open, the state thread
+    // defers ACKs, NULLs and retransmissions behind an in-flight send so it
+    // can still process a peer reset.
     std::mutex txSendMtx_;
 
     // Time values
@@ -432,13 +430,14 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     // Python-owned frame. Must be called with txMtx_ released.
     void releaseHeaders(std::vector<std::shared_ptr<rogue::protocols::rssi::Header> >& heads);
 
-    // Method to transit a frame with proper updates. With admit set the frame
-    // is application data: it is sent only while the link is open and the
-    // negotiated window has room, and false is returned when it is not.
+    enum class TxMode { HandshakeOrReset, Data, Timer };
+
+    // Returns false if DATA lacks an open link or window credit, or if a
+    // timer ACK/NULL must wait for the next state thread pass.
     bool transportTx(std::shared_ptr<rogue::protocols::rssi::Header> head,
                      bool seqUpdate,
                      bool txReset,
-                     bool admit = false);
+                     TxMode mode = TxMode::HandshakeOrReset);
 
     // Method to retransmit a frame: 1 sent, 0 not due, -1 limit reached,
     // 2 due but left for the next pass because another send is in flight.
