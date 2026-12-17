@@ -30,6 +30,7 @@ class MethodDoc:
     # C++ function the .def() actually binds, before any "...Py" wrapper
     # rewrite to cpp_target. Used to find the wrapper's own header Doxygen.
     binding_target: str = ""
+    arg_defaults: dict[str, str] = dataclasses.field(default_factory=dict)
 
     @property
     def is_internal(self) -> bool:
@@ -48,9 +49,8 @@ class MethodDoc:
                 "__eq__": "__eq__(other)",
             }
             return display[self.name]
-        if self.args:
-            return f"{self.name}({', '.join(self.args)})"
-        return f"{self.name}()"
+        args = [f"{arg}={self.arg_defaults[arg]}" if arg in self.arg_defaults else arg for arg in self.args]
+        return f"{self.name}({', '.join(args)})"
 
     @property
     def description(self) -> str:
@@ -535,6 +535,8 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
         returns="",
         cpp_target=cpp_target,
         binding_target=binding_target,
+        # Only display decimal integer literals that are valid Python defaults.
+        arg_defaults=dict(re.findall(r'bp::arg\("([^"]+)"\)\s*=\s*(0|[1-9]\d*)\s*(?=[,)]|$)', def_text)),
     )
 
 
@@ -643,10 +645,15 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
             or lookup_method_doc(method.cpp_target, method.name)
         )
         if header_method:
+            # Boost.Python may name only trailing arguments, as in Frame.read(buffer, offset=0).
+            # Keep the documented positional prefix when the keyword names match the suffix.
+            args = list(header_method.params)
+            if method.args and args[-len(method.args):] != method.args:
+                args = method.args
             resolved_methods.append(
                 dataclasses.replace(
                     method,
-                    args=method.args or list(header_method.params.keys()),
+                    args=args,
                     brief=header_method.brief,
                     details=header_method.details,
                     params=header_method.params,

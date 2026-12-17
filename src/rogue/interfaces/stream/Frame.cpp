@@ -351,10 +351,10 @@ ris::FrameIterator ris::Frame::endWrite() {
 #ifndef NO_PYTHON
 
 //! Read bytes from frame into a passed bytearray, starting from offset. Python version.
-void ris::Frame::readPy(boost::python::object p, uint32_t offset) {
+void ris::Frame::readPy(boost::python::object buffer, uint32_t offset) {
     Py_buffer pyBuf;
 
-    if (PyObject_GetBuffer(p.ptr(), &pyBuf, PyBUF_CONTIG) < 0)
+    if (PyObject_GetBuffer(buffer.ptr(), &pyBuf, PyBUF_CONTIG) < 0)
         throw(rogue::GeneralError("Frame::readPy", "Python Buffer Error In Frame"));
 
     uint32_t size  = getPayload();
@@ -414,10 +414,10 @@ bp::object ris::Frame::getMemoryviewPy() {
 }
 
 //! Write python buffer to frame, starting at offset. Python Version
-void ris::Frame::writePy(boost::python::object p, uint32_t offset) {
+void ris::Frame::writePy(boost::python::object buffer, uint32_t offset) {
     Py_buffer pyBuf;
 
-    if (PyObject_GetBuffer(p.ptr(), &pyBuf, PyBUF_SIMPLE) < 0)
+    if (PyObject_GetBuffer(buffer.ptr(), &pyBuf, PyBUF_SIMPLE) < 0)
         throw(rogue::GeneralError("Frame::writePy", "Python Buffer Error In Frame"));
 
     uint32_t size  = getSize();
