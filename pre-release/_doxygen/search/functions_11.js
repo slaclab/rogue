@@ -86,7 +86,7 @@ var searchData=
   ['setstring_83',['setstring',['../classrogue_1_1interfaces_1_1memory_1_1Block.html#a011cadb051ee1ba41a37ceb8b544e260',1,'rogue::interfaces::memory::Block::setString()'],['../classrogue_1_1interfaces_1_1memory_1_1Variable.html#aaf64f4912b8323cd74a5b4377879759e',1,'rogue::interfaces::memory::Variable::setString()']]],
   ['setstringpy_84',['setStringPy',['../classrogue_1_1interfaces_1_1memory_1_1Block.html#a9e5be0a78200eb43ab31fa6c8eb6d635',1,'rogue::interfaces::memory::Block']]],
   ['settaps_85',['setTaps',['../classrogue_1_1utilities_1_1Prbs.html#a2460396faae5d8fd85f45bfce00a5235',1,'rogue::utilities::Prbs']]],
-  ['settapspy_86',['setTapsPy',['../classrogue_1_1utilities_1_1Prbs.html#aea342bc192c60f706c2f36f43ddbade8',1,'rogue::utilities::Prbs']]],
+  ['settapspy_86',['setTapsPy',['../classrogue_1_1utilities_1_1Prbs.html#aa32f59d6dad75868689b027214f66555',1,'rogue::utilities::Prbs']]],
   ['settensorfloat32_87',['settensorfloat32',['../classrogue_1_1interfaces_1_1memory_1_1Block.html#ae66116fa33e367971e1f75f627d258f0',1,'rogue::interfaces::memory::Block::setTensorFloat32()'],['../classrogue_1_1interfaces_1_1memory_1_1Variable.html#a32e1f4fd3dab3ceabeb1b4c79e36598d',1,'rogue::interfaces::memory::Variable::setTensorFloat32()']]],
   ['settensorfloat32py_88',['setTensorFloat32Py',['../classrogue_1_1interfaces_1_1memory_1_1Block.html#adb986b90045eab21e7c6a859b31064ce',1,'rogue::interfaces::memory::Block']]],
   ['setthold_89',['setThold',['../classrogue_1_1Queue.html#aaca337d5fe7decca6446ed17b9576dd9',1,'rogue::Queue']]],

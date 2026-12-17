@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZmqClient &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
+  <title>ZmqClient &mdash; Rogue v6.17.0-174-g6a128f0eb documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=d928f085"></script>
+      <script src="../../../../_static/documentation_options.js?v=77dff50c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -166,7 +166,7 @@
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">addr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doString</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>C++: <a class="reference internal" href="../../../cpp/interfaces/zmqClient.html#_CPPv4N5rogue10interfaces9ZmqClientE" title="rogue::interfaces::ZmqClient"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">rogue::interfaces::ZmqClient</span></code></a></p>
 <p>Constructs a ZeroMQ client and connects sockets.</p>
-<p>This constructor is a low-level C++ allocation path. Prefer <code class="docutils literal notranslate"><span class="pre">create()</span></code> when shared ownership or Python exposure is required.</p>
+<p>Python subclasses of <code class="docutils literal notranslate"><span class="pre">rogue.interfaces.ZmqClient</span></code> can override <code class="docutils literal notranslate"><span class="pre">_doUpdate()</span></code> to handle subscription updates.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

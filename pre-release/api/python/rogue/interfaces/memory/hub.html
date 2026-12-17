@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hub &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
+  <title>Hub &mdash; Rogue v6.17.0-174-g6a128f0eb documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=d928f085"></script>
+      <script src="../../../../../_static/documentation_options.js?v=77dff50c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -98,6 +98,7 @@
 <li class="toctree-l6 current"><a class="current reference internal" href="#">Hub</a></li>
 <li class="toctree-l6"><a class="reference internal" href="transaction.html">Transaction</a></li>
 <li class="toctree-l6"><a class="reference internal" href="block.html">Block</a></li>
+<li class="toctree-l6"><a class="reference internal" href="variable.html">Variable</a></li>
 <li class="toctree-l6"><a class="reference internal" href="emulate.html">Emulate</a></li>
 <li class="toctree-l6"><a class="reference internal" href="tcpclient.html">TcpClient</a></li>
 <li class="toctree-l6"><a class="reference internal" href="tcpserver.html">TcpServer</a></li>
@@ -167,18 +168,13 @@
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/interfaces/memory/hub.html#_CPPv4N5rogue10interfaces6memory3HubE" title="rogue::interfaces::memory::Hub"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">rogue::interfaces::memory::Hub</span></code></a></p>
 <p>Binding source: <a class="reference external" href="../../../../../_doxygen/Hub_8cpp_source.html">[Hub.cpp]</a></p>
 <p>Memory interface Hub device.</p>
-<p>The memory bus Hub serves as both a Slave and a Master for memory transactions. It will accept a Transaction from an attached Master and pass it down to the next level Slave or Hub device. It will apply its local offset address to the transaction as it is passed down to the next level. A Hub can be sub-classed in either Python or C++ is order to further manipulate the transaction data on the way down or convert the initial Transaction into multiple transactions to the next level. This can be useful to hide complex windows memory spaces or transactions that require multiplied steps be performed in hardware. If a non zero <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> transaction size are passed at creation this Hub will behave as if it is a new root <code class="docutils literal notranslate"><span class="pre">Slave</span></code> memory device in the tree. This is useful in cases where this <code class="docutils literal notranslate"><span class="pre">Hub</span></code> will master a paged address or other virtual address space. Access-size behavior is selected by the <code class="docutils literal notranslate"><span class="pre">min</span></code>/<code class="docutils literal notranslate"><span class="pre">max</span></code> constructor parameters:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">==</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">==</span> <span class="pre">0</span></code>: pass-through mode. Access-size identity/name queries are forwarded to the downstream interface.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">!=</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">!=</span> <span class="pre">0</span></code>: virtual-root mode. This hub advertises its own Slave-like identity and access limits (<code class="docutils literal notranslate"><span class="pre">min</span></code>/<code class="docutils literal notranslate"><span class="pre">max</span></code>) to upstream masters.</p></li>
-<li><p>Mixed values (<code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">==</span> <span class="pre">0,</span> <span class="pre">max</span> <span class="pre">!=</span> <span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">!=</span> <span class="pre">0,</span> <span class="pre">max</span> <span class="pre">==</span> <span class="pre">0</span></code>): also pass-through mode (virtual-root mode is not enabled). In other words, this hub behaves as a virtual root only when both <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> are non-zero. A pyrogue.Device instance is the most typical Hub used in Rogue.</p></li>
-</ul>
+<p>The memory bus Hub serves as both a Slave and a Master for memory transactions. It will accept a Transaction from an attached Master and pass it down to the next level Slave or Hub device. It will apply its local offset address to the transaction as it is passed down to the next level. A Hub can be sub-classed in either Python or C++ is order to further manipulate the transaction data on the way down or convert the initial Transaction into multiple transactions to the next level. This can be useful to hide complex windows memory spaces or transactions that require multiplied steps be performed in hardware. When both <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> are non-zero, the hub acts as a virtual root. This is useful for a paged address map or another virtual address space. In virtual-root mode the hub reports its own identity and access limits to upstream masters. If either <code class="docutils literal notranslate"><span class="pre">min</span></code> or <code class="docutils literal notranslate"><span class="pre">max</span></code> is zero, the hub operates in pass-through mode. It forwards queries for the slave ID, name and minimum access size downstream. It reports an unlimited maximum (<code class="docutils literal notranslate"><span class="pre">0xFFFFFFFF</span></code>) because it can split transactions to fit the downstream limit. A pyrogue.Device instance is the most typical Hub used in Rogue.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/interfaces/memory/hub.html#_CPPv4N5rogue10interfaces6memory3HubE" title="rogue::interfaces::memory::Hub"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">rogue::interfaces::memory::Hub</span></code></a></p>
 <p>Constructs a Hub with optional virtual-root access constraints.</p>
-<p>This constructor is a low-level C++ allocation path. Prefer <code class="docutils literal notranslate"><span class="pre">create()</span></code> when shared ownership or Python exposure is required. Virtual-root mode is enabled only when both <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> are non-zero. When both are zero, the hub behaves as a pass-through for access-limit queries. Mixed values (only one non-zero) also behave as pass-through.</p>
+<p>Python subclasses of <code class="docutils literal notranslate"><span class="pre">rogue.interfaces.memory.Hub</span></code> can override <code class="docutils literal notranslate"><span class="pre">_doTransaction()</span></code> to handle memory transactions. When both <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> are non-zero, the hub acts as a virtual-root device and reports those limits. If either is zero, the hub forwards minimum-size queries downstream and reports an unlimited maximum (<code class="docutils literal notranslate"><span class="pre">0xFFFFFFFF</span></code>) because it can split oversized transactions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -317,9 +313,24 @@
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">_reqTransaction</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<span class="sig-name descname"><span class="pre">_reqTransaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>C++: <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::interfaces::memory::Master::_reqTransaction()</span></code></p>
-<p>No binding docstring provided.</p>
+<p>Python variant of <code class="docutils literal notranslate"><span class="pre">reqTransaction</span></code>.</p>
+<p>Uses a Python buffer-protocol object instead of a raw C++ data pointer. Exposed to Python as <code class="docutils literal notranslate"><span class="pre">_reqTransaction()</span></code>. <code class="docutils literal notranslate"><span class="pre">p</span></code> may be any object exporting the buffer protocol (for example <code class="docutils literal notranslate"><span class="pre">bytearray</span></code>, <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, <code class="docutils literal notranslate"><span class="pre">memoryview</span></code>, or a contiguous NumPy array). For <code class="docutils literal notranslate"><span class="pre">Read</span></code>/<code class="docutils literal notranslate"><span class="pre">Verify</span></code> transactions, <code class="docutils literal notranslate"><span class="pre">p</span></code> should be a writable contiguous buffer so returned data can be written into it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>address</strong> – Relative 64-bit transaction address.</p></li>
+<li><p><strong>p</strong> – Python buffer-protocol object containing transaction bytes.</p></li>
+<li><p><strong>size</strong> – Transaction size in bytes.</p></li>
+<li><p><strong>offset</strong> – Byte offset within <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p></li>
+<li><p><strong>type</strong> – Transaction type constant.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>32-bit transaction ID.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">

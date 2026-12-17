@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyrogue._Command &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
+  <title>pyrogue._Command &mdash; Rogue v6.17.0-174-g6a128f0eb documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../../_static/slac-favicon-192.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=d928f085"></script>
+      <script src="../../_static/documentation_options.js?v=77dff50c"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -139,6 +139,10 @@
     <span class="k">pass</span>
 
 
+<span class="c1"># Placeholder for BaseCommand._lastArg until the first successful call</span>
+<span class="n">_NO_LAST_ARG</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+
+
 <div class="viewcode-block" id="BaseCommand">
 <a class="viewcode-back" href="../../api/python/pyrogue/basecommand.html#pyrogue.BaseCommand">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseCommand</span><span class="p">(</span><span class="n">pr</span><span class="o">.</span><span class="n">BaseVariable</span><span class="p">):</span>
@@ -213,6 +217,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_thread</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_retDisp</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{}</span><span class="s2">"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_lastArg</span> <span class="o">=</span> <span class="n">_NO_LAST_ARG</span>
 
         <span class="k">if</span> <span class="n">retValue</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_retTypeStr</span> <span class="o">=</span> <span class="kc">None</span>
@@ -274,9 +279,9 @@
 
             <span class="n">ret</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_functionWrap</span><span class="p">(</span><span class="n">function</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_function</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">,</span> <span class="n">dev</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">cmd</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">arg</span><span class="o">=</span><span class="n">arg</span><span class="p">)</span>
 
-            <span class="c1"># Set arg to local variable if not a remote variable</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arg</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">RemoteCommand</span><span class="p">):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_default</span> <span class="o">=</span> <span class="n">arg</span>
+            <span class="c1"># Publish the successful local argument without changing the next call's default.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arg</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">RemoteCommand</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_lastArg</span> <span class="o">=</span> <span class="n">arg</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_queueUpdate</span><span class="p">()</span>
 
             <span class="k">return</span> <span class="n">ret</span>
@@ -569,7 +574,7 @@
 <div class="viewcode-block" id="BaseCommand.get">
 <a class="viewcode-back" href="../../api/python/pyrogue/basecommand.html#pyrogue.BaseCommand.get">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">read</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the cached command argument value.</span>
+<span class="w">        </span><span class="sd">"""Return the last successful argument, or the configured default before the first call.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -578,7 +583,10 @@
 <span class="sd">        index : int, optional (default = -1)</span>
 <span class="sd">            Unused for commands.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default</span></div>
+        <span class="c1"># Read _default here, not a copy taken in __init__: Device defaults replace it when the tree is attached.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lastArg</span> <span class="ow">is</span> <span class="n">_NO_LAST_ARG</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lastArg</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_genDocs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

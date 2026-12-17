@@ -101,7 +101,7 @@ Inheritance diagram for rogue::interfaces::memory::HubWrap:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a703e4e6e3deccccc6ec1fe65c54d1e67" id="r_a703e4e6e3deccccc6ec1fe65c54d1e67"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1HubWrap.html#a703e4e6e3deccccc6ec1fe65c54d1e67">HubWrap</a> (uint64_t offset, uint32_t <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html#afcc3624c3622839e96cf5861593c255c">min</a>, uint32_t <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html#a7214283697192866d04f4fd84e6952d5">max</a>)</td></tr>
-<tr class="memdesc:a703e4e6e3deccccc6ec1fe65c54d1e67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a hub wrapper instance.  <br /></td></tr>
+<tr class="memdesc:a703e4e6e3deccccc6ec1fe65c54d1e67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> with optional virtual-root access constraints.  <br /></td></tr>
 <tr class="separator:a703e4e6e3deccccc6ec1fe65c54d1e67"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac5d078dc3c0f86d8d59caa7c1098c12d" id="r_ac5d078dc3c0f86d8d59caa7c1098c12d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1HubWrap.html#ac5d078dc3c0f86d8d59caa7c1098c12d">doTransaction</a> (std::shared_ptr&lt; <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Transaction.html">rogue::interfaces::memory::Transaction</a> &gt; transaction)</td></tr>
 <tr class="memdesc:ac5d078dc3c0f86d8d59caa7c1098c12d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Services a transaction request from an attached master.  <br /></td></tr>
@@ -287,7 +287,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Internal Boost.Python wrapper for <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">rogue::interfaces::memory::Hub</a></code>. Enables Python subclasses to override virtual transaction handling. </p>
 <p>This wrapper is an internal binding adapter and not a primary C++ API surface. It is registered by <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html#a85fcd575060f04bf99868bb6582cef48">setup_python()</a></code> under the base class name. </p>
 
-<p class="definition">Definition at line <a class="el" href="Hub_8h_source.html#l00244">244</a> of file <a class="el" href="Hub_8h_source.html">Hub.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Hub_8h_source.html#l00240">240</a> of file <a class="el" href="Hub_8h_source.html">Hub.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a703e4e6e3deccccc6ec1fe65c54d1e67" name="a703e4e6e3deccccc6ec1fe65c54d1e67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a703e4e6e3deccccc6ec1fe65c54d1e67">&#9670;&#160;</a></span>HubWrap()</h2>
@@ -321,13 +321,15 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Constructs a hub wrapper instance. </p>
+<p>Constructs a <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> with optional virtual-root access constraints. </p>
 <p>Constructor.</p>
+<p>Python subclasses of <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">rogue.interfaces.memory.Hub</a></code> can override <code>_doTransaction()</code> to handle memory transactions.</p>
+<p>When both <code>min</code> and <code>max</code> are non-zero, the hub acts as a virtual-root device and reports those limits. If either is zero, the hub forwards minimum-size queries downstream and reports an unlimited maximum (<code>0xFFFFFFFF</code>) because it can split oversized transactions.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">offset</td><td>Local address offset applied by this hub. </td></tr>
-    <tr><td class="paramname">min</td><td>Minimum transaction size for virtual-root mode. </td></tr>
-    <tr><td class="paramname">max</td><td>Maximum transaction size for virtual-root mode. </td></tr>
+    <tr><td class="paramname">offset</td><td>The offset of this <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> device. </td></tr>
+    <tr><td class="paramname">min</td><td>Minimum transaction size in virtual-root mode. Use <code>0</code> with <code>max=0</code> to disable virtual-root mode. </td></tr>
+    <tr><td class="paramname">max</td><td>Maximum transaction size in virtual-root mode. Use <code>0</code> with <code>min=0</code> to disable virtual-root mode. </td></tr>
   </table>
   </dd>
 </dl>

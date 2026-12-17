@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Server &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
+  <title>Server &mdash; Rogue v6.17.0-174-g6a128f0eb documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=d928f085"></script>
+      <script src="../../../../../_static/documentation_options.js?v=77dff50c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -162,14 +162,14 @@
 <h2>Generated API<a class="headerlink" href="#generated-api" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="rogue.protocols.rocev2.Server">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">rogue.protocols.rocev2.</span></span><span class="sig-name descname"><span class="pre">Server</span></span><a class="headerlink" href="#rogue.protocols.rocev2.Server" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">rogue.protocols.rocev2.</span></span><span class="sig-name descname"><span class="pre">Server</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deviceName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ibPort</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gidIndex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxPayload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rxQueueDepth</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.protocols.rocev2.Server" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/protocols/rocev2/server.html#_CPPv4N5rogue9protocols6rocev26ServerE" title="rogue::protocols::rocev2::Server"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">rogue::protocols::rocev2::Server</span></code></a></p>
 <p>Binding source: <a class="reference external" href="../../../../../_doxygen/rocev2_2Server_8cpp_source.html">[Server.cpp]</a></p>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deviceName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ibPort</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gidIndex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxPayload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rxQueueDepth</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/protocols/rocev2/server.html#_CPPv4N5rogue9protocols6rocev26ServerE" title="rogue::protocols::rocev2::Server"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">rogue::protocols::rocev2::Server</span></code></a></p>
-<p>rxQueueDepth</p>
+<p>No binding docstring provided.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -188,9 +188,9 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rogue.protocols.rocev2.Server.completeConnection">
-<span class="sig-name descname"><span class="pre">completeConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fpgaQpn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fpgaRqPsn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pmtu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minRnrTimer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.protocols.rocev2.Server.completeConnection" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">completeConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fpgaQpn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fpgaRqPsn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pmtu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minRnrTimer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.protocols.rocev2.Server.completeConnection" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/protocols/rocev2/server.html#_CPPv4N5rogue9protocols6rocev26Server18completeConnectionE8uint32_t8uint32_t8uint32_t8uint32_t" title="rogue::protocols::rocev2::Server::completeConnection"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::protocols::rocev2::Server::completeConnection()</span></code></a></p>
-<p>minRnrTimer</p>
+<p>No binding docstring provided.</p>
 </dd></dl>
 
 <dl class="py method">

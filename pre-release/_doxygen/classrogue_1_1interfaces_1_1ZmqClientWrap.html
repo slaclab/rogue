@@ -97,7 +97,7 @@ Inheritance diagram for rogue::interfaces::ZmqClientWrap:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a741ef84228d87781556ff56b34a4954b" id="r_a741ef84228d87781556ff56b34a4954b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1ZmqClientWrap.html#a741ef84228d87781556ff56b34a4954b">ZmqClientWrap</a> (const std::string &amp;addr, uint16_t port, bool doString)</td></tr>
-<tr class="memdesc:a741ef84228d87781556ff56b34a4954b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs wrapper client.  <br /></td></tr>
+<tr class="memdesc:a741ef84228d87781556ff56b34a4954b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a ZeroMQ client and connects sockets.  <br /></td></tr>
 <tr class="separator:a741ef84228d87781556ff56b34a4954b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a588a20c532278a4740debba9c5bddd7f" id="r_a588a20c532278a4740debba9c5bddd7f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1ZmqClientWrap.html#a588a20c532278a4740debba9c5bddd7f">doUpdate</a> (boost::python::object data)</td></tr>
 <tr class="memdesc:a588a20c532278a4740debba9c5bddd7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles an update message from the subscription path.  <br /></td></tr>
@@ -188,7 +188,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Constructs wrapper client. </p>
+<p>Constructs a ZeroMQ client and connects sockets. </p>
+<p>Python subclasses of <code><a class="el" href="classrogue_1_1interfaces_1_1ZmqClient.html" title="ZeroMQ client for Rogue control and update messaging.">rogue.interfaces.ZmqClient</a></code> can override <code>_doUpdate()</code> to handle subscription updates.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">addr</td><td>Server bind address or host. </td></tr>

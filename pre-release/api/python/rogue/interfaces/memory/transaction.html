@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transaction &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
+  <title>Transaction &mdash; Rogue v6.17.0-174-g6a128f0eb documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=d928f085"></script>
+      <script src="../../../../../_static/documentation_options.js?v=77dff50c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -98,6 +98,7 @@
 <li class="toctree-l6"><a class="reference internal" href="hub.html">Hub</a></li>
 <li class="toctree-l6 current"><a class="current reference internal" href="#">Transaction</a></li>
 <li class="toctree-l6"><a class="reference internal" href="block.html">Block</a></li>
+<li class="toctree-l6"><a class="reference internal" href="variable.html">Variable</a></li>
 <li class="toctree-l6"><a class="reference internal" href="emulate.html">Emulate</a></li>
 <li class="toctree-l6"><a class="reference internal" href="tcpclient.html">TcpClient</a></li>
 <li class="toctree-l6"><a class="reference internal" href="tcpserver.html">TcpServer</a></li>
@@ -275,10 +276,15 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rogue.interfaces.memory.Transaction.error">
-<span class="sig-name descname"><span class="pre">error</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#rogue.interfaces.memory.Transaction.error" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.interfaces.memory.Transaction.error" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/interfaces/memory/transaction.html#_CPPv4N5rogue10interfaces6memory11Transaction8errorStrENSt6stringE" title="rogue::interfaces::memory::Transaction::errorStr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::interfaces::memory::Transaction::errorStr()</span></code></a></p>
-<p>Marks transaction completion with a formatted C-string error.</p>
-<p>The transaction lock must be held before calling this method.</p>
+<p>Marks transaction completion with an error string (Python interface).</p>
+<p>The transaction lock must be held before calling this method. Exposed as <code class="docutils literal notranslate"><span class="pre">error()</span></code> in Python.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>error</strong> – Transaction error message.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">

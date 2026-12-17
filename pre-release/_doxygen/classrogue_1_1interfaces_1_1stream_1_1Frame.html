@@ -210,18 +210,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a475dbc60413e797dc8e8e8f649ebf641" id="r_a475dbc60413e797dc8e8e8f649ebf641"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1FrameIterator.html">rogue::interfaces::stream::FrameIterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#a475dbc60413e797dc8e8e8f649ebf641">endWrite</a> ()</td></tr>
 <tr class="memdesc:a475dbc60413e797dc8e8e8f649ebf641"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns legacy write-end iterator.  <br /></td></tr>
 <tr class="separator:a475dbc60413e797dc8e8e8f649ebf641"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af320eb307d9043eb62fd137d807a62c7" id="r_af320eb307d9043eb62fd137d807a62c7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#af320eb307d9043eb62fd137d807a62c7">readPy</a> (boost::python::object p, uint32_t offset)</td></tr>
-<tr class="memdesc:af320eb307d9043eb62fd137d807a62c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads frame bytes into a passed Python bytearray/buffer.  <br /></td></tr>
-<tr class="separator:af320eb307d9043eb62fd137d807a62c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc5f86415ce211c69165fbca22ef03d6" id="r_adc5f86415ce211c69165fbca22ef03d6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#adc5f86415ce211c69165fbca22ef03d6">readPy</a> (boost::python::object buffer, uint32_t offset)</td></tr>
+<tr class="memdesc:adc5f86415ce211c69165fbca22ef03d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies frame payload bytes into a writable Python buffer.  <br /></td></tr>
+<tr class="separator:adc5f86415ce211c69165fbca22ef03d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a50cb994e97bb6ed6a1c0aa62b3571c5b" id="r_a50cb994e97bb6ed6a1c0aa62b3571c5b"><td class="memItemLeft" align="right" valign="top">boost::python::object&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#a50cb994e97bb6ed6a1c0aa62b3571c5b">getBytearrayPy</a> (uint32_t offset, uint32_t count)</td></tr>
 <tr class="memdesc:a50cb994e97bb6ed6a1c0aa62b3571c5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads frame bytes into a newly allocated Python bytearray.  <br /></td></tr>
 <tr class="separator:a50cb994e97bb6ed6a1c0aa62b3571c5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afd93e35b34ef525eaa51a4a9e489247d" id="r_afd93e35b34ef525eaa51a4a9e489247d"><td class="memItemLeft" align="right" valign="top">boost::python::object&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#afd93e35b34ef525eaa51a4a9e489247d">getMemoryviewPy</a> ()</td></tr>
 <tr class="memdesc:afd93e35b34ef525eaa51a4a9e489247d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a Python <code>memoryview</code> of frame payload data.  <br /></td></tr>
 <tr class="separator:afd93e35b34ef525eaa51a4a9e489247d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2d8dc04f70a9e8cc0274bd3763209604" id="r_a2d8dc04f70a9e8cc0274bd3763209604"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#a2d8dc04f70a9e8cc0274bd3763209604">writePy</a> (boost::python::object p, uint32_t offset)</td></tr>
-<tr class="memdesc:a2d8dc04f70a9e8cc0274bd3763209604"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes bytes from a Python bytearray/buffer into the frame.  <br /></td></tr>
-<tr class="separator:a2d8dc04f70a9e8cc0274bd3763209604"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09ab4a034d1d9ea83dd3deac862b05b9" id="r_a09ab4a034d1d9ea83dd3deac862b05b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#a09ab4a034d1d9ea83dd3deac862b05b9">writePy</a> (boost::python::object buffer, uint32_t offset)</td></tr>
+<tr class="memdesc:a09ab4a034d1d9ea83dd3deac862b05b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies bytes from a Python buffer into the frame payload.  <br /></td></tr>
+<tr class="separator:a09ab4a034d1d9ea83dd3deac862b05b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aef093f746f8ba1219e689bdf47a1d9f0" id="r_aef093f746f8ba1219e689bdf47a1d9f0"><td class="memItemLeft" align="right" valign="top">boost::python::object&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Frame.html#aef093f746f8ba1219e689bdf47a1d9f0">getNumpy</a> (uint32_t offset, uint32_t count)</td></tr>
 <tr class="memdesc:aef093f746f8ba1219e689bdf47a1d9f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads frame data and returns it as a NumPy <code>uint8</code> array.  <br /></td></tr>
 <tr class="separator:aef093f746f8ba1219e689bdf47a1d9f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1147,8 +1147,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="af320eb307d9043eb62fd137d807a62c7" name="af320eb307d9043eb62fd137d807a62c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af320eb307d9043eb62fd137d807a62c7">&#9670;&#160;</a></span>readPy()</h2>
+<a id="adc5f86415ce211c69165fbca22ef03d6" name="adc5f86415ce211c69165fbca22ef03d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc5f86415ce211c69165fbca22ef03d6">&#9670;&#160;</a></span>readPy()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1157,7 +1157,7 @@ Friends</h2></td></tr>
           <td class="memname">void rogue::interfaces::stream::Frame::readPy </td>
           <td>(</td>
           <td class="paramtype">boost::python::object&#160;</td>
-          <td class="paramname"><em>p</em>, </td>
+          <td class="paramname"><em>buffer</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1173,12 +1173,12 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Reads frame bytes into a passed Python bytearray/buffer. </p>
+<p>Copies frame payload bytes into a writable Python buffer. </p>
 <p>Read bytes from frame into a passed bytearray, starting from offset. Python version.</p>
 <p>Exposed as <code>read()</code> to Python.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">p</td><td>Python object containing writable byte storage. </td></tr>
+    <tr><td class="paramname">buffer</td><td>Writable contiguous buffer, such as a <code>bytearray</code>. Pass it positionally. </td></tr>
     <tr><td class="paramname">offset</td><td>Byte offset in frame payload to start copying from. </td></tr>
   </table>
   </dd>
@@ -1471,8 +1471,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a2d8dc04f70a9e8cc0274bd3763209604" name="a2d8dc04f70a9e8cc0274bd3763209604"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2d8dc04f70a9e8cc0274bd3763209604">&#9670;&#160;</a></span>writePy()</h2>
+<a id="a09ab4a034d1d9ea83dd3deac862b05b9" name="a09ab4a034d1d9ea83dd3deac862b05b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09ab4a034d1d9ea83dd3deac862b05b9">&#9670;&#160;</a></span>writePy()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1481,7 +1481,7 @@ Friends</h2></td></tr>
           <td class="memname">void rogue::interfaces::stream::Frame::writePy </td>
           <td>(</td>
           <td class="paramtype">boost::python::object&#160;</td>
-          <td class="paramname"><em>p</em>, </td>
+          <td class="paramname"><em>buffer</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1497,12 +1497,12 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Writes bytes from a Python bytearray/buffer into the frame. </p>
+<p>Copies bytes from a Python buffer into the frame payload. </p>
 <p>Write python buffer to frame, starting at offset. Python <a class="el" href="classrogue_1_1Version.html" title="Rogue version query and comparison helpers.">Version</a>.</p>
 <p>Exposed as <code>write()</code> to Python.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">p</td><td>Python object containing source byte storage. </td></tr>
+    <tr><td class="paramname">buffer</td><td>Contiguous bytes-like object, such as <code>bytes</code> or <code>bytearray</code>. Pass it positionally. </td></tr>
     <tr><td class="paramname">offset</td><td>Byte offset in frame payload to start writing to. </td></tr>
   </table>
   </dd>

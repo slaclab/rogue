@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frame &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
+  <title>Frame &mdash; Rogue v6.17.0-174-g6a128f0eb documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=d928f085"></script>
+      <script src="../../../../_static/documentation_options.js?v=77dff50c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -162,7 +162,7 @@
 <p>This C++ class is also exported into Python as <code class="docutils literal notranslate"><span class="pre">rogue.interfaces.stream.Frame</span></code>.</p>
 <p>Python API page:
 - <a class="reference internal" href="../../../python/rogue/interfaces/stream/frame.html"><span class="doc">Frame</span></a></p>
-<p>objects in C++ are referenced by the following shared pointer typedef:</p>
+<p>Frame objects in C++ are referenced by the following shared pointer typedef:</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N5rogue10interfaces6stream8FramePtrE">
 <span id="_CPPv3N5rogue10interfaces6stream8FramePtrE"></span><span id="_CPPv2N5rogue10interfaces6stream8FramePtrE"></span><span id="rogue::interfaces::stream::FramePtr"></span><span class="target" id="namespacerogue_1_1interfaces_1_1stream_1aabbfca1143d6d05a2bb0afc11e667778"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">rogue</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5rogue10interfaces6stream5FrameE" title="rogue::interfaces::stream::Frame"><span class="n"><span class="pre">Frame</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">rogue</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">FramePtr</span></span></span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream8FramePtrE" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8h_source.html#l00558"><span class="pre">[header]</span></a></dt>
@@ -621,14 +621,14 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N5rogue10interfaces6stream5Frame6readPyEN5boost6python6objectE8uint32_t">
-<span id="_CPPv3N5rogue10interfaces6stream5Frame6readPyEN5boost6python6objectE8uint32_t"></span><span id="_CPPv2N5rogue10interfaces6stream5Frame6readPyEN5boost6python6objectE8uint32_t"></span><span id="rogue::interfaces::stream::Frame::readPy__boost::python::object.uint32_t"></span><span class="target" id="classrogue_1_1interfaces_1_1stream_1_1Frame_1af320eb307d9043eb62fd137d807a62c7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">readPy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">boost</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">python</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream5Frame6readPyEN5boost6python6objectE8uint32_t" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8h_source.html#l00500"><span class="pre">[header]</span></a> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8cpp_source.html#l00354"><span class="pre">[impl]</span></a></dt>
-<dd><p>Reads frame bytes into a passed Python bytearray/buffer. </p>
+<span id="_CPPv3N5rogue10interfaces6stream5Frame6readPyEN5boost6python6objectE8uint32_t"></span><span id="_CPPv2N5rogue10interfaces6stream5Frame6readPyEN5boost6python6objectE8uint32_t"></span><span id="rogue::interfaces::stream::Frame::readPy__boost::python::object.uint32_t"></span><span class="target" id="classrogue_1_1interfaces_1_1stream_1_1Frame_1adc5f86415ce211c69165fbca22ef03d6"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">readPy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">boost</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">python</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">buffer</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream5Frame6readPyEN5boost6python6objectE8uint32_t" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8h_source.html#l00500"><span class="pre">[header]</span></a> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8cpp_source.html#l00354"><span class="pre">[impl]</span></a></dt>
+<dd><p>Copies frame payload bytes into a writable Python buffer. </p>
 <p>Read bytes from frame into a passed bytearray, starting from offset. Python version.</p>
 <p>Exposed as <code class="docutils literal notranslate"><span class="pre">read()</span></code> to Python.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>p</strong> – Python object containing writable byte storage. </p></li>
+<li><p><strong>buffer</strong> – Writable contiguous buffer, such as a <code class="docutils literal notranslate"><span class="pre">bytearray</span></code>. Pass it positionally. </p></li>
 <li><p><strong>offset</strong> – Byte offset in frame payload to start copying from. </p></li>
 </ul>
 </dd>
@@ -669,14 +669,14 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N5rogue10interfaces6stream5Frame7writePyEN5boost6python6objectE8uint32_t">
-<span id="_CPPv3N5rogue10interfaces6stream5Frame7writePyEN5boost6python6objectE8uint32_t"></span><span id="_CPPv2N5rogue10interfaces6stream5Frame7writePyEN5boost6python6objectE8uint32_t"></span><span id="rogue::interfaces::stream::Frame::writePy__boost::python::object.uint32_t"></span><span class="target" id="classrogue_1_1interfaces_1_1stream_1_1Frame_1a2d8dc04f70a9e8cc0274bd3763209604"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">writePy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">boost</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">python</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream5Frame7writePyEN5boost6python6objectE8uint32_t" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8h_source.html#l00533"><span class="pre">[header]</span></a> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8cpp_source.html#l00417"><span class="pre">[impl]</span></a></dt>
-<dd><p>Writes bytes from a Python bytearray/buffer into the frame. </p>
+<span id="_CPPv3N5rogue10interfaces6stream5Frame7writePyEN5boost6python6objectE8uint32_t"></span><span id="_CPPv2N5rogue10interfaces6stream5Frame7writePyEN5boost6python6objectE8uint32_t"></span><span id="rogue::interfaces::stream::Frame::writePy__boost::python::object.uint32_t"></span><span class="target" id="classrogue_1_1interfaces_1_1stream_1_1Frame_1a09ab4a034d1d9ea83dd3deac862b05b9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">writePy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">boost</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">python</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">buffer</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream5Frame7writePyEN5boost6python6objectE8uint32_t" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8h_source.html#l00533"><span class="pre">[header]</span></a> <a class="rogue-source-link reference external" href="../../../../_doxygen/Frame_8cpp_source.html#l00417"><span class="pre">[impl]</span></a></dt>
+<dd><p>Copies bytes from a Python buffer into the frame payload. </p>
 <p>Write python buffer to frame, starting at offset. Python <a class="reference internal" href="../../version.html#classrogue_1_1Version"><span class="std std-ref">Version</span></a>.</p>
 <p>Exposed as <code class="docutils literal notranslate"><span class="pre">write()</span></code> to Python.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>p</strong> – Python object containing source byte storage. </p></li>
+<li><p><strong>buffer</strong> – Contiguous bytes-like object, such as <code class="docutils literal notranslate"><span class="pre">bytes</span></code> or <code class="docutils literal notranslate"><span class="pre">bytearray</span></code>. Pass it positionally. </p></li>
 <li><p><strong>offset</strong> – Byte offset in frame payload to start writing to. </p></li>
 </ul>
 </dd>

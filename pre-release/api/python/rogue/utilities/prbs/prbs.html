@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prbs &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
+  <title>Prbs &mdash; Rogue v6.17.0-174-g6a128f0eb documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=d928f085"></script>
+      <script src="../../../../../_static/documentation_options.js?v=77dff50c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -222,10 +222,10 @@
 <dt class="sig sig-object py" id="rogue.utilities.Prbs.setTaps">
 <span class="sig-name descname"><span class="pre">setTaps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">taps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.utilities.Prbs.setTaps" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/utilities/prbs/prbs.html#_CPPv4N5rogue9utilities4Prbs7setTapsE8uint32_tP7uint8_t" title="rogue::utilities::Prbs::setTaps"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::utilities::Prbs::setTaps()</span></code></a></p>
-<p>Configures LFSR taps.</p>
+<p>Configures LFSR taps from a contiguous bytes-like object.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>taps</strong> – Pointer to tap index array.</p>
+<dd class="field-odd"><p><strong>taps</strong> – One tap index per byte, for example <code class="docutils literal notranslate"><span class="pre">bytes([1,</span> <span class="pre">2,</span> <span class="pre">6,</span> <span class="pre">31])</span></code>.</p>
 </dd>
 </dl>
 </dd></dl>

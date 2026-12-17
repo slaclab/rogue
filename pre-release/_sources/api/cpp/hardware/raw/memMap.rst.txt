@@ -15,7 +15,7 @@ This C++ class is also exported into Python as ``rogue.hardware.MemMap``.
 Python API page:
 - :doc:`/api/python/rogue/hardware/memmap`
 
-objects in C++ are referenced by the following shared pointer typedef:
+MemMap objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::hardware::MemMapPtr
 

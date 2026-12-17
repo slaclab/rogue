@@ -283,16 +283,11 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Memory interface <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> device. </p>
 <p>The memory bus <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> serves as both a <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html" title="Memory slave device.">Slave</a> and a <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Master.html" title="Master endpoint for memory transactions.">Master</a> for memory transactions. It will accept a <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Transaction.html" title="Memory transaction container passed between master and slave.">Transaction</a> from an attached <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Master.html" title="Master endpoint for memory transactions.">Master</a> and pass it down to the next level <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html" title="Memory slave device.">Slave</a> or <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> device. It will apply its local offset address to the transaction as it is passed down to the next level.</p>
 <p>A <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> can be sub-classed in either Python or C++ is order to further manipulate the transaction data on the way down or convert the initial <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Transaction.html" title="Memory transaction container passed between master and slave.">Transaction</a> into multiple transactions to the next level. This can be useful to hide complex windows memory spaces or transactions that require multiplied steps be performed in hardware.</p>
-<p>If a non zero <code>min</code> and <code>max</code> transaction size are passed at creation this <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> will behave as if it is a new root <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html" title="Memory slave device.">Slave</a></code> memory device in the tree. This is useful in cases where this <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a></code> will master a paged address or other virtual address space.</p>
-<p>Access-size behavior is selected by the <code>min</code>/<code>max</code> constructor parameters:</p><ul>
-<li><code>min == 0</code> and <code>max == 0</code>: pass-through mode. Access-size identity/name queries are forwarded to the downstream interface.</li>
-<li><code>min != 0</code> and <code>max != 0</code>: virtual-root mode. This hub advertises its own Slave-like identity and access limits (<code>min</code>/<code>max</code>) to upstream masters.</li>
-<li>Mixed values (<code>min == 0, max != 0</code> or <code>min != 0, max == 0</code>): also pass-through mode (virtual-root mode is not enabled).</li>
-</ul>
-<p>In other words, this hub behaves as a virtual root only when both <code>min</code> and <code>max</code> are non-zero.</p>
+<p>When both <code>min</code> and <code>max</code> are non-zero, the hub acts as a virtual root. This is useful for a paged address map or another virtual address space.</p>
+<p>In virtual-root mode the hub reports its own identity and access limits to upstream masters. If either <code>min</code> or <code>max</code> is zero, the hub operates in pass-through mode. It forwards queries for the slave ID, name and minimum access size downstream. It reports an unlimited maximum (<code>0xFFFFFFFF</code>) because it can split transactions to fit the downstream limit.</p>
 <p>A pyrogue.Device instance is the most typical <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> used in Rogue. </p>
 
-<p class="definition">Definition at line <a class="el" href="Hub_8h_source.html#l00072">72</a> of file <a class="el" href="Hub_8h_source.html">Hub.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Hub_8h_source.html#l00066">66</a> of file <a class="el" href="Hub_8h_source.html">Hub.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2f87f8590c4ceaca92176e62cbca1b8e" name="a2f87f8590c4ceaca92176e62cbca1b8e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2f87f8590c4ceaca92176e62cbca1b8e">&#9670;&#160;</a></span>Hub()</h2>
@@ -329,7 +324,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Constructs a <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> with optional virtual-root access constraints. </p>
 <p>Create an block.</p>
 <p>This constructor is a low-level C++ allocation path. Prefer <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Master.html#a8169ea5ce97b7d52a9435b57a718d9e9" title="Creates a memory master instance.">create()</a></code> when shared ownership or Python exposure is required.</p>
-<p>Virtual-root mode is enabled only when both <code>min</code> and <code>max</code> are non-zero. When both are zero, the hub behaves as a pass-through for access-limit queries. Mixed values (only one non-zero) also behave as pass-through.</p>
+<p>When both <code>min</code> and <code>max</code> are non-zero, the hub acts as a virtual-root device and reports those limits. If either is zero, the hub forwards minimum-size queries downstream and reports an unlimited maximum (<code>0xFFFFFFFF</code>) because it can split oversized transactions.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">offset</td><td>The offset of this <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Hub.html" title="Memory interface Hub device.">Hub</a> device. </td></tr>
@@ -519,7 +514,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Services <code>getMinAccess</code> request from an attached master. </p>
 <p>Return min access size to requesting master.</p>
-<p>This hub forwards the request to the next-level device.</p>
+<p>In pass-through mode the hub forwards this request downstream. In virtual-root mode it returns the local minimum.</p>
 <p>Exposed as <code>_blkMinAccess()</code> to Python. </p><dl class="section return"><dt>Returns</dt><dd>Min transaction access size </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html#a434a903afc525c14d718a18c5c8f5c96">rogue::interfaces::memory::Slave</a>.</p>

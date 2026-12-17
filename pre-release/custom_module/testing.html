@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Testing The Custom Module &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
+  <title>Testing The Custom Module &mdash; Rogue v6.17.0-174-g6a128f0eb documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=d928f085"></script>
+      <script src="../_static/documentation_options.js?v=77dff50c"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -130,14 +130,23 @@
              
   <section id="testing-the-custom-module">
 <span id="custom-testing"></span><h1>Testing The Custom Module<a class="headerlink" href="#testing-the-custom-module" title="Link to this heading"></a></h1>
-<p>The following script tests the <code class="docutils literal notranslate"><span class="pre">MyModule</span></code> and <code class="docutils literal notranslate"><span class="pre">MyWrapper</span></code>
-implementations from the <a class="reference internal" href="makefile.html#custom-makefile"><span class="std std-ref">Building The Custom Module</span></a> and <a class="reference internal" href="wrapper.html#custom-wrapper"><span class="std std-ref">Wrapping Custom Module With PyRogue Device</span></a>
-steps (the fuller status-exposing classes introduced in <a class="reference internal" href="wrapper.html#custom-wrapper"><span class="std std-ref">Wrapping Custom Module With PyRogue Device</span></a>,
-built the same way as the <a class="reference internal" href="sourcefile.html#custom-sourcefile"><span class="std std-ref">Custom Module Source</span></a> example).</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Source for myTest.py</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue</span>
+<p>First follow <a class="reference internal" href="makefile.html#custom-makefile"><span class="std std-ref">Building The Custom Module</span></a> to put the compiled <code class="docutils literal notranslate"><span class="pre">MyModule</span></code> extension
+on <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>. From the repository root, switch to the directory containing
+<a class="reference internal" href="wrapper.html#custom-wrapper"><span class="std std-ref">MyWrapper.py</span></a> and the three scripts. Run all Python
+commands on this page from that directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>docs/src/custom_module/examples
+</pre></div>
+</div>
+<p>The first script sets the frame size to 200 bytes and sends two frames.
+The sender and receiver counters should agree.</p>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">TestRoot.__init__</span></code> only builds the tree. Entering the <code class="docutils literal notranslate"><span class="pre">with</span></code>
+block is what starts it: <code class="docutils literal notranslate"><span class="pre">Root.__enter__</span></code> calls <code class="docutils literal notranslate"><span class="pre">start()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Root.__exit__</span></code> calls <code class="docutils literal notranslate"><span class="pre">stop()</span></code>. Calling <code class="docutils literal notranslate"><span class="pre">start()</span></code> from <code class="docutils literal notranslate"><span class="pre">__init__</span></code> as
+well would make the <code class="docutils literal notranslate"><span class="pre">with</span></code> statement fail with
+<code class="docutils literal notranslate"><span class="pre">NodeError:</span> <span class="pre">Root</span> <span class="pre">is</span> <span class="pre">already</span> <span class="pre">started!</span></code> and leave the Root threads running.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">MyWrapper</span>
+
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TestRoot</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">Root</span><span class="p">):</span>
 
@@ -151,28 +160,28 @@ built the same way as the <a class="reference internal" href="sourcefile.html#cu
         <span class="c1"># Connect master to slave</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">testMaster</span> <span class="o">&gt;&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">testSlave</span>
 
-        <span class="c1"># Start the tree</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 
-<span class="k">with</span> <span class="n">TestRoot</span><span class="p">()</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 
-    <span class="c1"># Set frame size to 200</span>
-    <span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">FrameSize</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+    <span class="c1"># Entering the context manager starts the tree, leaving it stops the tree</span>
+    <span class="k">with</span> <span class="n">TestRoot</span><span class="p">()</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
 
-    <span class="c1"># Generate 2 Frames</span>
-    <span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">MyFrameGen</span><span class="p">()</span>
-    <span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">MyFrameGen</span><span class="p">()</span>
+        <span class="c1"># Set frame size to 200</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">FrameSize</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
 
-    <span class="c1"># Display status</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Sent </span><span class="si">{}</span><span class="s2"> bytes in </span><span class="si">{}</span><span class="s2"> frames"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">ByteCount</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span><span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">FrameCount</span><span class="o">.</span><span class="n">get</span><span class="p">()))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Got  </span><span class="si">{}</span><span class="s2"> bytes in </span><span class="si">{}</span><span class="s2"> frames"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">testSlave</span><span class="o">.</span><span class="n">ByteCount</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span><span class="n">r</span><span class="o">.</span><span class="n">testSlave</span><span class="o">.</span><span class="n">FrameCount</span><span class="o">.</span><span class="n">get</span><span class="p">()))</span>
+        <span class="c1"># Generate 2 Frames</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">MyFrameGen</span><span class="p">()</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">MyFrameGen</span><span class="p">()</span>
+
+        <span class="c1"># Display status</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Sent </span><span class="si">{}</span><span class="s2"> bytes in </span><span class="si">{}</span><span class="s2"> frames"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">ByteCount</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="n">r</span><span class="o">.</span><span class="n">testMaster</span><span class="o">.</span><span class="n">FrameCount</span><span class="o">.</span><span class="n">get</span><span class="p">()))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Got  </span><span class="si">{}</span><span class="s2"> bytes in </span><span class="si">{}</span><span class="s2"> frames"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">testSlave</span><span class="o">.</span><span class="n">ByteCount</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="n">r</span><span class="o">.</span><span class="n">testSlave</span><span class="o">.</span><span class="n">FrameCount</span><span class="o">.</span><span class="n">get</span><span class="p">()))</span>
 </pre></div>
 </div>
 <p>The output of this Python script should look similar to the following, with a
 different Rogue version string:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ python myTest.py
-Rogue/pyrogue version v3.2.1. https://github.com/slaclab/rogue
-Loaded my module
+Rogue/pyrogue version v6.17.0. https://github.com/slaclab/rogue
 Sent 400 bytes in 2 frames
 Got  400 bytes in 2 frames
 </pre></div>
@@ -180,13 +189,16 @@ Got  400 bytes in 2 frames
 <section id="testing-with-epics">
 <h2>Testing With EPICS<a class="headerlink" href="#testing-with-epics" title="Link to this heading"></a></h2>
 <p>The following script is similar to the one above but exposes the Variables
-through EPICS so external clients can drive them.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Source for myEpicsTest.py</span>
+through EPICS so external clients can drive them. The
+<a class="reference internal" href="../api/python/pyrogue/protocols/epicsv4/epicspvserver.html#pyrogue.protocols.epicsV4.EpicsPvServer" title="pyrogue.protocols.epicsV4.EpicsPvServer"><code class="xref py py-class docutils literal notranslate"><span class="pre">EpicsPvServer</span></code></a> is registered with
+<code class="docutils literal notranslate"><span class="pre">addProtocol</span></code> inside <code class="docutils literal notranslate"><span class="pre">__init__</span></code> and is started and stopped together with
+the tree.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">MyWrapper</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue.protocols.epicsV4</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">MyWrapper</span>
+
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TestRoot</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">Root</span><span class="p">):</span>
 
@@ -200,58 +212,71 @@ through EPICS so external clients can drive them.</p>
         <span class="c1"># Connect master to slave</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">testMaster</span> <span class="o">&gt;&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">testSlave</span>
 
-        <span class="c1"># Start the tree</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-
-        <span class="c1"># Add Epics</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">epics</span> <span class="o">=</span> <span class="n">pyrogue</span><span class="o">.</span><span class="n">protocols</span><span class="o">.</span><span class="n">epicsV4</span><span class="o">.</span><span class="n">EpicsPvServer</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s1">'myTest'</span><span class="p">,</span><span class="n">root</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+        <span class="c1"># Add Epics. The server is started by Root.start() along with the tree.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">epics</span> <span class="o">=</span> <span class="n">pyrogue</span><span class="o">.</span><span class="n">protocols</span><span class="o">.</span><span class="n">epicsV4</span><span class="o">.</span><span class="n">EpicsPvServer</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s1">'myTest'</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">addProtocol</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epics</span><span class="p">)</span>
 
-<span class="k">with</span> <span class="n">TestRoot</span><span class="p">()</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
-   <span class="n">r</span><span class="o">.</span><span class="n">epics</span><span class="o">.</span><span class="n">dump</span><span class="p">()</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Running"</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"Exiting"</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+
+    <span class="k">with</span> <span class="n">TestRoot</span><span class="p">()</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">epics</span><span class="o">.</span><span class="n">dump</span><span class="p">()</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Running"</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Exiting"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Start the script above and generate frames using EPICS commands. You can also
 monitor the counters. A simple example is shown below.</p>
-<p>In the first terminal:</p>
+<p>In the first terminal, <code class="docutils literal notranslate"><span class="pre">dump()</span></code> prints every served PV followed by the tree
+path it maps to. The <code class="docutils literal notranslate"><span class="pre">Root</span></code> itself contributes a number of built-in PVs
+(<code class="docutils literal notranslate"><span class="pre">SaveConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">LoadConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">PollEn</span></code>, the <code class="docutils literal notranslate"><span class="pre">LoadConfigProcess</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SaveConfigProcess</span></code> devices, and so on); only the start of that list is
+shown here.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ python myEpicsTest.py
-Rogue/pyrogue version v3.3.1-4-gd384a633. https://github.com/slaclab/rogue
-Loaded my module
+Rogue/pyrogue version v6.17.0. https://github.com/slaclab/rogue
 myTest:MyRoot:enable -&gt; MyRoot.enable
+myTest:MyRoot:ReadDevice -&gt; MyRoot.ReadDevice
+myTest:MyRoot:WriteDevice -&gt; MyRoot.WriteDevice
+myTest:MyRoot:RogueVersion -&gt; MyRoot.RogueVersion
+myTest:MyRoot:RogueDirectory -&gt; MyRoot.RogueDirectory
 myTest:MyRoot:SystemLog -&gt; MyRoot.SystemLog
+myTest:MyRoot:SystemLogLast -&gt; MyRoot.SystemLogLast
 myTest:MyRoot:ForceWrite -&gt; MyRoot.ForceWrite
+myTest:MyRoot:InitAfterConfig -&gt; MyRoot.InitAfterConfig
 myTest:MyRoot:Time -&gt; MyRoot.Time
+myTest:MyRoot:LocalTime -&gt; MyRoot.LocalTime
+myTest:MyRoot:PollEn -&gt; MyRoot.PollEn
 myTest:MyRoot:WriteAll -&gt; MyRoot.WriteAll
 myTest:MyRoot:ReadAll -&gt; MyRoot.ReadAll
-myTest:MyRoot:WriteState -&gt; MyRoot.WriteState
-myTest:MyRoot:WriteConfig -&gt; MyRoot.WriteConfig
-myTest:MyRoot:ReadConfig -&gt; MyRoot.ReadConfig
-myTest:MyRoot:SoftReset -&gt; MyRoot.SoftReset
-myTest:MyRoot:HardReset -&gt; MyRoot.HardReset
-myTest:MyRoot:CountReset -&gt; MyRoot.CountReset
-myTest:MyRoot:ClearLog -&gt; MyRoot.ClearLog
+myTest:MyRoot:SaveState -&gt; MyRoot.SaveState
+myTest:MyRoot:SaveConfig -&gt; MyRoot.SaveConfig
+myTest:MyRoot:LoadConfig -&gt; MyRoot.LoadConfig
+...
 myTest:MyRoot:testMaster:enable -&gt; MyRoot.testMaster.enable
+myTest:MyRoot:testMaster:ReadDevice -&gt; MyRoot.testMaster.ReadDevice
+myTest:MyRoot:testMaster:WriteDevice -&gt; MyRoot.testMaster.WriteDevice
 myTest:MyRoot:testMaster:FrameCount -&gt; MyRoot.testMaster.FrameCount
 myTest:MyRoot:testMaster:ByteCount -&gt; MyRoot.testMaster.ByteCount
 myTest:MyRoot:testMaster:FrameSize -&gt; MyRoot.testMaster.FrameSize
 myTest:MyRoot:testMaster:MyFrameGen -&gt; MyRoot.testMaster.MyFrameGen
 myTest:MyRoot:testSlave:enable -&gt; MyRoot.testSlave.enable
+myTest:MyRoot:testSlave:ReadDevice -&gt; MyRoot.testSlave.ReadDevice
+myTest:MyRoot:testSlave:WriteDevice -&gt; MyRoot.testSlave.WriteDevice
 myTest:MyRoot:testSlave:FrameCount -&gt; MyRoot.testSlave.FrameCount
 myTest:MyRoot:testSlave:ByteCount -&gt; MyRoot.testSlave.ByteCount
 Running
 </pre></div>
 </div>
-<p>In the second terminal, generate two frames from EPICS. Commands in Rogue are
-exposed as Variables, and a <code class="docutils literal notranslate"><span class="pre">pvput</span></code> initiates Command execution. Since
-<code class="docutils literal notranslate"><span class="pre">MyFrameGen</span></code> does not take an argument, pass a value of <code class="docutils literal notranslate"><span class="pre">0</span></code> to keep EPICS
-happy.</p>
+<p>In the second terminal, generate two frames from EPICS. Variables are read and
+written with <code class="docutils literal notranslate"><span class="pre">pvget</span></code> and <code class="docutils literal notranslate"><span class="pre">pvput</span></code>. Commands are served as PVA RPC endpoints,
+so <code class="docutils literal notranslate"><span class="pre">MyFrameGen</span></code> is executed with <code class="docutils literal notranslate"><span class="pre">pvcall</span></code> rather than <code class="docutils literal notranslate"><span class="pre">pvput</span></code> (see
+<a class="reference internal" href="../built_in_modules/protocols/epicsV4/index.html"><span class="doc">EPICS V4 Access</span></a>). <code class="docutils literal notranslate"><span class="pre">MyFrameGen</span></code> takes no
+argument, so <code class="docutils literal notranslate"><span class="pre">pvcall</span></code> is given the PV name alone.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pvget myTest:MyRoot:testMaster:FrameCount
 myTest:MyRoot:testMaster:FrameCount 0
 
@@ -262,15 +287,11 @@ $ pvput myTest:MyRoot:testMaster:FrameSize 210
 Old : myTest:MyRoot:testMaster:FrameSize 0
 New : myTest:MyRoot:testMaster:FrameSize 210
 
-$ pvput myTest:MyRoot:testMaster:MyFrameGen 0
-Old : myTest:MyRoot:testMaster:MyFrameGen 0
-New : myTest:MyRoot:testMaster:MyFrameGen 0
+$ pvcall myTest:MyRoot:testMaster:MyFrameGen
 
-$ pvput myTest:MyRoot:testMaster:MyFrameGen 0
-Old : myTest:MyRoot:testMaster:MyFrameGen 0
-New : myTest:MyRoot:testMaster:MyFrameGen 0
+$ pvcall myTest:MyRoot:testMaster:MyFrameGen
 
-$ caget myTest:MyRoot:testMaster:FrameCount
+$ pvget myTest:MyRoot:testMaster:FrameCount
 myTest:MyRoot:testMaster:FrameCount 2
 
 $ pvget myTest:MyRoot:testMaster:ByteCount
@@ -292,14 +313,17 @@ parallel.</p>
 <p>In this test, the GUI is started in the main script alongside the core Rogue
 application. It is also possible to start one or more remote GUIs, but that
 workflow is described elsewhere.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Source for myEpicsGuiTest.py</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">MyWrapper</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue.protocols.epicsv4</span>
+<p><a class="reference internal" href="../api/python/pyrogue/pydm_runpydm.html#pyrogue.pydm.runPyDM" title="pyrogue.pydm.runPyDM"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyrogue.pydm.runPyDM()</span></code></a> connects to the tree through a
+<a class="reference internal" href="../api/python/pyrogue/interfaces/zmqserver.html#pyrogue.interfaces.ZmqServer" title="pyrogue.interfaces.ZmqServer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ZmqServer</span></code></a> rather than attaching to the
+<code class="docutils literal notranslate"><span class="pre">Root</span></code> object directly, so the script adds one to the tree and passes its
+<code class="docutils literal notranslate"><span class="pre">address</span></code> as <code class="docutils literal notranslate"><span class="pre">serverList</span></code>. See <a class="reference internal" href="../pydm/starting_gui.html"><span class="doc">Starting The Rogue PyDM GUI</span></a> for the other
+<code class="docutils literal notranslate"><span class="pre">runPyDM</span></code> options.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue.interfaces</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue.protocols.epicsV4</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue.pydm</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">MyWrapper</span>
+
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TestRoot</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">Root</span><span class="p">):</span>
 
@@ -313,16 +337,20 @@ workflow is described elsewhere.</p>
         <span class="c1"># Connect master to slave</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">testMaster</span> <span class="o">&gt;&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">testSlave</span>
 
-        <span class="c1"># Start the tree</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-
-        <span class="c1"># Add Epics</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">epics</span> <span class="o">=</span> <span class="n">pyrogue</span><span class="o">.</span><span class="n">protocols</span><span class="o">.</span><span class="n">epicsV4</span><span class="o">.</span><span class="n">EpicsPvServer</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s1">'myTest'</span><span class="p">,</span><span class="n">root</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+        <span class="c1"># Add Epics. The server is started by Root.start() along with the tree.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">epics</span> <span class="o">=</span> <span class="n">pyrogue</span><span class="o">.</span><span class="n">protocols</span><span class="o">.</span><span class="n">epicsV4</span><span class="o">.</span><span class="n">EpicsPvServer</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s1">'myTest'</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">addProtocol</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epics</span><span class="p">)</span>
 
-<span class="k">with</span> <span class="n">TestRoot</span><span class="p">()</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Running"</span><span class="p">)</span>
-    <span class="n">pyrogue</span><span class="o">.</span><span class="n">pydm</span><span class="o">.</span><span class="n">runPyDM</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">r</span><span class="p">,</span><span class="n">title</span><span class="o">=</span><span class="s1">'MyGui'</span><span class="p">)</span>
+        <span class="c1"># port=0 lets Rogue choose an available port block for the GUI.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">zmqServer</span> <span class="o">=</span> <span class="n">pyrogue</span><span class="o">.</span><span class="n">interfaces</span><span class="o">.</span><span class="n">ZmqServer</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">addr</span><span class="o">=</span><span class="s1">'127.0.0.1'</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addInterface</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">zmqServer</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+
+    <span class="k">with</span> <span class="n">TestRoot</span><span class="p">()</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Running"</span><span class="p">)</span>
+        <span class="n">pyrogue</span><span class="o">.</span><span class="n">pydm</span><span class="o">.</span><span class="n">runPyDM</span><span class="p">(</span><span class="n">serverList</span><span class="o">=</span><span class="n">r</span><span class="o">.</span><span class="n">zmqServer</span><span class="o">.</span><span class="n">address</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'MyGui'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>You can then start the server:</p>
