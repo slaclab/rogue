@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:03:25Z",
+  "generated_at": "2026-12-17T14:41:23Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -307,6 +307,45 @@
       }
     },
     {
+      "ref_name": "docs/boostpython-ctor-lookup-1545",
+      "ref_slug": "docs_boostpython-ctor-lookup-1545",
+      "latest_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/latest.json",
+      "history": [
+        {
+          "ref_name": "docs/boostpython-ctor-lookup-1545",
+          "sha": "f3886343420990a8dc2e1a095a11565f9c9d9087",
+          "short_sha": "f388634",
+          "published_at": "2026-12-17T14:41:23Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/50077246434",
+          "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/history/f3886343420990a8dc2e1a095a11565f9c9d9087.json"
+        },
+        {
+          "ref_name": "docs/boostpython-ctor-lookup-1545",
+          "sha": "5c561ad10b9e8c632575f65e84e134b59eb0fd1a",
+          "short_sha": "5c561ad",
+          "published_at": "2026-12-17T08:04:26Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/50005411705",
+          "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/history/5c561ad10b9e8c632575f65e84e134b59eb0fd1a.json"
+        },
+        {
+          "ref_name": "docs/boostpython-ctor-lookup-1545",
+          "sha": "f3e87eeb5adb918f12d111af63840d2f78d66c7c",
+          "short_sha": "f3e87ee",
+          "published_at": "2026-11-29T06:40:15Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/46233976512",
+          "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/history/f3e87eeb5adb918f12d111af63840d2f78d66c7c.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "docs/boostpython-ctor-lookup-1545",
+        "sha": "f3886343420990a8dc2e1a095a11565f9c9d9087",
+        "short_sha": "f388634",
+        "published_at": "2026-12-17T14:41:23Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/50077246434",
+        "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/latest.json"
+      }
+    },
+    {
       "ref_name": "rssi-null-window-credit",
       "ref_slug": "rssi-null-window-credit",
       "latest_url": "/rogue/perf/branches/rssi-null-window-credit/latest.json",
@@ -401,107 +440,6 @@
       }
     },
     {
-      "ref_name": "fix-docs-py-wrapper-doxygen",
-      "ref_slug": "fix-docs-py-wrapper-doxygen",
-      "latest_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-docs-py-wrapper-doxygen",
-          "sha": "c40dbc9fe805e0feb37a7768591d8d71fc6ce06e",
-          "short_sha": "c40dbc9",
-          "published_at": "2026-12-17T08:18:24Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/50007615350",
-          "summary_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/history/c40dbc9fe805e0feb37a7768591d8d71fc6ce06e.json"
-        },
-        {
-          "ref_name": "fix-docs-py-wrapper-doxygen",
-          "sha": "1d73a17289d3a15cdc70ca4fae0d6f36973755e7",
-          "short_sha": "1d73a17",
-          "published_at": "2026-11-30T01:23:26Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46333765732",
-          "summary_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/history/1d73a17289d3a15cdc70ca4fae0d6f36973755e7.json"
-        },
-        {
-          "ref_name": "fix-docs-py-wrapper-doxygen",
-          "sha": "e86a2af3106858605543fa76d73ef95e36ad8233",
-          "short_sha": "e86a2af",
-          "published_at": "2026-11-29T06:36:25Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46233589511",
-          "summary_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/history/e86a2af3106858605543fa76d73ef95e36ad8233.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-docs-py-wrapper-doxygen",
-        "sha": "c40dbc9fe805e0feb37a7768591d8d71fc6ce06e",
-        "short_sha": "c40dbc9",
-        "published_at": "2026-12-17T08:18:24Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/50007615350",
-        "summary_url": "/rogue/perf/branches/fix-docs-py-wrapper-doxygen/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs/boostpython-ctor-lookup-1545",
-      "ref_slug": "docs_boostpython-ctor-lookup-1545",
-      "latest_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/boostpython-ctor-lookup-1545",
-          "sha": "5c561ad10b9e8c632575f65e84e134b59eb0fd1a",
-          "short_sha": "5c561ad",
-          "published_at": "2026-12-17T08:04:26Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/50005411705",
-          "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/history/5c561ad10b9e8c632575f65e84e134b59eb0fd1a.json"
-        },
-        {
-          "ref_name": "docs/boostpython-ctor-lookup-1545",
-          "sha": "f3e87eeb5adb918f12d111af63840d2f78d66c7c",
-          "short_sha": "f3e87ee",
-          "published_at": "2026-11-29T06:40:15Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46233976512",
-          "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/history/f3e87eeb5adb918f12d111af63840d2f78d66c7c.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/boostpython-ctor-lookup-1545",
-        "sha": "5c561ad10b9e8c632575f65e84e134b59eb0fd1a",
-        "short_sha": "5c561ad",
-        "published_at": "2026-12-17T08:04:26Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/50005411705",
-        "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs/boostpython-arg-docstring-1543",
-      "ref_slug": "docs_boostpython-arg-docstring-1543",
-      "latest_url": "/rogue/perf/branches/docs_boostpython-arg-docstring-1543/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/boostpython-arg-docstring-1543",
-          "sha": "f2d6a148497ef9ec8d8f50bafb7d11fd2f27399d",
-          "short_sha": "f2d6a14",
-          "published_at": "2026-12-17T07:45:38Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/50002536939",
-          "summary_url": "/rogue/perf/branches/docs_boostpython-arg-docstring-1543/history/f2d6a148497ef9ec8d8f50bafb7d11fd2f27399d.json"
-        },
-        {
-          "ref_name": "docs/boostpython-arg-docstring-1543",
-          "sha": "627dabd5572ec8995b363c4aaabd86cbc7e167a7",
-          "short_sha": "627dabd",
-          "published_at": "2026-11-29T06:49:46Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46234632791",
-          "summary_url": "/rogue/perf/branches/docs_boostpython-arg-docstring-1543/history/627dabd5572ec8995b363c4aaabd86cbc7e167a7.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/boostpython-arg-docstring-1543",
-        "sha": "f2d6a148497ef9ec8d8f50bafb7d11fd2f27399d",
-        "short_sha": "f2d6a14",
-        "published_at": "2026-12-17T07:45:38Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/50002536939",
-        "summary_url": "/rogue/perf/branches/docs_boostpython-arg-docstring-1543/latest.json"
-      }
-    },
-    {
       "ref_name": "poll-with-read-blocks",
       "ref_slug": "poll-with-read-blocks",
       "latest_url": "/rogue/perf/branches/poll-with-read-blocks/latest.json",
@@ -538,45 +476,6 @@
         "published_at": "2026-12-17T07:28:14Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/49999557218",
         "summary_url": "/rogue/perf/branches/poll-with-read-blocks/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-custom-module-testing-scripts",
-      "ref_slug": "docs-custom-module-testing-scripts",
-      "latest_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-custom-module-testing-scripts",
-          "sha": "8c7f2ada31df9533b5534af1bcf47e6d2a03a09f",
-          "short_sha": "8c7f2ad",
-          "published_at": "2026-12-17T07:24:30Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/49999412834",
-          "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/history/8c7f2ada31df9533b5534af1bcf47e6d2a03a09f.json"
-        },
-        {
-          "ref_name": "docs-custom-module-testing-scripts",
-          "sha": "a947d440fa83a8b92ed7ab893f26b3b038b9e953",
-          "short_sha": "a947d44",
-          "published_at": "2026-12-16T21:38:12Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/49909492367",
-          "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/history/a947d440fa83a8b92ed7ab893f26b3b038b9e953.json"
-        },
-        {
-          "ref_name": "docs-custom-module-testing-scripts",
-          "sha": "34836eec32a90b867d8a81718fc0df0ea7717457",
-          "short_sha": "34836ee",
-          "published_at": "2026-11-29T05:14:18Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46227659737",
-          "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/history/34836eec32a90b867d8a81718fc0df0ea7717457.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-custom-module-testing-scripts",
-        "sha": "8c7f2ada31df9533b5534af1bcf47e6d2a03a09f",
-        "short_sha": "8c7f2ad",
-        "published_at": "2026-12-17T07:24:30Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49999412834",
-        "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json"
       }
     },
     {
@@ -631,52 +530,6 @@
         "published_at": "2026-12-15T17:21:24Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/49599323878",
         "summary_url": "/rogue/perf/branches/fix-local-command-default/latest.json"
-      }
-    },
-    {
-      "ref_name": "fix-pydm-default-server-port",
-      "ref_slug": "fix-pydm-default-server-port",
-      "latest_url": "/rogue/perf/branches/fix-pydm-default-server-port/latest.json",
-      "history": [
-        {
-          "ref_name": "fix-pydm-default-server-port",
-          "sha": "ebcac69f859b1d4caada9bed1a3b4b0edb347690",
-          "short_sha": "ebcac69",
-          "published_at": "2026-12-02T03:20:25Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46800762679",
-          "summary_url": "/rogue/perf/branches/fix-pydm-default-server-port/history/ebcac69f859b1d4caada9bed1a3b4b0edb347690.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "fix-pydm-default-server-port",
-        "sha": "ebcac69f859b1d4caada9bed1a3b4b0edb347690",
-        "short_sha": "ebcac69",
-        "published_at": "2026-12-02T03:20:25Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46800762679",
-        "summary_url": "/rogue/perf/branches/fix-pydm-default-server-port/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs-cpp-api-class-name-prefix",
-      "ref_slug": "docs-cpp-api-class-name-prefix",
-      "latest_url": "/rogue/perf/branches/docs-cpp-api-class-name-prefix/latest.json",
-      "history": [
-        {
-          "ref_name": "docs-cpp-api-class-name-prefix",
-          "sha": "b8dc806545601762ca7bc51a33bd16b4b1ddcb8e",
-          "short_sha": "b8dc806",
-          "published_at": "2026-11-29T06:17:07Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46232135972",
-          "summary_url": "/rogue/perf/branches/docs-cpp-api-class-name-prefix/history/b8dc806545601762ca7bc51a33bd16b4b1ddcb8e.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs-cpp-api-class-name-prefix",
-        "sha": "b8dc806545601762ca7bc51a33bd16b4b1ddcb8e",
-        "short_sha": "b8dc806",
-        "published_at": "2026-11-29T06:17:07Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/46232135972",
-        "summary_url": "/rogue/perf/branches/docs-cpp-api-class-name-prefix/latest.json"
       }
     },
     {
