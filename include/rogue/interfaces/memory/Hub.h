@@ -245,9 +245,8 @@ class HubWrap : public rogue::interfaces::memory::Hub, public boost::python::wra
      * @brief Constructs a Hub with optional virtual-root access constraints.
      *
      * @details
-     * This is the constructor behind the Python `rogue.interfaces.memory.Hub`
-     * class. It behaves like the `Hub` constructor and additionally lets Python
-     * subclasses override `doTransaction()`.
+     * Python subclasses of `rogue.interfaces.memory.Hub` can override
+     * `_doTransaction()` to handle memory transactions.
      *
      * Virtual-root mode is enabled only when both `min` and `max` are non-zero.
      * When both are zero, the hub behaves as a pass-through for access-limit queries.

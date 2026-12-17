@@ -319,13 +319,10 @@ class SlaveWrap : public rogue::interfaces::memory::Slave,
      * @brief Constructs a memory slave.
      *
      * @details
-     * This is the constructor behind the Python `rogue.interfaces.memory.Slave`
-     * class. It behaves like the `Slave` constructor and additionally lets Python
-     * subclasses override `doMinAccess()`, `doMaxAccess()`, `doAddress()` and
-     * `doTransaction()`.
+     * Python subclasses of `rogue.interfaces.memory.Slave` can override
+     * `_doMinAccess()`, `_doMaxAccess()`, `_doAddress()` and `_doTransaction()`.
      *
-     * `min` and `max` are stored as the local access-size contract and returned by
-     * default `doMinAccess()`/`doMaxAccess()` implementations.
+     * By default, `_doMinAccess()` returns `min` and `_doMaxAccess()` returns `max`.
      *
      * @param min Minimum transaction size this slave can accept, in bytes.
      * @param max Maximum transaction size this slave can accept, in bytes.
