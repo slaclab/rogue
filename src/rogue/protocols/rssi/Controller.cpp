@@ -89,6 +89,7 @@ rpr::Controller::Controller(uint32_t segSize, rpr::TransportPtr tran, rpr::Appli
     remBusy_   = false;
 
     lastSeqRx_ = 0;
+    haveSeqRx_ = false;
     ackSeqRx_  = 0;
 
     state_ = StClosed;
@@ -100,6 +101,10 @@ rpr::Controller::Controller(uint32_t segSize, rpr::TransportPtr tran, rpr::Appli
     lastAckTx_   = 0;
     locSequence_ = 100;
     gettimeofday(&txTime_, NULL);
+    rxTime_ = txTime_;
+    duplicateAckPending_ = false;
+    duplicateAck_ = 0;
+    advertisedBusy_ = false;
 
     locMaxBuffers_ = 32;  // MAX_NUM_OUTS_SEG_G in FW
     locMaxSegment_ = segSize;
@@ -121,11 +126,8 @@ rpr::Controller::Controller(uint32_t segSize, rpr::TransportPtr tran, rpr::Appli
     remConnId_ = 0;
 
     convTime(tryPeriodD1_, locTryPeriod_);
-    convTime(tryPeriodD4_, locTryPeriod_ / 4);
-    convTime(retranToutD1_, curRetranTout_);
-    convTime(nullToutD3_, curNullTout_ / 3);
-    convTime(cumAckToutD1_, curCumAckTout_);
-    convTime(cumAckToutD2_, curCumAckTout_ / 2);
+    convTime(tryPeriodD4_, locTryPeriod_, 4);
+    setRecoveryTimeouts();
 
     memset(&zeroTme_, 0, sizeof(struct timeval));
 
@@ -239,44 +241,61 @@ void rpr::Controller::transportRx(ris::FramePtr frame) {
                 head->sequence,
                 nextSeqRx_);
 
-    // Ack set
-    if (head->ack && (head->acknowledge != lastAckRx_)) {
-        // Moved out under txMtx_, released after the lock drops. See releaseHeaders().
-        std::vector<rpr::HeaderPtr> acked;
+    // Complete established admission before reverse ACK, BUSY or liveness
+    // side effects. Preserve the existing OOO window; do not broaden admission
+    // to arbitrary old sequences. Pure ACK SEQ is not a freshness indicator.
+    const bool established = state_ == StOpen && !head->syn && !head->rst;
+    const bool sequenced = head->nul || frame->getPayload() > rpr::Header::HeaderSize;
+    bool duplicate = false;
+    if (established) {
+        duplicate = sequenced && haveSeqRx_.load() && head->sequence == lastSeqRx_;
+        uint8_t ahead = static_cast<uint8_t>(head->sequence - nextSeqRx_);
+        if (!head->ack || frame->getPayload() > curMaxSegment_ ||
+            (sequenced && !duplicate && ahead > curMaxBuffers_)) {
+            dropCount_++;
+            return;
+        }
+    }
 
-        {
-            std::unique_lock<std::mutex> lock(txMtx_);
-
-            // Sequences in (lastAckRx_, locSequence_) have been sent and not yet
-            // acknowledged. Only an acknowledgement inside that window is valid,
-            // computed modulo 256. A stale, reordered or corrupted ack outside it
-            // would otherwise walk txList_ past the outstanding frames, dropping
-            // them from retransmission without ever being acknowledged.
+    // Move acknowledged headers out while locked, then release after unlocking.
+    std::vector<rpr::HeaderPtr> acked;
+    {
+        std::unique_lock<std::mutex> lock(txMtx_);
+        if (head->ack && head->acknowledge != lastAckRx_) {
             uint8_t pending = static_cast<uint8_t>(locSequence_ - lastAckRx_ - 1);
-            uint8_t delta   = static_cast<uint8_t>(head->acknowledge - lastAckRx_);
-
-            if (delta <= pending) {
+            uint8_t delta = static_cast<uint8_t>(head->acknowledge - lastAckRx_);
+            if (delta > pending) {
+                // Reject the entire established segment, not just its ACK.
+                if (established) {
+                    dropCount_++;
+                    return;
+                }
+            } else {
                 do {
                     acked.push_back(std::move(txList_[++lastAckRx_]));
                     if (txListCount_ != 0) txListCount_--;
                 } while (lastAckRx_ != head->acknowledge);
-            } else {
-                log_->warning("Ignoring out of window ack=%" PRIu8 " lastAckRx=%" PRIu8 " locSeq=%" PRIu8 " server=%d",
-                              head->acknowledge,
-                              lastAckRx_,
-                              locSequence_,
-                              server_);
             }
         }
 
-        releaseHeaders(acked);
+        if (established) {
+            if (!remBusy_ && head->busy) remBusyCnt_++;
+            if (remBusy_ && !head->busy) {
+                // Grant survivors a fresh R only on an accepted BUSY release.
+                // rstTime does not replenish their additional-retry budgets.
+                for (auto& retained : txList_) if (retained) retained->rstTime();
+            }
+            remBusy_ = head->busy;
+            gettimeofday(&rxTime_, NULL);
+            if (duplicate && head->sequence == ackSeqRx_.load()) {
+                duplicateAckPending_ = true;
+                duplicateAck_ = head->sequence;
+            }
+        }
     }
-
-    // Check for busy state transition
-    if (!remBusy_ && head->busy) remBusyCnt_++;
-
-    // Update busy bit
-    remBusy_ = head->busy;
+    releaseHeaders(acked);
+    if (established) stCond_.notify_all();
+    if (duplicate) return;
 
     // Reset
     if (head->rst) {
@@ -288,6 +307,7 @@ void rpr::Controller::transportRx(ris::FramePtr frame) {
         // or we are waiting for ack replay
     } else if (head->syn) {
         if (state_ == StOpen || state_ == StWaitSyn) {
+            haveSeqRx_ = false;
             lastSeqRx_ = head->sequence;
             nextSeqRx_ = lastSeqRx_ + 1;
             stQueue_.push(head);
@@ -299,6 +319,7 @@ void rpr::Controller::transportRx(ris::FramePtr frame) {
             // log_->warning("Data or NULL in the correct sequence go to application: nextSeqRx_=0x%" PRIx8,
             // nextSeqRx_);
 
+            haveSeqRx_ = true;
             lastSeqRx_ = nextSeqRx_;
             nextSeqRx_ = nextSeqRx_ + 1;
             appQueue_.push(head);
@@ -505,7 +526,7 @@ void rpr::Controller::setLocTryPeriod(uint32_t val) {
                                           val);
     locTryPeriod_ = val;
     convTime(tryPeriodD1_, locTryPeriod_);
-    convTime(tryPeriodD4_, locTryPeriod_ / 4);
+    convTime(tryPeriodD4_, locTryPeriod_, 4);
 }
 
 uint32_t rpr::Controller::getLocTryPeriod() {
@@ -669,10 +690,11 @@ bool rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txRe
     // queued behind one send use the same free slot.
     if (mode == TxMode::Data && (state_ != StOpen || txListCount_ >= curMaxBuffers_)) return false;
 
-    // NULL shares DATA's sequence credit. Recheck after acquiring both locks:
-    // a producer may have filled the final slot while the timer allocated its
-    // frame. Keep the peer alive with ACK-only without consuming another slot.
-    if (seqUpdate && head->nul && !txReset && txListCount_ >= curMaxBuffers_) {
+    // A client NULL probes an empty, clear connection. Recheck under both
+    // locks: DATA or peer BUSY may have arrived while the timer allocated its
+    // frame. ACK-only status preserves sequence credit in every other case.
+    if (seqUpdate && head->nul && !txReset &&
+        (server_ || remBusy_ || txListCount_ != 0 || txListCount_ >= curMaxBuffers_)) {
         head->nul = false;
         seqUpdate = false;
     }
@@ -694,14 +716,7 @@ bool rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txRe
         txListCount_ = 0;
     }
 
-    if (getLocBusy()) {
-        head->acknowledge = lastAckTx_;
-        head->busy        = true;
-    } else {
-        head->acknowledge = ackSeqRx_;
-        lastAckTx_        = ackSeqRx_;
-        head->busy        = false;
-    }
+    stampStatus(head);
 
     // Track last tx time
     gettimeofday(&txTime_, NULL);
@@ -751,8 +766,8 @@ int8_t rpr::Controller::retranDue(const rpr::HeaderPtr& head) {
     // retransmit timer has not expired
     if (!timePassed(head->getTime(), retranToutD1_)) return 0;
 
-    // max retransmission count has been reached
-    if (head->count() >= curMaxRetran_) return -1;
+    // update() counts the original send; the negotiated limit is additional retries.
+    if (head->count() > curMaxRetran_) return -1;
 
     return 1;
 }
@@ -781,20 +796,16 @@ int8_t rpr::Controller::retransmit(uint8_t id) {
 
     // Re-evaluate now that both locks are held. The slot may have been acked
     // or reset, or the peer may have gone busy, since the check above.
-    rpr::HeaderPtr head = txList_[id];
-    due                 = retranDue(head);
+    // Keep the temporary reference in the same GIL-aware release container
+    // used for ACK retirement. A callback may ACK and remove txList_[id].
+    std::vector<rpr::HeaderPtr> held{txList_[id]};
+    rpr::HeaderPtr& head = held.front();
+    due = retranDue(head);
     if (due != 1) return due;
 
     retranCount_++;
 
-    if (getLocBusy()) {
-        head->acknowledge = lastAckTx_;
-        head->busy        = true;
-    } else {
-        head->acknowledge = ackSeqRx_;
-        lastAckTx_        = ackSeqRx_;
-        head->busy        = false;
-    }
+    stampStatus(head);
 
     // Track last tx time
     gettimeofday(&txTime_, NULL);
@@ -817,23 +828,60 @@ int8_t rpr::Controller::retransmit(uint8_t id) {
     ris::FrameLockPtr flock = head->getFrame()->lock();
     head->update();
     flock->unlock();
+    // Drop FrameLock's own frame reference while held still owns the header.
+    flock.reset();
     lock.unlock();
 
-    // Send under txSendMtx_ only, for the same reasons as transportTx().
-    tran_->sendFrame(head->getFrame());
+    // A synchronous ACK may leave held as the final Python-owned reference.
+    // Release outside both TX locks on success and on transport exceptions.
+    try {
+        tran_->sendFrame(head->getFrame());
+    } catch (...) {
+        sendLock.unlock();
+        releaseHeaders(held);
+        throw;
+    }
+    sendLock.unlock();
+    releaseHeaders(held);
     return 1;
 }
 
-//! Convert rssi time to microseconds
-void rpr::Controller::convTime(struct timeval& tme, uint32_t rssiTime) {
-    float units = std::pow(10, -TimeoutUnit);
-    float value = units * static_cast<float>(rssiTime);
+// Stamp a status snapshot under txMtx_. A later RX request survives while
+// sendFrame holds only txSendMtx_; send completion never clears new requests.
+void rpr::Controller::stampStatus(const rpr::HeaderPtr& head) {
+    head->busy = getLocBusy();
+    if (head->busy) {
+        head->acknowledge = lastAckTx_;
+    } else {
+        head->acknowledge = ackSeqRx_.load();
+        lastAckTx_ = head->acknowledge;
+    }
+    advertisedBusy_ = head->busy;
+    if (head->ack && duplicateAckPending_ &&
+        static_cast<uint8_t>(head->acknowledge - duplicateAck_) <= curMaxBuffers_) {
+        duplicateAckPending_ = false;
+    }
+}
 
-    uint32_t usec = static_cast<uint32_t>(value / 1e-6);
+//! Convert the complete wire interval to microseconds before subdivision.
+void rpr::Controller::convTime(struct timeval& tme, uint32_t rssiTime, uint32_t divisor) {
+    static_assert(TimeoutUnit == 3, "RSSI timer conversion requires the millisecond profile");
+    // Clamp enabled sub-tick intervals to 1 us.
+    uint64_t usec = rogue::timerMicroseconds(rssiTime, divisor);
+    tme.tv_sec = usec / 1000000;
+    tme.tv_usec = usec % 1000000;
+}
 
-    div_t divResult = div(usec, 1000000);
-    tme.tv_sec      = divResult.quot;
-    tme.tv_usec     = divResult.rem;
+void rpr::Controller::setRecoveryTimeouts() {
+    convTime(retranToutD1_, curRetranTout_);
+    convTime(cumAckToutD1_, curCumAckTout_);
+    convTime(cumAckToutD2_, curCumAckTout_, 2);
+    convTime(nullToutD1_, curNullTout_);
+    convTime(nullToutD3_, curNullTout_, 3);
+    convTime(busyStatusTout_, curRetranTout_, 2);
+    if (timercmp(&nullToutD3_, &busyStatusTout_, <)) busyStatusTout_ = nullToutD3_;
+    pollTout_ = cumAckToutD2_;
+    if (timercmp(&busyStatusTout_, &pollTout_, <)) pollTout_ = busyStatusTout_;
 }
 
 //! Helper function to determine if time has elapsed
@@ -918,11 +966,8 @@ struct timeval& rpr::Controller::stateClosedWait() {
             curMaxCumAck_  = head->maxCumulativeAck;
             lastAckRx_     = head->acknowledge;
 
-            // Convert times
-            convTime(retranToutD1_, curRetranTout_);
-            convTime(cumAckToutD1_, curCumAckTout_);
-            convTime(cumAckToutD2_, curCumAckTout_ / 2);
-            convTime(nullToutD3_, curNullTout_ / 3);
+            // Convert full intervals before subdividing.
+            setRecoveryTimeouts();
 
             if (server_) {
                 state_ = StSendSynAck;
@@ -1003,8 +1048,13 @@ struct timeval& rpr::Controller::stateSendSynAck() {
 
     // Update state
     log_->info("Link state is open. Server=%d", server_);
-    state_ = StOpen;
-    return (cumAckToutD2_);
+    {
+        std::lock_guard<std::mutex> lock(txMtx_);
+        duplicateAckPending_ = false;
+        gettimeofday(&rxTime_, NULL);
+        state_ = StOpen;
+    }
+    return (pollTout_);
 }
 
 //! Send sequence ack
@@ -1020,9 +1070,14 @@ struct timeval& rpr::Controller::stateSendSeqAck() {
     transportTx(ack, false, true);
 
     // Update state
-    state_ = StOpen;
+    {
+        std::lock_guard<std::mutex> lock(txMtx_);
+        duplicateAckPending_ = false;
+        gettimeofday(&rxTime_, NULL);
+        state_ = StOpen;
+    }
     log_->info("Link state is open. Server=%d", server_);
-    return (cumAckToutD2_);
+    return (pollTout_);
 }
 
 //! Idle with open state
@@ -1046,28 +1101,29 @@ struct timeval& rpr::Controller::stateOpen() {
         }
     }
 
-    // Sample transmit time and compute pending ack count under lock
+    bool statusDue;
+    bool responseDue;
     {
         std::unique_lock<std::mutex> lock(txMtx_);
+        if (timePassed(rxTime_, nullToutD1_)) {
+            state_ = StError;
+            gettimeofday(&stTime_, NULL);
+            return zeroTme_;
+        }
         locTime = txTime_;
-        ackPend = ackSeqRx_ - lastAckTx_;
+        ackPend = ackSeqRx_.load() - lastAckTx_;
+        bool busy = getLocBusy();
+        statusDue = timePassed(locTime, busy ? busyStatusTout_ : nullToutD3_);
+        responseDue = duplicateAckPending_ || busy != advertisedBusy_;
+        doNull = !server_ && !remBusy_ && txListCount_ == 0 && timePassed(locTime, nullToutD3_);
     }
 
-    // NULL required
-    if (timePassed(locTime, nullToutD3_))
-        doNull = true;
-    else
-        doNull = false;
-
-    // Outbound frame required
-    if ((doNull || ((!getLocBusy()) && ackPend >= curMaxCumAck_) ||
-         ((ackPend > 0 || getLocBusy()) && timePassed(locTime, cumAckToutD1_)))) {
-        head      = rpr::Header::create(tran_->reqFrame(rpr::Header::HeaderSize, false));
+    if (statusDue || responseDue || ((!getLocBusy()) && ackPend >= curMaxCumAck_) ||
+        (ackPend > 0 && timePassed(locTime, cumAckToutD1_))) {
+        head = rpr::Header::create(tran_->reqFrame(rpr::Header::HeaderSize, false));
         head->ack = true;
         head->nul = doNull;
-        // If a send is in flight, check for a peer reset on the next pass
-        // before reconsidering the ACK/NULL or retransmitting any DATA.
-        if (!transportTx(head, doNull, false, TxMode::Timer)) return cumAckToutD2_;
+        if (!transportTx(head, doNull, false, TxMode::Timer)) return pollTout_;
     }
 
     // Retransmission processing, don't process when busy
@@ -1084,7 +1140,7 @@ struct timeval& rpr::Controller::stateOpen() {
         if (ret > 1) break;
     }
 
-    return (cumAckToutD2_);
+    return (pollTout_);
 }
 
 //! Error
@@ -1098,6 +1154,12 @@ struct timeval& rpr::Controller::stateError() {
 
     transportTx(rst, true, true);
 
+    {
+        std::lock_guard<std::mutex> lock(txMtx_);
+        duplicateAckPending_ = false;
+        haveSeqRx_ = false;
+        remBusy_ = false;
+    }
     downCount_++;
     log_->warning("Entering closed state after reset. Server=%d", server_);
     state_ = StClosed;

@@ -118,7 +118,8 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
 
     // Application tracking
     uint8_t lastSeqRx_;
-    uint8_t ackSeqRx_;
+    std::atomic<bool> haveSeqRx_;  // Latest contiguous sequence came from DATA/NULL, not SYN.
+    std::atomic<uint8_t> ackSeqRx_;
 
     // State Tracking
     std::condition_variable stCond_;
@@ -140,6 +141,13 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     uint8_t locSequence_;
     struct timeval txTime_;
 
+    // Established recovery state, protected by txMtx_. Requests are retired
+    // when a covering header is stamped, never when an older send completes.
+    struct timeval rxTime_;
+    bool duplicateAckPending_;
+    uint8_t duplicateAck_;
+    bool advertisedBusy_;
+
     // Held from header stamping through sendFrame() so frames reach the
     // transport in sequence and acknowledge order. Taken before txMtx_, which
     // is dropped before sendFrame() so an ack delivered by the transport
@@ -149,13 +157,16 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     std::mutex txSendMtx_;
 
     // Time values
-    struct timeval retranToutD1_;  // retranTout_ / 1
-    struct timeval tryPeriodD1_;   // TryPeriod   / 1
-    struct timeval tryPeriodD4_;   // TryPeriod   / 4
-    struct timeval cumAckToutD1_;  // cumAckTout_ / 1
-    struct timeval cumAckToutD2_;  // cumAckTout_ / 2
-    struct timeval nullToutD3_;    // nullTout_   / 3
-    struct timeval zeroTme_;       // 0
+    struct timeval retranToutD1_;    // retranTout_ / 1
+    struct timeval tryPeriodD1_;     // TryPeriod   / 1
+    struct timeval tryPeriodD4_;     // TryPeriod   / 4
+    struct timeval cumAckToutD1_;    // cumAckTout_ / 1
+    struct timeval cumAckToutD2_;    // cumAckTout_ / 2
+    struct timeval nullToutD3_;      // nullTout_   / 3
+    struct timeval nullToutD1_;      // receive silence
+    struct timeval busyStatusTout_;  // min(retranTout_ / 2, nullTout_ / 3)
+    struct timeval pollTout_;        // earliest recovery polling interval
+    struct timeval zeroTme_;         // 0
 
     //! \cond INTERNAL
   protected:
@@ -354,12 +365,12 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
 
     /**
      * @brief Sets local max retransmit count.
-     * @param val Maximum retransmit attempts.
+     * @param val Maximum additional transmissions after the original send.
      */
     void setLocMaxRetran(uint8_t val);
     /**
      * @brief Gets local max retransmit count.
-     * @return Maximum retransmit attempts.
+     * @return Maximum additional transmissions after the original send.
      */
     uint8_t getLocMaxRetran();
 
@@ -401,7 +412,7 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     uint16_t curNullTout();
     /**
      * @brief Gets negotiated max retransmit count.
-     * @return Negotiated max retransmit attempts.
+     * @return Negotiated maximum additional transmissions after the original send.
      */
     uint8_t curMaxRetran();
     /**
@@ -448,7 +459,10 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     int8_t retranDue(const std::shared_ptr<rogue::protocols::rssi::Header>& head);
 
     /** Convert rssi time to time structure */
-    static void convTime(struct timeval& tme, uint32_t rssiTime);
+    static void convTime(struct timeval& tme, uint32_t rssiTime, uint32_t divisor = 1);
+
+    void setRecoveryTimeouts();
+    void stampStatus(const std::shared_ptr<rogue::protocols::rssi::Header>& head);
 
     /** Helper function to determine if time has elapsed in current state */
     static bool timePassed(struct timeval& lastTime, struct timeval& tme);

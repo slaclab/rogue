@@ -126,6 +126,11 @@ bool rpr::Header::verify() {
 
     size = (syn) ? SynSize : HeaderSize;
 
+    // EACK and reserved flag bits are unsupported. Control segments cannot
+    // carry DATA or combine SYN, RST and NULL semantics.
+    if ((data[0] & 0x26) || (syn && (rst || nul)) || (rst && nul) ||
+        ((syn || rst || nul) && frame_->getPayload() != size)) return false;
+
     if ((data[1] != size) || (buff->getPayload() < size) || (getUInt16(data, size - 2) != compSum(data, size)))
         return false;
 

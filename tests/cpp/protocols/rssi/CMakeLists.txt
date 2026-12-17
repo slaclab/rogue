@@ -57,3 +57,26 @@ rogue_add_cpp_test(rogue-cpp-rssi-window-credit
       no-python
 )
 set_tests_properties(rogue-cpp-rssi-window-credit PROPERTIES TIMEOUT 30)
+
+rogue_add_cpp_test(rogue-cpp-rssi-recovery
+   SOURCES
+      test_recovery.cpp
+   LABELS
+      cpp-core
+      no-python
+)
+set_tests_properties(rogue-cpp-rssi-recovery PROPERTIES TIMEOUT 30)
+
+if (NOT NO_PYTHON)
+   rogue_add_cpp_test(rogue-cpp-rssi-recovery-python-frame-release
+      SOURCES
+         test_recovery_python_frame_release.cpp
+      LABELS
+         cpp-core
+         requires-python
+   )
+   add_dependencies(rogue-cpp-rssi-recovery-python-frame-release rogue)
+   set_tests_properties(rogue-cpp-rssi-recovery-python-frame-release PROPERTIES TIMEOUT 10)
+   set_property(TEST rogue-cpp-rssi-recovery-python-frame-release APPEND PROPERTY
+      ENVIRONMENT "PYTHONPATH=${PROJECT_SOURCE_DIR}/python")
+endif()

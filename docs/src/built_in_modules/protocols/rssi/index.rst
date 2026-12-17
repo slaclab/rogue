@@ -70,16 +70,50 @@ Transmit Window And Keepalives
 
 DATA and NULL segments share the negotiated outstanding-segment limit. When
 all slots are occupied, application sends wait for an acknowledgement to free
-credit. The idle timer sends an ACK-only keepalive using the next-send sequence
-number, without advancing it or adding another retransmission entry. With a
-free slot, the timer can send a sequenced NULL normally. Retransmission reuses
-the original segment's credit.
+credit. Periodic status uses ACK-only, without advancing the sequence number or
+adding a retransmission entry, whenever DATA/NULL remains outstanding or the
+peer is BUSY. Only a client with an empty transmit window and a clear peer may
+send a sequenced NULL; a server uses ACK-only status. Retransmission reuses the
+original segment's credit.
 
 FPGA peers must accept a valid ACK-only keepalive independently of forward
 DATA sequence admission. Older RSSI receivers that restrict ACK-only SEQ to
 the receive frontier can reject these keepalives after DATA loss. Include the
 corresponding receiver admission fix when qualifying sustained full-window
 BUSY recovery.
+
+ACK And BUSY Recovery
+=====================
+
+Both roles periodically advertise the current cumulative ACK and local BUSY
+state. With selected retransmission interval R and NULL timeout N, the status
+period is N/3 while clear and the smaller of R/2 and N/3 while BUSY. Ordinary
+traffic can carry this status; received ACK-only traffic does not postpone the
+local status deadline and does not solicit an ACK response. Local pressure
+transitions and recognized latest DATA/NULL duplicates request a fresh status
+snapshot. DATA still retained behind application pressure is not acknowledged
+early.
+
+Both roles close after N without an accepted peer segment, including while the
+peer is BUSY. Local transmissions and rejected segments do not restart this
+receive-silence deadline. Qualify FPGA peers with the corresponding periodic
+status and full-window recovery changes: older peers that remain silent while
+receiving ACK-only keepalives can now time out.
+
+BUSY is committed only after established-segment admission, including framing,
+forward DATA/NULL sequence and reverse-ACK checks. An accepted BUSY-to-clear
+transition grants retained segments one fresh R interval. Repeated clear ACKs
+and partial ACK progress do not replenish surviving retry budgets. The selected
+maximum retransmission count means additional sends after the original; the
+final permitted retry gets a full R interval for its response. This permits one
+more transmission than the earlier original-inclusive implementation.
+
+Timers use the existing millisecond wire profile and microsecond local
+conversion, subdividing only after conversion. Actual emission includes host
+scheduling and downstream transport delay; these are not bounded by the
+software timer alone. Hardware/service-bound qualification remains necessary.
+BUSY has no wire freshness tag, so delayed old advertisements can temporarily
+reassert an obsolete state until a current periodic update is accepted.
 
 Lifecycle And Threading
 =======================

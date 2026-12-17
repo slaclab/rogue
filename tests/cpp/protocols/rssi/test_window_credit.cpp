@@ -213,7 +213,12 @@ struct Fixture {
     }
 
     void expectControls(unsigned count = 2) {
-        REQUIRE(rogue_test::waitUntil([&] { return controlCount() >= count; }, 2000));
+        REQUIRE(rogue_test::waitUntil([&] {
+            // Keep the independent receive-silence watchdog alive without
+            // advancing credit. RX ACKs must not postpone outgoing keepalives.
+            ack(synSeq);
+            return controlCount() >= count;
+        }, 2000));
         CHECK(client->getOpen());
         CHECK_EQ(client->getDownCount(), 0);
         CHECK_EQ(client->getRetranCount(), 0);
@@ -235,27 +240,22 @@ TEST_CASE("RSSI full window uses repeated ACK-only keepalives without consuming 
     CHECK_EQ(fx.dataCount(), 4);
 }
 
-TEST_CASE("RSSI NULL can consume the final credit but the next keepalive cannot") {
+TEST_CASE("RSSI nonempty window uses ACK status even with spare credit") {
     Fixture fx;
     fx.send(3);
     fx.expectControls(3);
-    unsigned nulls = 0;
     for (const auto& rec : fx.traffic()) {
-        if (rec.nul) {
-            ++nulls;
-            CHECK_EQ(rec.seq, static_cast<uint8_t>(fx.synSeq + 4));
-        } else if (!rec.data()) {
+        if (!rec.data()) {
             CHECK(rec.pureAck());
-            CHECK_EQ(rec.seq, static_cast<uint8_t>(fx.synSeq + 5));
+            CHECK_EQ(rec.seq, static_cast<uint8_t>(fx.synSeq + 4));
         }
     }
-    CHECK_EQ(nulls, 1);
 }
 
-TEST_CASE("RSSI timer rechecks credit after DATA claims the final slot") {
+TEST_CASE("RSSI timer rechecks NULL eligibility after DATA claims an empty window") {
     Fixture fx;
     auto last = fx.dataFrame();
-    fx.send(3);
+    fx.ack(fx.synSeq, false);
     fx.peer->gateNextControl();
     REQUIRE(fx.peer->waitForGate());
     // Master holds its connection mutex across allocation. A preallocated
@@ -264,16 +264,23 @@ TEST_CASE("RSSI timer rechecks credit after DATA claims the final slot") {
     bool encoded = rogue_test::waitUntil([&] {
         auto lock = last->lock();
         auto head = rpr::Header::create(last);
-        return last->getPayload() == 24 && head->verify() && head->sequence == uint8_t(fx.synSeq + 4);
+        return last->getPayload() == 24 && head->verify() && head->sequence == uint8_t(fx.synSeq + 1);
     }, 2000);
+    fx.ack(fx.synSeq, false);
     fx.peer->releaseGate();
     sender.join();
     REQUIRE(encoded);
-    fx.expectControls();
+    REQUIRE(rogue_test::waitUntil([&] {
+        // Keep the peer clear so BUSY cannot mask the DATA/NULL race.
+        fx.ack(fx.synSeq, false);
+        return fx.controlCount() >= 2;
+    }, 2000));
+    CHECK(fx.client->getOpen());
+    CHECK_EQ(fx.client->getRetranCount(), 0);
     for (const auto& rec : fx.traffic()) {
         if (!rec.data()) {
             CHECK(rec.pureAck());
-            CHECK_EQ(rec.seq, static_cast<uint8_t>(fx.synSeq + 5));
+            CHECK_EQ(rec.seq, static_cast<uint8_t>(fx.synSeq + 2));
         }
     }
 }
@@ -304,7 +311,10 @@ TEST_CASE("RSSI retries reuse full-window credit and a cumulative ACK restores N
     Fixture fx;
     fx.send(4);
     fx.ack(fx.synSeq, false);
-    REQUIRE(rogue_test::waitUntil([&] { return fx.client->getRetranCount() >= 4; }, 3000));
+    REQUIRE(rogue_test::waitUntil([&] {
+        fx.ack(fx.synSeq, false);
+        return fx.client->getRetranCount() >= 4;
+    }, 3000));
     for (const auto& rec : fx.traffic()) {
         if (rec.data()) {
             CHECK(static_cast<uint8_t>(rec.seq - fx.synSeq) >= 1);
@@ -314,7 +324,7 @@ TEST_CASE("RSSI retries reuse full-window credit and a cumulative ACK restores N
             CHECK_EQ(rec.seq, static_cast<uint8_t>(fx.synSeq + 5));
         }
     }
-    fx.ack(fx.synSeq + 4);
+    fx.ack(fx.synSeq + 4, false);
     REQUIRE(rogue_test::waitUntil([&] {
         for (const auto& rec : fx.traffic()) {
             if (rec.nul && rec.seq == static_cast<uint8_t>(fx.synSeq + 5)) return true;

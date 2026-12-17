@@ -268,7 +268,8 @@ struct Fixture {
             rogue_test::waitUntil([&] { return peer->dataCount(synSeq + 1) >= 2 && peer->dataCount(synSeq + 2) >= 2; },
                                   2000));
         CHECK(client->getOpen());
-        CHECK_EQ(client->getDropCount(), 0);
+        // Invalid reverse ACK now rejects the segment before BUSY/liveness.
+        CHECK_EQ(client->getDropCount(), 1);
         CHECK_GE(client->getRetranCount(), 2);
     }
 
