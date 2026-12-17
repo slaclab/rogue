@@ -13,6 +13,7 @@ import struct
 import time
 
 import pyrogue as pr
+import rogue
 import rogue.interfaces.memory
 import rogue.interfaces.stream
 import rogue.protocols.srp
@@ -42,6 +43,9 @@ class SrpV0Responder(rogue.interfaces.stream.Slave, rogue.interfaces.stream.Mast
         rogue.interfaces.stream.Slave.__init__(self)
         rogue.interfaces.stream.Master.__init__(self)
         self._mem = {}
+        # Tail status word returned with every response. Zero means success;
+        # tests set a non-zero value to exercise the SrpV0 error path.
+        self.tail = 0
 
     def _acceptFrame(self, frame):
         data = bytes(frame.getBa())
@@ -57,14 +61,14 @@ class SrpV0Responder(rogue.interfaces.stream.Slave, rogue.interfaces.stream.Mast
             payload = data[8:-4]
             for i, b in enumerate(payload):
                 self._mem[addr + i] = b
-            resp = struct.pack('<II', txn_id, hdr1) + payload + b'\x00' * 4
+            resp = struct.pack('<II', txn_id, hdr1) + payload + struct.pack('<I', self.tail)
         else:
             hdr2 = struct.unpack_from('<I', data, 8)[0]
             nbytes = (hdr2 + 1) * 4
             payload = bytearray(nbytes)
             for i in range(nbytes):
                 payload[i] = self._mem.get(addr + i, 0)
-            resp = struct.pack('<II', txn_id, hdr1) + bytes(payload) + b'\x00' * 4
+            resp = struct.pack('<II', txn_id, hdr1) + bytes(payload) + struct.pack('<I', self.tail)
 
         resp_frame = self._reqFrame(len(resp), True)
         resp_frame.write(resp)
@@ -151,6 +155,30 @@ def test_srpv0_write_stores_in_responder():
         mem = root.responder._mem
         val = struct.unpack('<I', bytes(mem.get(i, 0) for i in range(4)))[0]
         assert val == 0xCAFEBABE
+
+
+@pytest.mark.parametrize('tail, hex_text, decimal_text', [
+    (0x0000A, '0xa', '0x10'),
+    (0x00100, '0x100', '0x256'),
+    (0x0ABCD, '0xabcd', '0x43981'),
+])
+def test_srpv0_nonzero_tail_error_reports_hex_status(tail, hex_text, decimal_text):
+    """A non-zero tail status must be reported as the hex value it is.
+
+    Tail words without the timeout (0x20000) or fail (0x10000) bits fall
+    through to the generic status error, whose text carries a 0x prefix.
+    The value after the prefix must be formatted in hex, not decimal.
+    """
+    with SrpV0TestRoot() as root:
+        root.responder.tail = tail
+
+        with pytest.raises(rogue.GeneralError) as exc_info:
+            root.Dev.ScratchPad.get()
+
+        err_msg = str(exc_info.value)
+        assert 'Non zero status' in err_msg, f"Unexpected error text: {err_msg!r}"
+        assert hex_text in err_msg, f"Expected {hex_text!r} in: {err_msg!r}"
+        assert decimal_text not in err_msg, f"Decimal rendering in: {err_msg!r}"
 
 
 def test_srpv0_errored_frame_dropped():

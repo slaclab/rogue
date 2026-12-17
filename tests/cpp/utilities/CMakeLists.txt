@@ -36,3 +36,13 @@ rogue_add_cpp_test(rogue-cpp-utilities-stream-writer-new-file-only
 )
 
 set_tests_properties(rogue-cpp-utilities-stream-writer-new-file-only PROPERTIES TIMEOUT 30)
+
+rogue_add_cpp_test(rogue-cpp-utilities-prbs-reset-count-rate
+   SOURCES
+      test_prbs_reset_count_rate.cpp
+   LABELS
+      cpp-core
+      no-python
+)
+
+set_tests_properties(rogue-cpp-utilities-prbs-reset-count-rate PROPERTIES TIMEOUT 30)

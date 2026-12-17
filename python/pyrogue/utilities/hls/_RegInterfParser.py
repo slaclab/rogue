@@ -11,7 +11,6 @@
 #-----------------------------------------------------------------------------
 
 # Run this script as shown below:
-# python -m pyrogue.utilities.hls._RegInterfParser --memoryDevice
 # python -m pyrogue.utilities.hls._RegInterfParser --remoteVariable
 # python -m pyrogue.utilities.hls._RegInterfParser --remoteCommand
 
@@ -39,12 +38,6 @@ RemoteCommand = namedtuple(
     defaults=['CmdName', 'description', 0x00000, 8, 0, 'pr.UInt', 'lambda cmd: cmd.post(1)'],
 )
 
-# MemoryDevice type
-MemoryDevice = namedtuple(
-    'MemoryDevice',
-    ['name', 'offset', 'size', 'wordBitSize', 'stride', 'base'],
-    defaults=['DevName', 0x00000, 16, 8, 16, 'pr.Int'],
-)
 ##############################################################################
 
 vartype = ''
@@ -146,7 +139,7 @@ def parse() -> list[Any]:
         # Identify parameters and save off in a list
         dname = 'DevName'
         addr = 0x00000
-        width = depth = 8
+        width = 8
         for macroline in dev:
             macroname = macroline[0].split('_')
             # Get word bit size
@@ -165,10 +158,6 @@ def parse() -> list[Any]:
                 print('*********************************************************************\n')
                 print('Exiting ...')
                 exit()
-
-            # Get bit depth
-            if 'DEPTH' in list(macroname):
-                depth = macroline[1]
 
             # Get address offset
             if 'ADDR' in list(macroname) and 'BASE' in list(macroname):
@@ -195,9 +184,6 @@ def parse() -> list[Any]:
 
         if vartype == RemoteVariable.__name__:
             var = RemoteVariable(name=dname, description='remote variable', offset=addr, bitSize=width)
-            params.append(var)
-        elif vartype == MemoryDevice.__name__:
-            var = MemoryDevice(name=dname, offset=addr, size=depth, wordBitSize=width)
             params.append(var)
         elif vartype == RemoteCommand.__name__:
             var = RemoteCommand(name=dname, description='remote command', offset=addr, bitSize=width)
@@ -237,7 +223,7 @@ def write(parameters: list[Any]) -> None:
         for param in parameters:
             print(param)
             if vartype == RemoteVariable.__name__:
-                fhand.write('        pr.RemoteVariable(\n')
+                fhand.write('        self.add(pr.RemoteVariable(\n')
                 argline = \
                     '                        name=' + '\'' + param.name + '\'' + ',\n' + \
                     '                        description=' + '\'' + param.description + '\'' + ',\n' + \
@@ -247,18 +233,7 @@ def write(parameters: list[Any]) -> None:
                     '                        base=' + str(param.base) + ',\n' + \
                     '                        mode=' + '\'' + str(param.mode) + '\'' + ',\n'
                 fhand.write(argline)
-                fhand.write('                       )\n\n')
-            elif vartype == MemoryDevice.__name__:
-                fhand.write('        pr.MemoryDevice(\n')
-                argline = \
-                    '                        name=' + '\'' + param.name + '\'' + ',\n' + \
-                    '                        offset=' + str(param.offset) + ',\n' + \
-                    '                        size=' + str(param.size) + ',\n' + \
-                    '                        wordBitSize=' + str(param.wordBitSize) + ',\n' + \
-                    '                        stride=' + str(param.stride) + ',\n' + \
-                    '                        base=' + str(param.base) + ',\n'
-                fhand.write(argline)
-                fhand.write('                       )\n\n')
+                fhand.write('                       ))\n\n')
             elif vartype == RemoteCommand.__name__:
                 fhand.write('        self.add(pr.RemoteCommand(\n')
                 argline = \
@@ -285,14 +260,11 @@ def run() -> None:
     parser = argparse.ArgumentParser(description='Specify type of output.')
     parser.add_argument('--remoteCommand', action='store_true', required=False, help='set up remote commands')
     parser.add_argument('--remoteVariable', action='store_true', required=False, help='connect remote variables to register interface')
-    parser.add_argument('--memoryDevice', action='store_true', required=False, help='connect memory devices to register interface')
     args = parser.parse_args()
 
     global vartype
 
-    if args.memoryDevice:
-        vartype = 'MemoryDevice'
-    elif args.remoteVariable:
+    if args.remoteVariable:
         vartype = 'RemoteVariable'
     elif args.remoteCommand:
         vartype = 'RemoteCommand'

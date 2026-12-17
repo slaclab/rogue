@@ -100,13 +100,15 @@ Typical sideband callback pattern:
 
        pis.connectPgp2bSim(a, b)
 
-       # Register sideband callbacks on each endpoint.
-       a.setRecvCb(on_a_sideband)
-       b.setRecvCb(on_b_sideband)
+       # Register sideband callbacks on each endpoint's SideBandSim member.
+       # Note: connectPgp2bSim() installed cross-forwarding callbacks
+       # (a.sb to b.sb.send and vice versa); setRecvCb() replaces them.
+       a.sb.setRecvCb(on_a_sideband)
+       b.sb.setRecvCb(on_b_sideband)
 
        # Inject sideband data from either endpoint.
-       a.sendOpCode(0x3A)
-       b.sendRemData(0x55)
+       a.sb.send(opCode=0x3A)
+       b.sb.send(remData=0x55)
 
 Standalone SideBandSim Usage
 ============================

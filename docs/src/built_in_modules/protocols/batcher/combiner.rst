@@ -113,6 +113,7 @@ C++ Example
 
    #include <rogue/protocols/batcher/CombinerV1.h>
    #include <rogue/protocols/batcher/SplitterV1.h>
+   #include <rogue/Helpers.h>
 
    namespace rpb = rogue::protocols::batcher;
 
@@ -122,7 +123,8 @@ C++ Example
        auto splitter = rpb::SplitterV1::create();
        auto dst = MyRecordSink::create();
 
-       *(*combiner >> splitter) >> dst;
+       rogueStreamConnect(combiner, splitter);
+       rogueStreamConnect(splitter, dst);
 
        // After queuing frames via the stream interface:
        combiner->sendBatch();

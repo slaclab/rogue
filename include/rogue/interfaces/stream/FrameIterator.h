@@ -160,10 +160,10 @@ class FrameIterator : public std::iterator<std::random_access_iterator_tag, uint
      *
      * @details
      * Increment the current iterator position by a single location
-     * and return a reference to the previous iterator position. This
+     * and return a copy of the iterator at the previous position. This
      * results in a copy of the iterator being created before the increment.
      *
-     * @return Reference to iterator at the old position.
+     * @return Copy of the iterator at the old position.
      */
     rogue::interfaces::stream::FrameIterator operator++(int);
 
@@ -183,10 +183,10 @@ class FrameIterator : public std::iterator<std::random_access_iterator_tag, uint
      *
      * @details
      * Decrement the current iterator position by a single location
-     * and return a reference to the previous iterator position. This
+     * and return a copy of the iterator at the previous position. This
      * results in a copy of the iterator being created before the decrement.
      *
-     * @return Reference to iterator at the old position.
+     * @return Copy of the iterator at the old position.
      */
     rogue::interfaces::stream::FrameIterator operator--(int);
 

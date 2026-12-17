@@ -425,13 +425,18 @@ class Variable {
      * @brief Shifts variable offset and packed bit fields downward.
      *
      * @details
-     * Used by `Block` during mapping/normalization to convert an absolute bit layout
-     * into block-local coordinates and to recompute cached transfer boundaries.
-     * This updates derived members such as byte coverage, fast-copy regions, and
-     * per-value low/high transaction byte ranges.
+     * Called by the `Variable` constructor with `shift = 0, minSize = 1` to
+     * initialize the derived layout, and by `pyrogue.Device._buildBlocks`
+     * (through the `_shiftOffsetDown` Python binding) to convert an absolute
+     * byte offset into block-local coordinates. This updates derived members
+     * such as byte coverage, fast-copy regions, and per-value low/high
+     * transaction byte ranges.
      *
-     * @param shift Number of bits to shift down.
-     * @param minSize Minimum alignment/size constraint in bits.
+     * @param shift Number of bytes to subtract from the variable offset. The
+     *              packed bit offsets advance by `shift * 8` so the absolute
+     *              bit positions are unchanged.
+     * @param minSize Minimum access size in bytes used to align the computed
+     *                byte ranges.
      */
     void shiftOffsetDown(uint32_t shift, uint32_t minSize);
 
@@ -1142,9 +1147,12 @@ class VariableWrap : public rogue::interfaces::memory::Variable,
      * @brief Sets value from RemoteVariable.
      *
      * @details
-     * Set the internal shadow memory with the requested variable value
+     * Converts the Python value to shadow memory using the setter selected by
+     * the variable's model. The call returns without updating shadow memory
+     * if the setter pointer is null or the owning block has blocked Python
+     * transactions.
      *
-     * Exposed as set() method to Python
+     * Exposed as `_set()` in Python.
      *
      * @param value Variable value.
      * @param index Index of value, -1 to set full list.
@@ -1155,9 +1163,11 @@ class VariableWrap : public rogue::interfaces::memory::Variable,
      * @brief Gets value from RemoteVariable.
      *
      * @details
-     * Copy the shadow memory value into the passed byte array.
+     * Converts the shadow memory value to a Python object using the getter
+     * selected by the variable's model and returns it. Returns None when no
+     * getter is configured.
      *
-     * Exposed as get() method to Python
+     * Exposed as `_get()` in Python.
      *
      * @param index Index of value, -1 to get full list.
      * @return Python object containing the requested value.

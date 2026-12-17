@@ -283,7 +283,7 @@ uint8_t ris::Frame::getFirstUser() {
 
 // Set first user field portion of flags (SSI/axi-stream)
 void ris::Frame::setFirstUser(uint8_t fuser) {
-    flags_ |= fuser;
+    flags_ = (flags_ & 0xFF00) | fuser;
 }
 
 // Get last user field portion of flags (SSI/axi-stream)
@@ -295,7 +295,7 @@ uint8_t ris::Frame::getLastUser() {
 // Set last user field portion of flags (SSI/axi-stream)
 void ris::Frame::setLastUser(uint8_t fuser) {
     uint16_t tmp = fuser;
-    flags_ |= (tmp << 8) & 0xFF00;
+    flags_ = (flags_ & 0x00FF) | ((tmp << 8) & 0xFF00);
 }
 
 //! Get error state
