@@ -170,6 +170,7 @@ rpr::HeaderPtr makeHeader(const std::shared_ptr<ris::Pool>& pool, bool syn) {
 struct PeerTimeouts {
     uint16_t retransmission = 20;
     uint16_t cumulativeAck  = 5;
+    uint16_t nullTimeout    = 10000;  // Keep NULLs out of the sequence space unless requested.
 };
 
 void injectSynAck(const rpr::TransportPtr& transport,
@@ -185,7 +186,7 @@ void injectSynAck(const rpr::TransportPtr& transport,
     head->maxSegmentSize         = 1024;
     head->retransmissionTimeout  = timeouts.retransmission;
     head->cumulativeAckTimeout   = timeouts.cumulativeAck;
-    head->nullTimeout            = 10000;  // Keep NULL keepalives out of the sequence space during the test
+    head->nullTimeout            = timeouts.nullTimeout;
     head->maxRetransmissions     = 15;
     head->maxCumulativeAck       = 2;
     head->timeoutUnit            = RssiTimeoutUnit;
@@ -460,6 +461,12 @@ TEST_CASE("rpr::Controller processes a peer reset while a send is held and a ret
     // Default 20 ms retransmission timeout: frame 1 falls due during the hold
     // and the controller thread has a frame it cannot send yet.
     expectResetDuringHeldSend(PeerTimeouts());
+}
+
+TEST_CASE("rpr::Controller processes a peer reset while a send is held and a keepalive is due") {
+    PeerTimeouts timeouts;
+    timeouts.nullTimeout = 150;  // NULL is due after 50 ms, halfway through the hold before reset.
+    expectResetDuringHeldSend(timeouts);
 }
 
 TEST_CASE("rpr::Controller keeps producers queued behind a held send inside the negotiated window") {

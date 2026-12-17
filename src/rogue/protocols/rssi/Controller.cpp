@@ -436,7 +436,7 @@ void rpr::Controller::applicationRx(ris::FramePtr frame) {
     // Wait while busy either by flow control or buffer starvation. transportTx()
     // admits the frame under the locks that assign its sequence number and
     // drops them again when it does not, so the wait holds neither.
-    while (!transportTx(head, true, false, true)) {
+    while (!transportTx(head, true, false, TxMode::Data)) {
         // Connection is closed
         if (state_ != StOpen) {
             return;
@@ -653,16 +653,21 @@ void rpr::Controller::releaseHeaders(std::vector<rpr::HeaderPtr>& heads) {
 }
 
 // Method to transit a frame with proper updates
-bool rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txReset, bool admit) {
+bool rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txReset, TxMode mode) {
     std::vector<rpr::HeaderPtr> acked;
-    std::unique_lock<std::mutex> sendLock(txSendMtx_);
+    std::unique_lock<std::mutex> sendLock(txSendMtx_, std::defer_lock);
+    if (mode == TxMode::Timer) {
+        if (!sendLock.try_lock()) return false;
+    } else {
+        sendLock.lock();
+    }
     std::unique_lock<std::mutex> lock(txMtx_);
 
     // Application data only goes out while the link is open and the peer's
     // window has room. Decided here, under the locks that assign the sequence
     // number: a check made before waiting for txSendMtx_ lets every producer
     // queued behind one send use the same free slot.
-    if (admit && (state_ != StOpen || txListCount_ >= curMaxBuffers_)) return false;
+    if (mode == TxMode::Data && (state_ != StOpen || txListCount_ >= curMaxBuffers_)) return false;
 
     // NULL shares DATA's sequence credit. Recheck after acquiring both locks:
     // a producer may have filled the final slot while the timer allocated its
@@ -1060,7 +1065,9 @@ struct timeval& rpr::Controller::stateOpen() {
         head      = rpr::Header::create(tran_->reqFrame(rpr::Header::HeaderSize, false));
         head->ack = true;
         head->nul = doNull;
-        transportTx(head, doNull, false);
+        // If a send is in flight, check for a peer reset on the next pass
+        // before reconsidering the ACK/NULL or retransmitting any DATA.
+        if (!transportTx(head, doNull, false, TxMode::Timer)) return cumAckToutD2_;
     }
 
     // Retransmission processing, don't process when busy
