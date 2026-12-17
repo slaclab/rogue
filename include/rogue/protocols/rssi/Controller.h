@@ -280,12 +280,12 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
 
     /**
      * @brief Sets local connection retry period.
-     * @param val Retry period in microseconds.
+     * @param val Retry period in milliseconds (RSSI timeout units, see TimeoutUnit).
      */
     void setLocTryPeriod(uint32_t val);
     /**
      * @brief Gets local connection retry period.
-     * @return Retry period in microseconds.
+     * @return Retry period in milliseconds (RSSI timeout units, see TimeoutUnit).
      */
     uint32_t getLocTryPeriod();
 
@@ -418,8 +418,8 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     void start();
 
   private:
-    // Release retransmit headers, taking the GIL when Python is running.
-    // Must be called with txMtx_ released.
+    // Release retransmit headers, taking the GIL only when one wraps a
+    // Python-owned frame. Must be called with txMtx_ released.
     void releaseHeaders(std::vector<std::shared_ptr<rogue::protocols::rssi::Header> >& heads);
 
     // Method to transit a frame with proper updates

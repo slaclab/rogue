@@ -81,7 +81,7 @@ ris::RateDrop::~RateDrop() {}
 void ris::RateDrop::acceptFrame(ris::FramePtr frame) {
     struct timeval currTime;
 
-    // Dropping based upon frame count, if countPeriod_ is zero we never drop
+    // Count mode: forward one frame, then drop dropTarget_ frames (dropTarget_ == 0 never drops)
     if (!periodFlag_) {
         if (dropCount_++ == dropTarget_) {
             sendFrame(frame);

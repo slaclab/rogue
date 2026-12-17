@@ -879,7 +879,7 @@ class Node(object):
         """
         pass
 
-    def nodeMatch(self, name: str) -> list[Node]:
+    def nodeMatch(self, name: str) -> tuple[list[Node], list[str] | None]:
         """Match a node name, including array-style accessors.
 
         Parameters
@@ -889,8 +889,14 @@ class Node(object):
 
         Returns
         -------
-        list of Node
-            Matching nodes.
+        nodes : list of Node
+            Matching nodes. Empty when nothing matched.
+        keys : list of str or None
+            Unconsumed array-index keys when a non-array node was addressed
+            with bracket syntax (for example ``Var[1]`` where ``Var`` is a
+            plain node). The list may be empty, as for ``Var[``. None when
+            the name matched directly, when the index keys were consumed by an
+            array lookup, or when nothing matched.
         """
         # Node matches name in node list
         if name in self.nodes:

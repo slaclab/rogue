@@ -29,6 +29,14 @@ Simulation
 
    simulation/index
 
+Stream
+======
+
+.. toctree::
+   :maxdepth: 1
+
+   stream/index
+
 
 .. rubric:: Related Topics
 

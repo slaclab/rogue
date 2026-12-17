@@ -169,7 +169,7 @@ class Server : public rogue::protocols::rocev2::Core,
     // released the QP and MR.
     //
     // minRnrTimer: IB spec RNR timer code embedded in RNR NAK packets.
-    //   1=0.01ms  14=1ms  18=4ms  22=16ms  31=491ms
+    //   1=0.01ms  14=1.28ms  18=5.12ms  22=20.48ms  31=491.52ms
     void completeConnection(uint32_t fpgaQpn,
                             uint32_t fpgaRqPsn,
                             uint32_t pmtu        = 5,
