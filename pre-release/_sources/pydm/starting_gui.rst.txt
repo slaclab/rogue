@@ -247,10 +247,8 @@ The main :py:func:`pyrogue.pydm.runPyDM` options are:
    :doc:`terminal_tab` or :doc:`ipython_tab` before enabling them on an operator
    console.
 
-The command-line launcher defaults to ``localhost:9099``. The Python helper's
-function signature currently defaults to ``localhost:9090``, so in practice it
-is better to pass ``serverList`` explicitly rather than rely on the helper
-default.
+Both the command-line launcher and the ``serverList`` argument of ``runPyDM``
+default to ``localhost:9099``, matching the default ``ZmqServer`` base port.
 
 For simulation or co-simulation applications, the common pattern is to leave
 ``requestStallTimeout`` disabled and increase ``linkTimeout`` to match the

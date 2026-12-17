@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Starting The Rogue PyDM GUI &mdash; Rogue v6.17.0-150-g6f80b8f20 documentation</title>
+  <title>Starting The Rogue PyDM GUI &mdash; Rogue v6.17.0-152-g3dd152983 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=27f6b27f"></script>
+      <script src="../_static/documentation_options.js?v=d928f085"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -330,10 +330,8 @@ Rogue server. PyDM read-only mode does not restrict either of them. Read
 <a class="reference internal" href="terminal_tab.html"><span class="doc">The Embedded Terminal Tab</span></a> or <a class="reference internal" href="ipython_tab.html"><span class="doc">The IPython Console Tab</span></a> before enabling them on an operator
 console.</p>
 </div>
-<p>The command-line launcher defaults to <code class="docutils literal notranslate"><span class="pre">localhost:9099</span></code>. The Python helper’s
-function signature currently defaults to <code class="docutils literal notranslate"><span class="pre">localhost:9090</span></code>, so in practice it
-is better to pass <code class="docutils literal notranslate"><span class="pre">serverList</span></code> explicitly rather than rely on the helper
-default.</p>
+<p>Both the command-line launcher and the <code class="docutils literal notranslate"><span class="pre">serverList</span></code> argument of <code class="docutils literal notranslate"><span class="pre">runPyDM</span></code>
+default to <code class="docutils literal notranslate"><span class="pre">localhost:9099</span></code>, matching the default <code class="docutils literal notranslate"><span class="pre">ZmqServer</span></code> base port.</p>
 <p>For simulation or co-simulation applications, the common pattern is to leave
 <code class="docutils literal notranslate"><span class="pre">requestStallTimeout</span></code> disabled and increase <code class="docutils literal notranslate"><span class="pre">linkTimeout</span></code> to match the
 expected busy period:</p>
