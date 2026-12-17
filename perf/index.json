@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:41:23Z",
+  "generated_at": "2026-12-17T14:51:30Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -12,10 +12,10 @@
     },
     "pre-release": {
       "ref_name": "pre-release",
-      "sha": "6f80b8f209b76dc87816e0343516dadf59882c4e",
-      "short_sha": "6f80b8f",
-      "published_at": "2026-12-16T21:31:44Z",
-      "run_url": "https://github.com/slaclab/rogue/actions/runs/49908479235",
+      "sha": "385624bead92e8efb89a13e2737eebb21198dbd4",
+      "short_sha": "385624b",
+      "published_at": "2026-12-17T14:51:30Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/50077469509",
       "summary_url": "/rogue/perf/refs/pre-release/latest.json"
     }
   },
@@ -136,6 +136,14 @@
       "ref_slug": "pre-release",
       "latest_url": "/rogue/perf/branches/pre-release/latest.json",
       "history": [
+        {
+          "ref_name": "pre-release",
+          "sha": "385624bead92e8efb89a13e2737eebb21198dbd4",
+          "short_sha": "385624b",
+          "published_at": "2026-12-17T14:51:30Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/50077469509",
+          "summary_url": "/rogue/perf/branches/pre-release/history/385624bead92e8efb89a13e2737eebb21198dbd4.json"
+        },
         {
           "ref_name": "pre-release",
           "sha": "6f80b8f209b76dc87816e0343516dadf59882c4e",
@@ -287,62 +295,15 @@
           "published_at": "2026-11-09T22:15:21Z",
           "run_url": "https://github.com/slaclab/rogue/actions/runs/42709034555",
           "summary_url": "/rogue/perf/branches/pre-release/history/d169fc7e04a7b38d3d109a693cfa27a1fb3a495b.json"
-        },
-        {
-          "ref_name": "pre-release",
-          "sha": "be71264e5e31573d5e2c196c92c85df0e0912cb5",
-          "short_sha": "be71264",
-          "published_at": "2026-11-09T20:49:36Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/42695378731",
-          "summary_url": "/rogue/perf/branches/pre-release/history/be71264e5e31573d5e2c196c92c85df0e0912cb5.json"
         }
       ],
       "latest": {
         "ref_name": "pre-release",
-        "sha": "6f80b8f209b76dc87816e0343516dadf59882c4e",
-        "short_sha": "6f80b8f",
-        "published_at": "2026-12-16T21:31:44Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/49908479235",
+        "sha": "385624bead92e8efb89a13e2737eebb21198dbd4",
+        "short_sha": "385624b",
+        "published_at": "2026-12-17T14:51:30Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/50077469509",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
-      }
-    },
-    {
-      "ref_name": "docs/boostpython-ctor-lookup-1545",
-      "ref_slug": "docs_boostpython-ctor-lookup-1545",
-      "latest_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/latest.json",
-      "history": [
-        {
-          "ref_name": "docs/boostpython-ctor-lookup-1545",
-          "sha": "f3886343420990a8dc2e1a095a11565f9c9d9087",
-          "short_sha": "f388634",
-          "published_at": "2026-12-17T14:41:23Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/50077246434",
-          "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/history/f3886343420990a8dc2e1a095a11565f9c9d9087.json"
-        },
-        {
-          "ref_name": "docs/boostpython-ctor-lookup-1545",
-          "sha": "5c561ad10b9e8c632575f65e84e134b59eb0fd1a",
-          "short_sha": "5c561ad",
-          "published_at": "2026-12-17T08:04:26Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/50005411705",
-          "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/history/5c561ad10b9e8c632575f65e84e134b59eb0fd1a.json"
-        },
-        {
-          "ref_name": "docs/boostpython-ctor-lookup-1545",
-          "sha": "f3e87eeb5adb918f12d111af63840d2f78d66c7c",
-          "short_sha": "f3e87ee",
-          "published_at": "2026-11-29T06:40:15Z",
-          "run_url": "https://github.com/slaclab/rogue/actions/runs/46233976512",
-          "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/history/f3e87eeb5adb918f12d111af63840d2f78d66c7c.json"
-        }
-      ],
-      "latest": {
-        "ref_name": "docs/boostpython-ctor-lookup-1545",
-        "sha": "f3886343420990a8dc2e1a095a11565f9c9d9087",
-        "short_sha": "f388634",
-        "published_at": "2026-12-17T14:41:23Z",
-        "run_url": "https://github.com/slaclab/rogue/actions/runs/50077246434",
-        "summary_url": "/rogue/perf/branches/docs_boostpython-ctor-lookup-1545/latest.json"
       }
     },
     {
