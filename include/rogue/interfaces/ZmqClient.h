@@ -219,9 +219,8 @@ class ZmqClientWrap : public rogue::interfaces::ZmqClient, public boost::python:
      * @brief Constructs a ZeroMQ client and connects sockets.
      *
      * @details
-     * This is the constructor behind the Python `rogue.interfaces.ZmqClient`
-     * class. It behaves like the `ZmqClient` constructor and additionally lets
-     * Python subclasses override `doUpdate()`.
+     * Python subclasses of `rogue.interfaces.ZmqClient` can override
+     * `_doUpdate()` to handle subscription updates.
      *
      * @param addr Server bind address or host.
      * @param port Base server port.

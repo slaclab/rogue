@@ -153,9 +153,8 @@ class ZmqServerWrap : public rogue::interfaces::ZmqServer, public boost::python:
      * @brief Constructs a ZeroMQ server.
      *
      * @details
-     * This is the constructor behind the Python `rogue.interfaces.ZmqServer`
-     * class. It behaves like the `ZmqServer` constructor and additionally lets
-     * Python subclasses override `doRequest()` and `doString()`.
+     * Python subclasses of `rogue.interfaces.ZmqServer` can override
+     * `_doRequest()` to handle Python objects and `_doString()` to handle strings.
      *
      * @param addr Bind address/interface.
      * @param port Base port. Use `0` for auto-allocation.
