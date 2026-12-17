@@ -5,6 +5,14 @@
   "history": [
     {
       "ref_name": "docs-custom-module-testing-scripts",
+      "sha": "8c7f2ada31df9533b5534af1bcf47e6d2a03a09f",
+      "short_sha": "8c7f2ad",
+      "published_at": "2026-12-17T07:24:30Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49999412834",
+      "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/history/8c7f2ada31df9533b5534af1bcf47e6d2a03a09f.json"
+    },
+    {
+      "ref_name": "docs-custom-module-testing-scripts",
       "sha": "a947d440fa83a8b92ed7ab893f26b3b038b9e953",
       "short_sha": "a947d44",
       "published_at": "2026-12-16T21:38:12Z",
@@ -22,10 +30,10 @@
   ],
   "latest": {
     "ref_name": "docs-custom-module-testing-scripts",
-    "sha": "a947d440fa83a8b92ed7ab893f26b3b038b9e953",
-    "short_sha": "a947d44",
-    "published_at": "2026-12-16T21:38:12Z",
-    "run_url": "https://github.com/slaclab/rogue/actions/runs/49909492367",
+    "sha": "8c7f2ada31df9533b5534af1bcf47e6d2a03a09f",
+    "short_sha": "8c7f2ad",
+    "published_at": "2026-12-17T07:24:30Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/49999412834",
     "summary_url": "/rogue/perf/branches/docs-custom-module-testing-scripts/latest.json"
   }
 }
