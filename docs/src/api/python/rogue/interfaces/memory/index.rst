@@ -15,6 +15,7 @@ Python-visible Rogue memory interface classes exported from C++.
    hub
    transaction
    block
+   variable
    emulate
    tcpclient
    tcpserver
