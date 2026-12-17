@@ -65,6 +65,22 @@ The convenience wrappers wire these pieces as:
 
    [Underlying link] <-> Transport <-> Controller <-> Application <-> [Upper protocol]
 
+Transmit Window And Keepalives
+==============================
+
+DATA and NULL segments share the negotiated outstanding-segment limit. When
+all slots are occupied, application sends wait for an acknowledgement to free
+credit. The idle timer sends an ACK-only keepalive using the next-send sequence
+number, without advancing it or adding another retransmission entry. With a
+free slot, the timer can send a sequenced NULL normally. Retransmission reuses
+the original segment's credit.
+
+FPGA peers must accept a valid ACK-only keepalive independently of forward
+DATA sequence admission. Older RSSI receivers that restrict ACK-only SEQ to
+the receive frontier can reject these keepalives after DATA loss. Include the
+corresponding receiver admission fix when qualifying sustained full-window
+BUSY recovery.
+
 Lifecycle And Threading
 =======================
 
