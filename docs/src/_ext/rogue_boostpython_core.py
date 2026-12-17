@@ -578,8 +578,9 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
     ctor_cpp_role = "class"
     for arg in call_args[1:]:
         if "bp::init" in arg:
+            ctor_args = extract_arg_names(arg)
             literals = extract_string_literals(arg)
-            if literals and literals[-1] not in extract_arg_names(arg):
+            if literals and literals[-1] not in ctor_args:
                 ctor_doc = literals[-1]
         elif '"' in arg:
             literals = extract_string_literals(arg)

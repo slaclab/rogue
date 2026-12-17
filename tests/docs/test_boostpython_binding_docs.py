@@ -96,6 +96,8 @@ def test_ctor_keyword_args_without_docstring_give_empty_ctor_doc(core, tmp_path,
     assert parsed is not None
     assert parsed.python_name == 'rogue.widgets.Widget'
     assert parsed.ctor_doc == ''
+    rendered = core.render_class_section(parsed, include_init=False, include_internal=False, bindings_by_cpp={})
+    assert '.. py:method:: __init__(deviceName, rxQueueDepth)' in '\n'.join(rendered)
 
 
 def test_ctor_docstring_after_keyword_args_is_kept(core, tmp_path, monkeypatch):
