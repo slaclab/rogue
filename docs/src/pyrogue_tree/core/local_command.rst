@@ -80,6 +80,17 @@ unchanged.
 Earlier versions reused the previous argument when you omitted it. To repeat
 the last successful argument explicitly, use ``cmd(cmd.get())``.
 
+The built-in ``Root`` commands follow the same rule. After a call with an
+explicit argument, a later call without one behaves as follows:
+
+* ``SaveConfig()`` and ``SaveState()`` write a new auto-named, timestamped file
+  instead of overwriting the previous path. ``RemoteVariableDump()`` and
+  ``RemoteConfigDump()`` do the same.
+* ``LoadConfig()`` raises on the empty default path instead of reloading the
+  previous file.
+* ``GetYamlConfig()`` and ``GetYamlState()`` read from hardware first, even
+  after an earlier call with ``False``.
+
 Example Patterns
 ================
 
