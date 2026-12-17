@@ -160,66 +160,73 @@ class PollQueue(object):
     def _poll(self) -> None:
         """Run by the poll thread"""
         while True:
-
-            # Evaluate the idle condition and wait under the same lock hold so a
-            # stop or unpause notify issued between the check and the wait
-            # cannot be lost.
             with self._condLock:
-                idle = self.empty() or self.paused()
-                if idle:
-                    self._condLock.wait_for(
-                        lambda: not self._run or not (self.empty() or self.paused()))
-
-            if idle:
+                # Hold the scheduler lock from the readiness check through the
+                # last waitTransaction so another thread entering pollBlock()
+                # cannot interrupt a batch. A stop must wake even a paused queue.
+                self._condLock.wait_for(
+                    lambda: not self._run or (
+                        not self.empty() and not self.paused() and self.blockCount == 0))
                 if self._run is False:
                     self._log.info("PollQueue thread exiting")
                     return
-                else:
-                    continue
-            else:
-                # Sleep until the top entry is ready to be polled
-                # Or a new entry is added by updatePollInterval
-                now = datetime.datetime.now()
-                readTime = self.peek().readTime
-                waitTime = (readTime - now).total_seconds()
-                with self._condLock:
+
+                # A new entry can move the next deadline earlier, and PollEn
+                # can change while we sleep. Recheck both on every wakeup.
+                waitTime = (self.peek().readTime - datetime.datetime.now()).total_seconds()
+                if waitTime > 0:
                     self._log.debug("Poll thread sleeping for %s", waitTime)
                     self._condLock.wait(waitTime)
+                    continue
 
-            self._log.debug("Global reference count: %s", sys.getrefcount(None))
+                self._log.debug("Global reference count: %s", sys.getrefcount(None))
 
-            with self._condLock:
-                # Stop the thread if someone set run to False
-                if self._run is False:
-                    self._log.info("PollQueue thread exiting")
-                    return
-
-                # Wait for block count to be zero, honoring a stop request
-                self._condLock.wait_for(lambda: self.blockCount == 0 or not self._run)
-                if self._run is False:
-                    self._log.info("PollQueue thread exiting")
-                    return
-
-                # Start update capture
+                # Coalesce listener updates across direct reads and Device overrides.
                 with self._root.updateGroup():
 
-                    # Pop all timed out entries from the queue
+                    # Use one cutoff for the batch. Blocks that become due while
+                    # reads are in progress belong to the next pass.
                     now = datetime.datetime.now()
                     blockEntries = []
+                    deviceBlocks = {}
                     for entry in self._expiredEntries(now):
                         self._log.debug("Polling Block %s", entry.block.path)
                         blockEntries.append(entry)
                         try:
-                            pr.startTransaction(entry.block, type=rogue.interfaces.memory.Read)
+                            # Variables sharing a Block share an immediate owner.
+                            # Only decorated overrides accept selected polls.
+                            # Legacy overrides may treat a poll as a bulk read.
+                            variables = entry.block.variables
+                            device = variables[0].parent if variables else None
+                            if device is not None and getattr(device.readBlocks, '_pollWithReadBlocks', False):
+                                # Drivers can compare equal or be unhashable. Keep
+                                # the Device itself alongside its batch for dispatch.
+                                _, blocks = deviceBlocks.setdefault(id(device), (device, []))
+                                blocks.append(entry.block)
+                            else:
+                                pr.startTransaction(entry.block, type=rogue.interfaces.memory.Read)
                         except Exception as e:
-                            pr.logException(self._log,e)
+                            pr.logException(self._log, e)
 
-                        # Update the entry with new read time
+                        # Keep each Block on its own interval, even if its read
+                        # failed or its Device will skip this batch while disabled.
                         entry.readTime = now + entry.interval
                         entry.count = next(self._counter)
-                        # Push the updated entry back into the queue
                         heapq.heappush(self._pq, entry)
 
+                    # Direct reads are already in flight and can overlap a
+                    # synchronous acquisition. Each Device gets only its own
+                    # due Blocks, so its override must not recurse into children.
+                    for device, blocks in deviceBlocks.values():
+                        try:
+                            if device.enable.value() is True:
+                                device.readBlocks(recurse=False, blocks=blocks)
+                        except Exception as e:
+                            pr.logException(self._log, e)
+
+                    # Wait on the original Blocks even if an override reordered
+                    # its list or raised after starting only some reads. Drivers
+                    # finish any extra transactions inside their overrides.
                     for entry in blockEntries:
                         try:
                             pr.waitTransaction(entry.block)
