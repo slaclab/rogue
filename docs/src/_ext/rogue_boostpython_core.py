@@ -27,6 +27,10 @@ class MethodDoc:
     returns: str
     cpp_target: str
     cpp_role: str = "func"
+    # C++ function the .def() actually binds, before any "...Py" wrapper
+    # rewrite to cpp_target. Used to find the wrapper's own header Doxygen.
+    binding_target: str = ""
+    arg_defaults: dict[str, str] = dataclasses.field(default_factory=dict)
 
     @property
     def is_internal(self) -> bool:
@@ -45,9 +49,8 @@ class MethodDoc:
                 "__eq__": "__eq__(other)",
             }
             return display[self.name]
-        if self.args:
-            return f"{self.name}({', '.join(self.args)})"
-        return f"{self.name}()"
+        args = [f"{arg}={self.arg_defaults[arg]}" if arg in self.arg_defaults else arg for arg in self.args]
+        return f"{self.name}({', '.join(args)})"
 
     @property
     def description(self) -> str:
@@ -393,7 +396,7 @@ def lookup_method_doc(cpp_target: str, python_name: str = "") -> MethodDoc | Non
         return None
     header_docs = parse_header_docs(header_path)
     target_name = cpp_target.rsplit("::", 1)[-1]
-    return header_docs.method_docs.get(python_name) or header_docs.method_docs.get(target_name)
+    return header_docs.method_docs.get(target_name) or header_docs.method_docs.get(python_name)
 
 
 def normalize_repo_path(file_name: str) -> str | None:
@@ -515,6 +518,7 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
     arg_names = extract_arg_names(def_text)
 
     actual_target = None
+    binding_target = ""
     if len(args) > 1:
         func_match = re.search(r"&\s*([A-Za-z_:]\w*(?:::\w+)*)", args[1])
         if func_match:
@@ -525,6 +529,7 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
                 class_short = cpp_class.rsplit("::", 1)[-1]
                 if actual_target.startswith(f"{class_short}::"):
                     actual_target = f"{cpp_class.rsplit('::', 1)[0]}::{actual_target}"
+            binding_target = actual_target
             if actual_target.endswith("Py") and not name.startswith("__"):
                 actual_target = f"{cpp_class}::{name}"
 
@@ -539,6 +544,9 @@ def parse_method(def_text: str, cpp_class: str, aliases: dict[str, str]) -> Meth
         params={},
         returns="",
         cpp_target=cpp_target,
+        binding_target=binding_target,
+        # Only display decimal integer literals that are valid Python defaults.
+        arg_defaults=dict(re.findall(r'bp::arg\("([^"]+)"\)\s*=\s*(0|[1-9]\d*)\s*(?=[,)]|$)', def_text)),
     )
 
 
@@ -555,6 +563,14 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
     tmpl_start = class_expr.find("<")
     tmpl_end = find_matching(class_expr, tmpl_start, "<", ">")
     template_parts = split_top_level(class_expr[tmpl_start + 1 : tmpl_end])
+
+    # The first template argument is the class Boost.Python actually
+    # instantiates. It is usually the documented class itself but may be a
+    # Python-overridable wrapper (for example ``rim::VariableWrap``) whose
+    # constructor signature differs from the base class constructor.
+    bound_cpp_name = resolve_name(template_parts[0], aliases) if template_parts else cpp_name
+    if "::" not in bound_cpp_name:
+        bound_cpp_name = f"{cpp_name.rsplit('::', 1)[0]}::{bound_cpp_name}"
 
     bases_cpp: list[str] = []
     for part in template_parts[1:]:
@@ -604,8 +620,16 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
     header_docs = parse_header_docs(header_path) if header_path else HeaderDoc({}, {})
     if header_docs.class_docs.get(class_name):
         class_doc = header_docs.class_docs[class_name].description
-    if header_docs.method_docs.get(class_name):
-        ctor_header_doc = header_docs.method_docs[class_name]
+    # Document the constructor Python actually calls (the bound class), then
+    # fall back to the base class constructor and finally to create(). The
+    # C++ cross-reference stays on the public base class because the wrapper
+    # classes are not part of the C++ API pages.
+    ctor_header_doc = None
+    if bound_cpp_name != cpp_name:
+        ctor_header_doc = header_docs.method_docs.get(bound_cpp_name.rsplit("::", 1)[-1])
+    if ctor_header_doc is None:
+        ctor_header_doc = header_docs.method_docs.get(class_name)
+    if ctor_header_doc:
         ctor_doc = ctor_header_doc.description
         ctor_args = list(ctor_header_doc.params.keys()) or ctor_args
         ctor_params = ctor_header_doc.params
@@ -618,16 +642,29 @@ def parse_binding(source_path: pathlib.Path, module_paths: dict[pathlib.Path, st
         ctor_cpp_role = "func"
     resolved_methods: list[MethodDoc] = []
     for method in methods:
+        # Lookup order: the Doxygen block of the function the .def() actually
+        # binds (e.g. setTapsPy) wins over the same-named C++ overload (setTaps)
+        # the Python name would select; then the C++ member named by cpp_target
+        # (``.def("error", &Transaction::errorStr)`` must render the ``errorStr``
+        # comment, not the variadic ``error(const char*, ...)``); then the
+        # Python name itself.
+        binding_name = method.binding_target.rsplit("::", 1)[-1] if method.binding_target else ""
         header_method = (
-            header_docs.method_docs.get(method.name)
+            (header_docs.method_docs.get(binding_name) if binding_name else None)
             or header_docs.method_docs.get(method.cpp_target.rsplit("::", 1)[-1])
+            or header_docs.method_docs.get(method.name)
             or lookup_method_doc(method.cpp_target, method.name)
         )
         if header_method:
+            # Boost.Python may name only trailing arguments, as in Frame.read(buffer, offset=0).
+            # Keep the documented positional prefix when the keyword names match the suffix.
+            args = list(header_method.params)
+            if method.args and args[-len(method.args):] != method.args:
+                args = method.args
             resolved_methods.append(
                 dataclasses.replace(
                     method,
-                    args=method.args or list(header_method.params.keys()),
+                    args=args,
                     brief=header_method.brief,
                     details=header_method.details,
                     params=header_method.params,

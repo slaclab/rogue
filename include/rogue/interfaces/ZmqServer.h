@@ -150,7 +150,12 @@ typedef std::shared_ptr<rogue::interfaces::ZmqServer> ZmqServerPtr;
 class ZmqServerWrap : public rogue::interfaces::ZmqServer, public boost::python::wrapper<rogue::interfaces::ZmqServer> {
   public:
     /**
-     * @brief Constructs wrapper server.
+     * @brief Constructs a ZeroMQ server.
+     *
+     * @details
+     * Python subclasses of `rogue.interfaces.ZmqServer` can override
+     * `_doRequest()` to handle Python objects and `_doString()` to handle strings.
+     *
      * @param addr Bind address/interface.
      * @param port Base port. Use `0` for auto-allocation.
      */

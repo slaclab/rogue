@@ -489,15 +489,15 @@ class Frame : public rogue::EnableSharedFromThis<rogue::interfaces::stream::Fram
 #ifndef NO_PYTHON
 
     /**
-     * @brief Reads frame bytes into a passed Python bytearray/buffer.
+     * @brief Copies frame payload bytes into a writable Python buffer.
      *
      * @details
      * Exposed as `read()` to Python.
      *
-     * @param p Python object containing writable byte storage.
+     * @param buffer Writable contiguous buffer, such as a `bytearray`. Pass it positionally.
      * @param offset Byte offset in frame payload to start copying from.
      */
-    void readPy(boost::python::object p, uint32_t offset);
+    void readPy(boost::python::object buffer, uint32_t offset);
 
     /**
      * @brief Reads frame bytes into a newly allocated Python bytearray.
@@ -522,15 +522,15 @@ class Frame : public rogue::EnableSharedFromThis<rogue::interfaces::stream::Fram
     boost::python::object getMemoryviewPy();
 
     /**
-     * @brief Writes bytes from a Python bytearray/buffer into the frame.
+     * @brief Copies bytes from a Python buffer into the frame payload.
      *
      * @details
      * Exposed as `write()` to Python.
      *
-     * @param p Python object containing source byte storage.
+     * @param buffer Contiguous bytes-like object, such as `bytes` or `bytearray`. Pass it positionally.
      * @param offset Byte offset in frame payload to start writing to.
      */
-    void writePy(boost::python::object p, uint32_t offset);
+    void writePy(boost::python::object buffer, uint32_t offset);
 
     /**
      * @brief Reads frame data and returns it as a NumPy `uint8` array.
