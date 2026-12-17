@@ -1,0 +1,23 @@
+{
+  "ref_name": "rssi-null-window-credit",
+  "ref_slug": "rssi-null-window-credit",
+  "latest_url": "/rogue/perf/branches/rssi-null-window-credit/latest.json",
+  "history": [
+    {
+      "ref_name": "rssi-null-window-credit",
+      "sha": "3e3d1d0ee58875f29e9d79beba4768cfa57da154",
+      "short_sha": "3e3d1d0",
+      "published_at": "2026-12-17T08:21:26Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/50007729397",
+      "summary_url": "/rogue/perf/branches/rssi-null-window-credit/history/3e3d1d0ee58875f29e9d79beba4768cfa57da154.json"
+    }
+  ],
+  "latest": {
+    "ref_name": "rssi-null-window-credit",
+    "sha": "3e3d1d0ee58875f29e9d79beba4768cfa57da154",
+    "short_sha": "3e3d1d0",
+    "published_at": "2026-12-17T08:21:26Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/50007729397",
+    "summary_url": "/rogue/perf/branches/rssi-null-window-credit/latest.json"
+  }
+}
