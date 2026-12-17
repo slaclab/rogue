@@ -5,6 +5,14 @@
   "history": [
     {
       "ref_name": "poll-with-read-blocks",
+      "sha": "d312e72a55126bc23b4650c3702bf1e2c1fc2523",
+      "short_sha": "d312e72",
+      "published_at": "2026-12-17T07:28:14Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/49999557218",
+      "summary_url": "/rogue/perf/branches/poll-with-read-blocks/history/d312e72a55126bc23b4650c3702bf1e2c1fc2523.json"
+    },
+    {
+      "ref_name": "poll-with-read-blocks",
       "sha": "6f68bd670428befe91f54ac87c483f1f1338036c",
       "short_sha": "6f68bd6",
       "published_at": "2026-12-14T17:47:59Z",
@@ -22,10 +30,10 @@
   ],
   "latest": {
     "ref_name": "poll-with-read-blocks",
-    "sha": "6f68bd670428befe91f54ac87c483f1f1338036c",
-    "short_sha": "6f68bd6",
-    "published_at": "2026-12-14T17:47:59Z",
-    "run_url": "https://github.com/slaclab/rogue/actions/runs/49350627916",
+    "sha": "d312e72a55126bc23b4650c3702bf1e2c1fc2523",
+    "short_sha": "d312e72",
+    "published_at": "2026-12-17T07:28:14Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/49999557218",
     "summary_url": "/rogue/perf/branches/poll-with-read-blocks/latest.json"
   }
 }
