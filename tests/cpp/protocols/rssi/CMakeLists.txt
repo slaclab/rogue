@@ -36,3 +36,15 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
    )
    set_tests_properties(rogue-cpp-rssi-server-synack-ack PROPERTIES TIMEOUT 10)
 endif()
+
+# Linux only: loopback UDP timing on the GitHub macOS runners is too jittery.
+if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+   rogue_add_cpp_test(rogue-cpp-rssi-send-order
+      SOURCES
+         test_send_order.cpp
+      LABELS
+         integration
+         no-python
+   )
+   set_tests_properties(rogue-cpp-rssi-send-order PROPERTIES TIMEOUT 60)
+endif()

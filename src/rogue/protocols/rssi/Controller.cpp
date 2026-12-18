@@ -433,13 +433,15 @@ void rpr::Controller::applicationRx(ris::FramePtr frame) {
     head->ack           = true;
     flock->unlock();
 
-    // Connection is closed
-    if (state_ != StOpen) {
-        return;
-    }
+    // Wait while busy either by flow control or buffer starvation. transportTx()
+    // admits the frame under the locks that assign its sequence number and
+    // drops them again when it does not, so the wait holds neither.
+    while (!transportTx(head, true, false, TxMode::Data)) {
+        // Connection is closed
+        if (state_ != StOpen) {
+            return;
+        }
 
-    // Wait while busy either by flow control or buffer starvation
-    while (txListCount_ >= curMaxBuffers_) {
         usleep(10);
         if (timePassed(startTime, timeout_)) {
             gettimeofday(&startTime, NULL);
@@ -450,8 +452,6 @@ void rpr::Controller::applicationRx(ris::FramePtr frame) {
         }
     }
 
-    // Transmit
-    transportTx(head, true, false);
     stCond_.notify_all();
 }
 
@@ -653,9 +653,21 @@ void rpr::Controller::releaseHeaders(std::vector<rpr::HeaderPtr>& heads) {
 }
 
 // Method to transit a frame with proper updates
-void rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txReset) {
+bool rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txReset, TxMode mode) {
     std::vector<rpr::HeaderPtr> acked;
+    std::unique_lock<std::mutex> sendLock(txSendMtx_, std::defer_lock);
+    if (mode == TxMode::Timer) {
+        if (!sendLock.try_lock()) return false;
+    } else {
+        sendLock.lock();
+    }
     std::unique_lock<std::mutex> lock(txMtx_);
+
+    // Application data only goes out while the link is open and the peer's
+    // window has room. Decided here, under the locks that assign the sequence
+    // number: a check made before waiting for txSendMtx_ lets every producer
+    // queued behind one send use the same free slot.
+    if (mode == TxMode::Data && (state_ != StOpen || txListCount_ >= curMaxBuffers_)) return false;
 
     head->sequence = locSequence_;
 
@@ -708,25 +720,62 @@ void rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txRe
     flock->unlock();
     lock.unlock();
 
-    // Release any headers the txReset above moved out, now that txMtx_ is dropped.
-    releaseHeaders(acked);
-
-    // Send frame
+    // Send under txSendMtx_ so frames reach the transport in the order their
+    // sequence and acknowledge numbers were assigned. Without it a frame
+    // stamped later can overtake this one, which puts a lower acknowledge on
+    // the wire after a higher one. txMtx_ is already dropped because the
+    // transport may deliver an ack into transportRx() before returning.
     tran_->sendFrame(head->getFrame());
+    sendLock.unlock();
+
+    // Release any headers the txReset above moved out, now that the locks are dropped.
+    releaseHeaders(acked);
+    return true;
 }
 
-// Method to retransmit a frame
-int8_t rpr::Controller::retransmit(uint8_t id) {
-    std::unique_lock<std::mutex> lock(txMtx_);
-
-    rpr::HeaderPtr head = txList_[id];
+// Retransmit decision for one tx slot, caller holds txMtx_
+int8_t rpr::Controller::retranDue(const rpr::HeaderPtr& head) {
     if (head == NULL) return 0;
+
+    // peer is busy, which holds both the retransmission and its retry count
+    if (remBusy_) return 0;
 
     // retransmit timer has not expired
     if (!timePassed(head->getTime(), retranToutD1_)) return 0;
 
     // max retransmission count has been reached
     if (head->count() >= curMaxRetran_) return -1;
+
+    return 1;
+}
+
+// Method to retransmit a frame
+int8_t rpr::Controller::retransmit(uint8_t id) {
+    int8_t due;
+
+    // The state thread scans every outstanding slot each pass and most slots
+    // have nothing due. Decide that under txMtx_ alone so the scan stays off
+    // txSendMtx_ until a slot needs it.
+    {
+        std::lock_guard<std::mutex> peek(txMtx_);
+        due = retranDue(txList_[id]);
+    }
+    if (due != 1) return due;
+
+    // Never wait for txSendMtx_ here. A transport that blocks inside another
+    // thread's sendFrame() would park the state thread for as long as it
+    // does, and a reset queued in the meantime would be acted on only after
+    // the retransmissions that were waiting. The slot is still due on the
+    // next pass.
+    std::unique_lock<std::mutex> sendLock(txSendMtx_, std::try_to_lock);
+    if (!sendLock.owns_lock()) return 2;
+    std::unique_lock<std::mutex> lock(txMtx_);
+
+    // Re-evaluate now that both locks are held. The slot may have been acked
+    // or reset, or the peer may have gone busy, since the check above.
+    rpr::HeaderPtr head = txList_[id];
+    due                 = retranDue(head);
+    if (due != 1) return due;
 
     retranCount_++;
 
@@ -762,7 +811,7 @@ int8_t rpr::Controller::retransmit(uint8_t id) {
     flock->unlock();
     lock.unlock();
 
-    // Send frame
+    // Send under txSendMtx_ only, for the same reasons as transportTx().
     tran_->sendFrame(head->getFrame());
     return 1;
 }
@@ -972,6 +1021,7 @@ struct timeval& rpr::Controller::stateSendSeqAck() {
 struct timeval& rpr::Controller::stateOpen() {
     rpr::HeaderPtr head;
     uint8_t idx;
+    int8_t ret;
     bool doNull;
     uint8_t ackPend;
     struct timeval locTime;
@@ -1007,17 +1057,23 @@ struct timeval& rpr::Controller::stateOpen() {
         head      = rpr::Header::create(tran_->reqFrame(rpr::Header::HeaderSize, false));
         head->ack = true;
         head->nul = doNull;
-        transportTx(head, doNull, false);
+        // If a send is in flight, check for a peer reset on the next pass
+        // before reconsidering the ACK/NULL or retransmitting any DATA.
+        if (!transportTx(head, doNull, false, TxMode::Timer)) return cumAckToutD2_;
     }
 
     // Retransmission processing, don't process when busy
     idx = lastAckRx_;
     while ((!remBusy_) && (idx != locSequence_)) {
-        if (retransmit(idx++) < 0) {
+        if ((ret = retransmit(idx++)) < 0) {
             state_ = StError;
             gettimeofday(&stTime_, NULL);
             return (zeroTme_);
         }
+
+        // A due slot is waiting on another send. Stop here so the slots
+        // behind it are not retransmitted ahead of it.
+        if (ret > 1) break;
     }
 
     return (cumAckToutD2_);
