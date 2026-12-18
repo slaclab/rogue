@@ -48,3 +48,12 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
    )
    set_tests_properties(rogue-cpp-rssi-send-order PROPERTIES TIMEOUT 60)
 endif()
+
+rogue_add_cpp_test(rogue-cpp-rssi-window-credit
+   SOURCES
+      test_window_credit.cpp
+   LABELS
+      cpp-core
+      no-python
+)
+set_tests_properties(rogue-cpp-rssi-window-credit PROPERTIES TIMEOUT 30)

@@ -669,6 +669,14 @@ bool rpr::Controller::transportTx(rpr::HeaderPtr head, bool seqUpdate, bool txRe
     // queued behind one send use the same free slot.
     if (mode == TxMode::Data && (state_ != StOpen || txListCount_ >= curMaxBuffers_)) return false;
 
+    // NULL shares DATA's sequence credit. Recheck after acquiring both locks:
+    // a producer may have filled the final slot while the timer allocated its
+    // frame. Keep the peer alive with ACK-only without consuming another slot.
+    if (seqUpdate && head->nul && !txReset && txListCount_ >= curMaxBuffers_) {
+        head->nul = false;
+        seqUpdate = false;
+    }
+
     head->sequence = locSequence_;
 
     // Update sequence numbers
