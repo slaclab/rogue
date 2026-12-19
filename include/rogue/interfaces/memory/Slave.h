@@ -316,7 +316,13 @@ class SlaveWrap : public rogue::interfaces::memory::Slave,
                   public boost::python::wrapper<rogue::interfaces::memory::Slave> {
   public:
     /**
-     * @brief Constructs a memory-slave wrapper instance.
+     * @brief Constructs a memory slave.
+     *
+     * @details
+     * Python subclasses of `rogue.interfaces.memory.Slave` can override
+     * `_doMinAccess()`, `_doMaxAccess()`, `_doAddress()` and `_doTransaction()`.
+     *
+     * By default, `_doMinAccess()` returns `min` and `_doMaxAccess()` returns `max`.
      *
      * @param min Minimum transaction size this slave can accept, in bytes.
      * @param max Maximum transaction size this slave can accept, in bytes.

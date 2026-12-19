@@ -442,7 +442,7 @@ class Block : public Master {
     /**
      * @brief Runs block rate-test helper for performance testing.
      *
-     * @details Python: Exposed as `rateTest` to python users.
+     * @details Exposed as `_rateTest()` in Python.
      */
     void rateTest();
 

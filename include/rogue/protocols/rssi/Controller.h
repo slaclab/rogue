@@ -140,6 +140,14 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     uint8_t locSequence_;
     struct timeval txTime_;
 
+    // Held from header stamping through sendFrame() so frames reach the
+    // transport in sequence and acknowledge order. Taken before txMtx_, which
+    // is dropped before sendFrame() so an ack delivered by the transport
+    // inside that call can still be processed. While open, the state thread
+    // defers ACKs, NULLs and retransmissions behind an in-flight send so it
+    // can still process a peer reset.
+    std::mutex txSendMtx_;
+
     // Time values
     struct timeval retranToutD1_;  // retranTout_ / 1
     struct timeval tryPeriodD1_;   // TryPeriod   / 1
@@ -280,12 +288,12 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
 
     /**
      * @brief Sets local connection retry period.
-     * @param val Retry period in microseconds.
+     * @param val Retry period in milliseconds (RSSI timeout units, see TimeoutUnit).
      */
     void setLocTryPeriod(uint32_t val);
     /**
      * @brief Gets local connection retry period.
-     * @return Retry period in microseconds.
+     * @return Retry period in milliseconds (RSSI timeout units, see TimeoutUnit).
      */
     uint32_t getLocTryPeriod();
 
@@ -418,15 +426,26 @@ class Controller : public rogue::EnableSharedFromThis<rogue::protocols::rssi::Co
     void start();
 
   private:
-    // Release retransmit headers, taking the GIL when Python is running.
-    // Must be called with txMtx_ released.
+    // Release retransmit headers, taking the GIL only when one wraps a
+    // Python-owned frame. Must be called with txMtx_ released.
     void releaseHeaders(std::vector<std::shared_ptr<rogue::protocols::rssi::Header> >& heads);
 
-    // Method to transit a frame with proper updates
-    void transportTx(std::shared_ptr<rogue::protocols::rssi::Header> head, bool seqUpdate, bool txReset);
+    enum class TxMode { HandshakeOrReset, Data, Timer };
 
-    // Method to retransmit a frame
+    // Returns false if DATA lacks an open link or window credit, or if a
+    // timer ACK/NULL must wait for the next state thread pass.
+    bool transportTx(std::shared_ptr<rogue::protocols::rssi::Header> head,
+                     bool seqUpdate,
+                     bool txReset,
+                     TxMode mode = TxMode::HandshakeOrReset);
+
+    // Method to retransmit a frame: 1 sent, 0 not due, -1 limit reached,
+    // 2 due but left for the next pass because another send is in flight.
     int8_t retransmit(uint8_t id);
+
+    // Retransmit decision for one tx slot: 1 due, 0 not due or peer busy,
+    // -1 limit reached. Caller holds txMtx_.
+    int8_t retranDue(const std::shared_ptr<rogue::protocols::rssi::Header>& head);
 
     /** Convert rssi time to time structure */
     static void convTime(struct timeval& tme, uint32_t rssiTime);

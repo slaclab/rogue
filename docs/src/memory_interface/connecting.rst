@@ -46,18 +46,27 @@ The helper form is useful when code style or readability favors explicit calls.
 C++
 ---
 
+C++ supports ``*master >> slave`` and ``*slave << master`` for individual
+memory connections. The right operand must bind to a non-const reference,
+``SlavePtr&`` for ``>>`` or ``MasterPtr&`` for ``<<``. Use a named pointer of
+the required type because converting a derived pointer creates a temporary.
+
+Each operator returns a reference to the same base pointer. For example,
+connecting a master to a hub with ``>>`` returns a ``SlavePtr&``, which hides
+the hub's ``Master`` interface needed for the next ``>>``. To connect both
+sides of a hub directly with derived pointers, use the ``rogueBusConnect``
+macro from ``rogue/Helpers.h``. Each call expands to ``setSlave()``.
+
 .. code-block:: cpp
 
    #include "rogue/Helpers.h"
 
    // Build a tree with two upstream Masters feeding two Hubs and then a
    // protocol-facing Slave.
-   *(*masterA >> hubA) >> srp;
-   *(*srp << hubB) << masterB;
-
-   // Equivalent helper style
    rogueBusConnect(masterA, hubA);
    rogueBusConnect(hubA, srp);
+   rogueBusConnect(masterB, hubB);
+   rogueBusConnect(hubB, srp);
 
 Addressing Model
 ================

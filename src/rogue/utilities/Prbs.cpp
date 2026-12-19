@@ -70,7 +70,7 @@ ru::Prbs::Prbs() {
     txLog_      = rogue::Logging::create("prbs.tx");
     txPeriod_   = 0;
 
-    // Init width = 32
+    // Init width = 32 bits
     width_     = 32;
     byteWidth_ = 4;
     minSize_   = 12;
@@ -157,10 +157,10 @@ void ru::Prbs::setTaps(uint32_t tapCnt, uint8_t* taps) {
 #ifndef NO_PYTHON
 
 //! Set taps, python
-void ru::Prbs::setTapsPy(boost::python::object p) {
+void ru::Prbs::setTapsPy(boost::python::object taps) {
     Py_buffer pyBuf;
 
-    if (PyObject_GetBuffer(p.ptr(), &pyBuf, PyBUF_SIMPLE) < 0)
+    if (PyObject_GetBuffer(taps.ptr(), &pyBuf, PyBUF_SIMPLE) < 0)
         throw(rogue::GeneralError("Prbs::setTapsPy", "Python Buffer Error"));
 
     setTaps(pyBuf.len, reinterpret_cast<uint8_t*>(pyBuf.buf));
@@ -340,6 +340,24 @@ void ru::Prbs::resetCount() {
     rxErrCount_ = 0;
     rxCount_    = 0;
     rxBytes_    = 0;
+
+    // The rate windows subtract these baselines from the running counters on
+    // unsigned operands, so they must be cleared together with the counters.
+    // Also drop the published rates so a stale pre-reset value is not reported
+    // until the next window completes.
+    lastTxCount_ = 0;
+    lastTxBytes_ = 0;
+    lastRxCount_ = 0;
+    lastRxBytes_ = 0;
+
+    // Exclude idle time before the reset from both sampling windows.
+    gettimeofday(&lastTxTime_, NULL);
+    lastRxTime_ = lastTxTime_;
+
+    txRate_      = 0.0;
+    txBw_        = 0.0;
+    rxRate_      = 0.0;
+    rxBw_        = 0.0;
     pMtx_.unlock();
 }
 

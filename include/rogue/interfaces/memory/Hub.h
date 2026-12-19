@@ -52,20 +52,14 @@ namespace memory {
  * transactions to the next level. This can be useful to hide complex windows memory
  * spaces or transactions that require multiplied steps be performed in hardware.
  *
- * If a non zero `min` and `max` transaction size are passed at creation this Hub will
- * behave as if it is a new root `Slave` memory device in the tree. This is useful in
- * cases where this `Hub` will master a paged address or other virtual address space.
+ * When both `min` and `max` are non-zero, the hub acts as a virtual root.
+ * This is useful for a paged address map or another virtual address space.
  *
- * Access-size behavior is selected by the `min`/`max` constructor parameters:
- * - `min == 0` and `max == 0`: pass-through mode. Access-size identity/name queries
- *   are forwarded to the downstream interface.
- * - `min != 0` and `max != 0`: virtual-root mode. This hub advertises its own
- *   Slave-like identity and access limits (`min`/`max`) to upstream masters.
- * - Mixed values (`min == 0, max != 0` or `min != 0, max == 0`): also pass-through
- *   mode (virtual-root mode is not enabled).
- *
- * In other words, this hub behaves as a virtual root only when both `min` and `max`
- * are non-zero.
+ * In virtual-root mode the hub reports its own identity and access limits to
+ * upstream masters. If either `min` or `max` is zero, the hub operates in
+ * pass-through mode. It forwards queries for the slave ID, name and minimum
+ * access size downstream. It reports an unlimited maximum (`0xFFFFFFFF`)
+ * because it can split transactions to fit the downstream limit.
  *
  * A pyrogue.Device instance is the most typical Hub used in Rogue.
  */
@@ -112,9 +106,10 @@ class Hub : public Master, public Slave {
      * This constructor is a low-level C++ allocation path.
      * Prefer `create()` when shared ownership or Python exposure is required.
      *
-     * Virtual-root mode is enabled only when both `min` and `max` are non-zero.
-     * When both are zero, the hub behaves as a pass-through for access-limit queries.
-     * Mixed values (only one non-zero) also behave as pass-through.
+     * When both `min` and `max` are non-zero, the hub acts as a virtual-root
+     * device and reports those limits. If either is zero, the hub forwards
+     * minimum-size queries downstream and reports an unlimited maximum
+     * (`0xFFFFFFFF`) because it can split oversized transactions.
      *
      * @param offset The offset of this Hub device.
      * @param min Minimum transaction size in virtual-root mode. Use `0` with `max=0`
@@ -179,9 +174,10 @@ class Hub : public Master, public Slave {
      * @brief Services `getMinAccess` request from an attached master.
      *
      * @details
-     * This hub forwards the request to the next-level device.
+     * In pass-through mode the hub forwards this request downstream.
+     * In virtual-root mode it returns the local minimum.
      *
-     * Not exposed to Python
+     * Exposed as `_blkMinAccess()` to Python.
      * @return Min transaction access size
      */
     uint32_t doMinAccess();
@@ -190,10 +186,12 @@ class Hub : public Master, public Slave {
      * @brief Services `getMaxAccess` request from an attached master.
      *
      * @details
-     * This hub forwards the request to the next-level device. A hub
-     * sub-class is allowed to override this method.
+     * In pass-through mode this hub reports an unlimited maximum
+     * (0xFFFFFFFF) because `doTransaction()` splits oversized
+     * transactions. In virtual-root mode it returns the local maximum.
+     * A hub sub-class is allowed to override this method.
      *
-     * Not exposed to Python
+     * Exposed as `_blkMaxAccess()` to Python.
      * @return Max transaction access size
      */
     uint32_t doMaxAccess();
@@ -242,10 +240,22 @@ typedef std::shared_ptr<rogue::interfaces::memory::Hub> HubPtr;
 class HubWrap : public rogue::interfaces::memory::Hub, public boost::python::wrapper<rogue::interfaces::memory::Hub> {
   public:
     /**
-     * @brief Constructs a hub wrapper instance.
-     * @param offset Local address offset applied by this hub.
-     * @param min Minimum transaction size for virtual-root mode.
-     * @param max Maximum transaction size for virtual-root mode.
+     * @brief Constructs a Hub with optional virtual-root access constraints.
+     *
+     * @details
+     * Python subclasses of `rogue.interfaces.memory.Hub` can override
+     * `_doTransaction()` to handle memory transactions.
+     *
+     * When both `min` and `max` are non-zero, the hub acts as a virtual-root
+     * device and reports those limits. If either is zero, the hub forwards
+     * minimum-size queries downstream and reports an unlimited maximum
+     * (`0xFFFFFFFF`) because it can split oversized transactions.
+     *
+     * @param offset The offset of this Hub device.
+     * @param min Minimum transaction size in virtual-root mode. Use `0` with `max=0`
+     *            to disable virtual-root mode.
+     * @param max Maximum transaction size in virtual-root mode. Use `0` with `min=0`
+     *            to disable virtual-root mode.
      */
     HubWrap(uint64_t offset, uint32_t min, uint32_t max);
 

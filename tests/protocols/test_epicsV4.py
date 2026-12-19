@@ -17,7 +17,7 @@ import pyrogue.protocols.epicsV4
 import rogue.interfaces.memory
 import pytest
 
-from p4p.client.thread import Context
+from p4p.client.thread import Context, RemoteError
 from p4p.nt import NTURI
 
 # TODO: p4p cannot discover the EpicsPvServer on macOS ARM64 because
@@ -34,6 +34,12 @@ epics_prefix='test_ioc'
 PV_DISCOVERY_TIMEOUT = 10.0
 PropagateTimeout = 5.0
 POLL_INTERVAL = 0.05
+RAISING_CMD_MESSAGE = 'command exploded on purpose'
+
+
+def raising_cmd(dev):
+    raise RuntimeError(RAISING_CMD_MESSAGE)
+
 
 class SimpleDev(pr.Device):
 
@@ -72,6 +78,14 @@ class SimpleDev(pr.Device):
             name        = 'SetLocalRwInt',
             function    = lambda dev, arg: dev.LocalRwInt.set(arg),
             description = 'Set LocalRwInt to arg value',
+        ))
+
+        # Command that always raises. EpicsPvHandler.rpc must forward the
+        # exception text to the EPICS client as a str.
+        self.add(pr.LocalCommand(
+            name        = 'RaisingCmd',
+            function    = raising_cmd,
+            description = 'Command that raises RuntimeError',
         ))
 
         self.add(pr.RemoteVariable(
@@ -149,6 +163,7 @@ class LocalRootWithEpics(LocalRoot):
                 'LocalRoot.SimpleDev.RemoteRwEnum'    : epics_prefix+':LocalRoot:SimpleDev:RemoteRwEnum',
                 'LocalRoot.SimpleDev.ResetLocalRwInt' : epics_prefix+':LocalRoot:SimpleDev:ResetLocalRwInt',
                 'LocalRoot.SimpleDev.SetLocalRwInt'   : epics_prefix+':LocalRoot:SimpleDev:SetLocalRwInt',
+                'LocalRoot.SimpleDev.RaisingCmd'      : epics_prefix+':LocalRoot:SimpleDev:RaisingCmd',
             }
         else:
             pv_map=None
@@ -366,6 +381,70 @@ def test_enum_invalid_value_served_at_index_zero():
             # p4p unwraps NTEnum to an int subclass holding the index
             wait_pv_value(ctxt, device_epics_prefix+':RemoteRwEnum', 0, timeout=PV_DISCOVERY_TIMEOUT, transform=int)
             wait_pv_value(ctxt, device_epics_prefix+':LocalRwInt', 0)
+
+
+class _FakeRpcOp:
+    """Minimal stand-in for a p4p ServerOperation carrying an RPC request."""
+
+    def __init__(self, query=None):
+        self._query = {} if query is None else query
+        self.done_calls = []
+
+    def value(self):
+        class _Req:
+            pass
+        req = _Req()
+        req.query = self._query
+        return req
+
+    def done(self, value=None, error=None):
+        self.done_calls.append({'value': value, 'error': error})
+
+
+def test_rpc_handler_reports_command_exception_as_str():
+    """
+    When the command raises, EpicsPvHandler.rpc must complete the operation
+    with error=str(exc). p4p's ServerOperation.done() type-checks error as a
+    str, so handing it the exception instance raises TypeError inside p4p and
+    the client sees p4p's "incorrect type" text instead of the PyRogue error.
+    """
+    with LocalRoot() as root:
+        handler = pyrogue.protocols.epicsV4.EpicsPvHandler(
+            valType = 'i',
+            var     = root.SimpleDev.RaisingCmd,
+            log     = pr.logInit(cls=root.SimpleDev.RaisingCmd, name='test'))
+
+        op = _FakeRpcOp()
+        handler.rpc(None, op)
+
+        assert len(op.done_calls) == 1
+        error = op.done_calls[0]['error']
+        assert isinstance(error, str)
+        assert error == RAISING_CMD_MESSAGE
+        assert op.done_calls[0]['value'] is None
+
+
+def test_rpc_command_exception_reaches_client():
+    """
+    An RPC on a command that raises must surface the PyRogue exception text
+    to the EPICS client as a RemoteError, not p4p's own TypeError about the
+    error argument type.
+    """
+    with LocalRootWithEpics(use_map=False) as root:
+        rpc_pv = epics_prefix+':LocalRoot:SimpleDev:RaisingCmd'
+
+        try:
+            client = make_pva_client(root)
+        except RuntimeError as exc:
+            pytest.skip(f'EPICS PVA socket setup unavailable: {exc}')
+
+        uri = NTURI([])
+        with client as ctxt:
+            with pytest.raises(RemoteError) as excinfo:
+                ctxt.rpc(rpc_pv, uri.wrap(rpc_pv), timeout=PV_DISCOVERY_TIMEOUT)
+
+        assert RAISING_CMD_MESSAGE in str(excinfo.value)
+        assert 'incorrect type' not in str(excinfo.value)
 
 
 def test_start_not_marked_started_when_holder_raises(monkeypatch):

@@ -18,7 +18,7 @@ This C++ class is also exported into Python as ``rogue.interfaces.stream.Fifo``.
 Python API page:
 - :doc:`/api/python/rogue/interfaces/stream/fifo`
 
-objects in C++ are referenced by the following shared pointer typedef:
+Fifo objects in C++ are referenced by the following shared pointer typedef:
 
 .. doxygentypedef:: rogue::interfaces::stream::FifoPtr
 

@@ -16,10 +16,10 @@ workflow is:
 - Test the module first in a minimal local setup, then in a larger control
   application.
 
-The example in this section follows that path for a custom stream transmitter
-and receiver. It is still part of the broader
-:doc:`/stream_interface/index` story, but the same pattern also applies to
-other custom Rogue extensions.
+This section uses two examples. ``BitInverter`` introduces stream processing
+and Boost.Python bindings. The complete ``MyModule`` project in
+``docs/src/custom_module/examples/`` pairs a frame generator with a receiver.
+Build that project to follow the PyRogue, EPICS, and GUI walkthroughs.
 
 Recommended Reading Order
 =========================

@@ -55,8 +55,11 @@ class ZmqClient {
     // Logger instance.
     std::shared_ptr<rogue::Logging> log_;
 
-    // Warn/poll period in milliseconds (drives ZMQ_RCVTIMEO). Each time it
-    // trips, the recv loop logs a "still waiting" warning and keeps waiting.
+    // Warn/poll period in milliseconds (drives ZMQ_RCVTIMEO).
+    // While retrying, the receive loop logs its first warning once the
+    // accumulated wait reaches one second. Subsequent warnings occur when
+    // the whole-second wait counter advances by at least 30 seconds.
+    // Reaching the failure deadline takes precedence over logging a retry warning.
     uint32_t timeout_;
 
     // Absolute wait deadline in milliseconds. Once the accumulated wait reaches
@@ -128,9 +131,13 @@ class ZmqClient {
      * @brief Sets request timeout behavior.
      *
      * @details
-     * The recv loop in `send()` / `sendString()` wakes every `warnTime`
-     * milliseconds; on each wake it logs a "still waiting" warning and keeps
-     * waiting until the accumulated wait reaches `failTime`, at which point it
+     * The receive loop in `send()` / `sendString()` wakes every `warnTime`
+     * milliseconds. While retrying, the receive loop logs its first warning
+     * once the accumulated wait reaches one second. Subsequent warnings occur
+     * when the whole-second wait counter advances by at least 30 seconds.
+     * Reaching the failure deadline takes precedence over logging a retry warning.
+     *
+     * When the accumulated wait reaches a nonzero `failTime`, the loop
      * throws `rogue::GeneralError`. `failTime == 0` (default) installs no
      * deadline and retries forever, preserving the historic contract that
      * downstream callers (notably `pysmurf`) rely on. Use `failTime == warnTime`
@@ -216,7 +223,12 @@ typedef std::shared_ptr<rogue::interfaces::ZmqClient> ZmqClientPtr;
 class ZmqClientWrap : public rogue::interfaces::ZmqClient, public boost::python::wrapper<rogue::interfaces::ZmqClient> {
   public:
     /**
-     * @brief Constructs wrapper client.
+     * @brief Constructs a ZeroMQ client and connects sockets.
+     *
+     * @details
+     * Python subclasses of `rogue.interfaces.ZmqClient` can override
+     * `_doUpdate()` to handle subscription updates.
+     *
      * @param addr Server bind address or host.
      * @param port Base server port.
      * @param doString `true` for string request mode, `false` for binary mode.

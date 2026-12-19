@@ -167,6 +167,8 @@ C++ Example
    #include <rogue/protocols/udp/Server.h>
    #include <rogue/protocols/rssi/Client.h>
    #include <rogue/protocols/rssi/Server.h>
+   #include <rogue/protocols/rssi/Transport.h>
+   #include <rogue/Helpers.h>
 
    namespace rpu = rogue::protocols::udp;
    namespace rpr = rogue::protocols::rssi;
@@ -177,8 +179,8 @@ C++ Example
    auto cUdp  = rpu::Client::create("127.0.0.1", sUdp->getPort(), true);
    auto cRssi = rpr::Client::create(cUdp->maxPayload() - 8);
 
-   sUdp == sRssi->transport();
-   cUdp == cRssi->transport();
+   rogueStreamConnectBiDir(sUdp, sRssi->transport());
+   rogueStreamConnectBiDir(cUdp, cRssi->transport());
 
    sRssi->start();
    cRssi->start();

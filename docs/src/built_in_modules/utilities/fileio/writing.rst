@@ -189,6 +189,7 @@ C++ StreamWriter Example
 
    #include <rogue/utilities/fileio/StreamWriter.h>
    #include <rogue/utilities/fileio/StreamWriterChannel.h>
+   #include <rogue/Helpers.h>
 
    namespace ruf = rogue::utilities::fileio;
 
@@ -199,8 +200,8 @@ C++ StreamWriter Example
    fwrite->setMaxSize(100000000);
    fwrite->setDropErrors(true);
 
-   streamA >> fwrite->getChannel(0);
-   streamB >> fwrite->getChannel(1);
+   rogueStreamConnect(streamA, fwrite->getChannel(0));
+   rogueStreamConnect(streamB, fwrite->getChannel(1));
 
    // Throws rogue::GeneralError if myFile.dat.1 already exists.
    fwrite->open("myFile.dat");

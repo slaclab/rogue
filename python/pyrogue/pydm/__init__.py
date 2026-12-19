@@ -30,6 +30,14 @@ if TYPE_CHECKING:
     from pydm import Display
 
 
+def _parseTitleArg(arg: str) -> str:
+    """Remove one matching pair of wrapper quotes from a title argument."""
+    title = arg.split('=', 1)[1].strip()
+    if len(title) >= 2 and title[0] in ("'", '"') and title[-1] == title[0]:
+        return title[1:-1]
+    return title
+
+
 def _constructDisplay(
     *,
     display: type[Display] | None,
@@ -108,7 +116,7 @@ def _configureVirtualClients(
 
 # Function to run the PyDM application with specified parameters
 def runPyDM(
-    serverList: str = 'localhost:9090',
+    serverList: str = 'localhost:9099',
     ui: str | None = None,
     display: type[Display] | None = None,
     display_factory: Callable[..., Display] | None = None,

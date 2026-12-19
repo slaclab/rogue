@@ -16,6 +16,7 @@ import os
 from pydm import Display
 from qtpy.QtWidgets import (QVBoxLayout, QTabWidget, QWidget)
 
+from pyrogue.pydm import _parseTitleArg
 from pyrogue.pydm.widgets import DebugTree
 from pyrogue.pydm.widgets import IPythonPanel
 from pyrogue.pydm.widgets import TerminalPanel
@@ -28,9 +29,8 @@ def _parseBoolArg(args: list[str], name: str) -> bool | None:
     """Return the boolean value of a ``name=<value>`` display argument.
 
     Returns ``None`` when the argument is absent so the caller keeps its own
-    default. Matches on a leading prefix rather than the substring test used by
-    the older size and title arguments, which would otherwise false-positive on
-    a title that happened to contain the argument name.
+    default. Match a leading prefix so a title containing the argument name
+    cannot change the option.
 
     Parameters
     ----------
@@ -82,12 +82,12 @@ class DefaultTop(Display):
             args = []
 
         for a in args:
-            if 'sizeX=' in a:
+            if a.startswith('sizeX='):
                 self.sizeX = int(a.split('=')[1])
-            if 'sizeY=' in a:
+            elif a.startswith('sizeY='):
                 self.sizeY = int(a.split('=')[1])
-            if 'title=' in a:
-                self.title = a.split('=')[1]
+            elif a.startswith('title='):
+                self.title = _parseTitleArg(a)
 
         enableTerminal = _parseBoolArg(args, 'enableTerminal')
         if enableTerminal is not None:

@@ -283,7 +283,7 @@ uint8_t ris::Frame::getFirstUser() {
 
 // Set first user field portion of flags (SSI/axi-stream)
 void ris::Frame::setFirstUser(uint8_t fuser) {
-    flags_ |= fuser;
+    flags_ = (flags_ & 0xFF00) | fuser;
 }
 
 // Get last user field portion of flags (SSI/axi-stream)
@@ -295,7 +295,7 @@ uint8_t ris::Frame::getLastUser() {
 // Set last user field portion of flags (SSI/axi-stream)
 void ris::Frame::setLastUser(uint8_t fuser) {
     uint16_t tmp = fuser;
-    flags_ |= (tmp << 8) & 0xFF00;
+    flags_ = (flags_ & 0x00FF) | ((tmp << 8) & 0xFF00);
 }
 
 //! Get error state
@@ -351,10 +351,10 @@ ris::FrameIterator ris::Frame::endWrite() {
 #ifndef NO_PYTHON
 
 //! Read bytes from frame into a passed bytearray, starting from offset. Python version.
-void ris::Frame::readPy(boost::python::object p, uint32_t offset) {
+void ris::Frame::readPy(boost::python::object buffer, uint32_t offset) {
     Py_buffer pyBuf;
 
-    if (PyObject_GetBuffer(p.ptr(), &pyBuf, PyBUF_CONTIG) < 0)
+    if (PyObject_GetBuffer(buffer.ptr(), &pyBuf, PyBUF_CONTIG) < 0)
         throw(rogue::GeneralError("Frame::readPy", "Python Buffer Error In Frame"));
 
     uint32_t size  = getPayload();
@@ -414,10 +414,10 @@ bp::object ris::Frame::getMemoryviewPy() {
 }
 
 //! Write python buffer to frame, starting at offset. Python Version
-void ris::Frame::writePy(boost::python::object p, uint32_t offset) {
+void ris::Frame::writePy(boost::python::object buffer, uint32_t offset) {
     Py_buffer pyBuf;
 
-    if (PyObject_GetBuffer(p.ptr(), &pyBuf, PyBUF_SIMPLE) < 0)
+    if (PyObject_GetBuffer(buffer.ptr(), &pyBuf, PyBUF_SIMPLE) < 0)
         throw(rogue::GeneralError("Frame::writePy", "Python Buffer Error In Frame"));
 
     uint32_t size  = getSize();

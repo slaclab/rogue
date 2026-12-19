@@ -331,17 +331,18 @@ class UdpRssiPack(pr.Device):
 
     def application(self, dest: int) -> rogue.protocols.packetizer.Application:
         """
-        Get the application interface for connecting to a destination.
+        Get the packetizer application endpoint for a destination.
 
         Parameters
         ----------
-        dest : object
-            Destination protocol/device to connect to.
+        dest : int
+            Packetizer destination ID (TDEST, 0-255) whose application
+            endpoint is returned.
 
         Returns
         -------
-        object
-            Application interface for the packetizer.
+        rogue.protocols.packetizer.Application
+            Application endpoint for the requested destination.
         """
         return self._pack.application(dest)
 

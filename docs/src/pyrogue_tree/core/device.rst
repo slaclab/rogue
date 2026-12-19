@@ -533,13 +533,25 @@ These support system-level workflows invoked from Root commands or from custom
 application logic.
 
 Device also supports decorators that create :py:class:`~pyrogue.LocalCommand`
-Nodes from local functions.
+Nodes from local functions. The decorator is the instance method
+:py:meth:`~pyrogue.Device.command`, so it is applied as ``@self.command(...)``
+inside ``__init__``. The decorated function is a plain callback, not a bound
+method: the command wrapper passes keyword arguments ``root``, ``dev``,
+``cmd``, and ``arg``, and the function may accept any subset of them.
 
 .. code-block:: python
 
-   @pr.command(name='ReadConfig', value='', description='Load config file')
-   def _readConfig(self, arg):
-       self.loadYaml(name=arg, writeEach=False, modes=['RW', 'WO'])
+   import pyrogue as pr
+
+   class MyDevice(pr.Device):
+       def __init__(self, **kwargs):
+           super().__init__(**kwargs)
+
+           @self.command(name='ReadConfig', value='', description='Load config file')
+           def _readConfig(arg):
+               self.loadYaml(name=arg, writeEach=False, modes=['RW', 'WO'])
+
+See :doc:`/pyrogue_tree/core/local_command` for more decorator examples.
 
 Device-Level YAML Configuration
 ================================

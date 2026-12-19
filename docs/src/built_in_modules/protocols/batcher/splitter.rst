@@ -97,6 +97,7 @@ C++ Example
 .. code-block:: cpp
 
    #include <rogue/protocols/batcher/SplitterV1.h>
+   #include <rogue/Helpers.h>
 
    namespace rpb = rogue::protocols::batcher;
 
@@ -108,7 +109,8 @@ C++ Example
        auto split = rpb::SplitterV1::create();
        auto dst = MyRecordSink::create();
 
-       *(*src >> split) >> dst;
+       rogueStreamConnect(src, split);
+       rogueStreamConnect(split, dst);
        return 0;
    }
 

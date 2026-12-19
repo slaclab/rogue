@@ -56,7 +56,7 @@ class Prbs : public rogue::interfaces::stream::Slave, public rogue::interfaces::
     // PRBS tap count
     uint32_t tapCnt_;
 
-    // Data width in bytes
+    // Data width in bits
     uint32_t width_;
 
     // Data width in bytes
@@ -185,10 +185,10 @@ class Prbs : public rogue::interfaces::stream::Slave, public rogue::interfaces::
 
 #ifndef NO_PYTHON
     /**
-     * @brief Configures LFSR taps from a Python sequence.
-     * @param p Python object containing tap values.
+     * @brief Configures LFSR taps from a contiguous bytes-like object.
+     * @param taps One tap index per byte, for example `bytes([1, 2, 6, 31])`.
      */
-    void setTapsPy(boost::python::object p);
+    void setTapsPy(boost::python::object taps);
 #endif
 
     /**

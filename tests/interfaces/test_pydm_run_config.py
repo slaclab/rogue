@@ -194,3 +194,18 @@ def test_run_pydm_forwards_the_two_tab_options_independently(monkeypatch):
     args = _runPyDMArgs(monkeypatch, enableTerminal=True)
     assert "enableTerminal=True" in args
     assert "enableIPython=False" in args
+
+
+def test_run_pydm_default_server_matches_zmq_server_base_port(monkeypatch):
+    # runPyDM() with no serverList must land on the ZmqServer default base
+    # port, the same default used by SimpleClient, VirtualClient, and
+    # ``python -m pyrogue``. The helper previously defaulted to 9090, a port
+    # nothing serves.
+    call_log = []
+
+    with _stubbedPydmModule(call_log) as module:
+        monkeypatch.setattr(module.signal, "signal", lambda *a: None)
+        monkeypatch.setenv("ROGUE_SERVERS", "")
+        module.runPyDM()
+
+    assert [(c["addr"], c["port"]) for c in call_log] == [("localhost", 9099)]
