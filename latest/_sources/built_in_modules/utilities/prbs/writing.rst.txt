@@ -95,6 +95,7 @@ C++ PRBS Generator Example
    #include <rogue/utilities/Prbs.h>
    #include <rogue/utilities/fileio/StreamWriter.h>
    #include <rogue/utilities/fileio/StreamWriterChannel.h>
+   #include <rogue/Helpers.h>
 
    namespace ru  = rogue::utilities;
    namespace ruf = rogue::utilities::fileio;
@@ -109,7 +110,7 @@ C++ PRBS Generator Example
    auto prbs = ru::Prbs::create();
 
    // Route PRBS output to writer channel 0.
-   prbs >> fwrite->getChannel(0);
+   rogueStreamConnect(prbs, fwrite->getChannel(0));
 
    // Capture 1000 test frames of 1000 bytes each.
    fwrite->open("test.dat");

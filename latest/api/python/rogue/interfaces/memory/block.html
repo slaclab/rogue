@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Block &mdash; Rogue v6.17.0 documentation</title>
+  <title>Block &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -26,7 +26,7 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../search.html" />
-    <link rel="next" title="Emulate" href="emulate.html" />
+    <link rel="next" title="Variable" href="variable.html" />
     <link rel="prev" title="Transaction" href="transaction.html" />
    
   <script>
@@ -98,6 +98,7 @@
 <li class="toctree-l6"><a class="reference internal" href="hub.html">Hub</a></li>
 <li class="toctree-l6"><a class="reference internal" href="transaction.html">Transaction</a></li>
 <li class="toctree-l6 current"><a class="current reference internal" href="#">Block</a></li>
+<li class="toctree-l6"><a class="reference internal" href="variable.html">Variable</a></li>
 <li class="toctree-l6"><a class="reference internal" href="emulate.html">Emulate</a></li>
 <li class="toctree-l6"><a class="reference internal" href="tcpclient.html">TcpClient</a></li>
 <li class="toctree-l6"><a class="reference internal" href="tcpserver.html">TcpServer</a></li>
@@ -204,11 +205,10 @@
 <dt class="sig sig-object py" id="rogue.interfaces.memory.Block.addVariables">
 <span class="sig-name descname"><span class="pre">addVariables</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">variables</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.interfaces.memory.Block.addVariables" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/interfaces/memory/block.html#_CPPv4N5rogue10interfaces6memory5Block12addVariablesENSt6vectorINSt10shared_ptrIN5rogue10interfaces6memory8VariableEEEEE" title="rogue::interfaces::memory::Block::addVariables"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::interfaces::memory::Block::addVariables()</span></code></a></p>
-<p>Adds variables to this block (C++ API).</p>
-<p>Exposed as <code class="docutils literal notranslate"><span class="pre">addVariables()</span></code> in Python.</p>
+<p>Adds variables to this block (Python API).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>variables</strong> – Variable list.</p>
+<dd class="field-odd"><p><strong>variables</strong> – Python list/iterable of variables.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -340,9 +340,24 @@
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">_reqTransaction</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<span class="sig-name descname"><span class="pre">_reqTransaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>C++: <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::interfaces::memory::Master::_reqTransaction()</span></code></p>
-<p>No binding docstring provided.</p>
+<p>Python variant of <code class="docutils literal notranslate"><span class="pre">reqTransaction</span></code>.</p>
+<p>Uses a Python buffer-protocol object instead of a raw C++ data pointer. Exposed to Python as <code class="docutils literal notranslate"><span class="pre">_reqTransaction()</span></code>. <code class="docutils literal notranslate"><span class="pre">p</span></code> may be any object exporting the buffer protocol (for example <code class="docutils literal notranslate"><span class="pre">bytearray</span></code>, <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, <code class="docutils literal notranslate"><span class="pre">memoryview</span></code>, or a contiguous NumPy array). For <code class="docutils literal notranslate"><span class="pre">Read</span></code>/<code class="docutils literal notranslate"><span class="pre">Verify</span></code> transactions, <code class="docutils literal notranslate"><span class="pre">p</span></code> should be a writable contiguous buffer so returned data can be written into it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>address</strong> – Relative 64-bit transaction address.</p></li>
+<li><p><strong>p</strong> – Python buffer-protocol object containing transaction bytes.</p></li>
+<li><p><strong>size</strong> – Transaction size in bytes.</p></li>
+<li><p><strong>offset</strong> – Byte offset within <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p></li>
+<li><p><strong>type</strong> – Transaction type constant.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>32-bit transaction ID.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -438,7 +453,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="transaction.html" class="btn btn-neutral float-left" title="Transaction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="emulate.html" class="btn btn-neutral float-right" title="Emulate" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="variable.html" class="btn btn-neutral float-right" title="Variable" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

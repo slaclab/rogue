@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyrogue.pydm.widgets.time_plotter &mdash; Rogue v6.17.0 documentation</title>
+  <title>pyrogue.pydm.widgets.time_plotter &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -836,7 +836,7 @@
 <span class="w">    </span><span class="sd">"""Allocates reusable colors for plot channels."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_colorList</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'#F94144'</span><span class="p">,</span> <span class="s1">'#F3722C'</span><span class="p">,</span> <span class="s1">'#F8961E'</span><span class="p">,</span> <span class="s1">'#F9844A'</span><span class="p">,</span> <span class="s1">'#F9C74F'</span><span class="p">,</span> <span class="s1">'#90BE6D'</span><span class="p">,</span> <span class="s1">'#43AA8B'</span><span class="p">,</span> <span class="s1">'#4D908E'</span><span class="p">,</span> <span class="s1">'#577590'</span><span class="p">,</span> <span class="s1">'#277DA1'</span><span class="p">,</span><span class="s1">'#f70a0a'</span><span class="p">,</span><span class="s1">'#f75d0a'</span><span class="p">,</span><span class="s1">'#f7a00a'</span><span class="p">,</span><span class="s1">'#f7f30a'</span><span class="p">,</span><span class="s1">'#98f70a'</span><span class="p">,</span><span class="s1">'#1af70a'</span><span class="p">,</span><span class="s1">'#0af7c0'</span><span class="p">,</span><span class="s1">'#0accf7'</span><span class="p">,</span><span class="s1">'#0a75f7'</span><span class="p">,</span><span class="s1">'#0a1ef7'</span><span class="p">,</span><span class="s1">'#710af7'</span><span class="p">,</span><span class="s1">'#e70af7'</span><span class="p">,</span><span class="s1">'#f70a71'</span><span class="p">,</span><span class="s1">'#8a2d06'</span><span class="p">,</span><span class="s1">'#838a06''#188a06'</span><span class="p">,</span><span class="s1">'#188a06'</span><span class="p">,</span><span class="s1">'#188a06'</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_colorList</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'#F94144'</span><span class="p">,</span> <span class="s1">'#F3722C'</span><span class="p">,</span> <span class="s1">'#F8961E'</span><span class="p">,</span> <span class="s1">'#F9844A'</span><span class="p">,</span> <span class="s1">'#F9C74F'</span><span class="p">,</span> <span class="s1">'#90BE6D'</span><span class="p">,</span> <span class="s1">'#43AA8B'</span><span class="p">,</span> <span class="s1">'#4D908E'</span><span class="p">,</span> <span class="s1">'#577590'</span><span class="p">,</span> <span class="s1">'#277DA1'</span><span class="p">,</span><span class="s1">'#f70a0a'</span><span class="p">,</span><span class="s1">'#f75d0a'</span><span class="p">,</span><span class="s1">'#f7a00a'</span><span class="p">,</span><span class="s1">'#f7f30a'</span><span class="p">,</span><span class="s1">'#98f70a'</span><span class="p">,</span><span class="s1">'#1af70a'</span><span class="p">,</span><span class="s1">'#0af7c0'</span><span class="p">,</span><span class="s1">'#0accf7'</span><span class="p">,</span><span class="s1">'#0a75f7'</span><span class="p">,</span><span class="s1">'#0a1ef7'</span><span class="p">,</span><span class="s1">'#710af7'</span><span class="p">,</span><span class="s1">'#e70af7'</span><span class="p">,</span><span class="s1">'#f70a71'</span><span class="p">,</span><span class="s1">'#8a2d06'</span><span class="p">,</span><span class="s1">'#838a06'</span><span class="p">,</span><span class="s1">'#188a06'</span><span class="p">,</span><span class="s1">'#188a06'</span><span class="p">,</span><span class="s1">'#188a06'</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_currentDict</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_currentColor</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -853,7 +853,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">give_back_color</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 
-        <span class="n">color</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">currentDict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_currentDict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_colorList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
         <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_colorList</span><span class="p">)</span>
 

@@ -97,7 +97,7 @@ Inheritance diagram for rogue::interfaces::ZmqServerWrap:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aaef0590b73ba00d7cf94240d0faacafb" id="r_aaef0590b73ba00d7cf94240d0faacafb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1ZmqServerWrap.html#aaef0590b73ba00d7cf94240d0faacafb">ZmqServerWrap</a> (std::string addr, uint16_t <a class="el" href="classrogue_1_1interfaces_1_1ZmqServer.html#a2c1f509a59616310a6dfdd254fe8b084">port</a>)</td></tr>
-<tr class="memdesc:aaef0590b73ba00d7cf94240d0faacafb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs wrapper server.  <br /></td></tr>
+<tr class="memdesc:aaef0590b73ba00d7cf94240d0faacafb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a ZeroMQ server.  <br /></td></tr>
 <tr class="separator:aaef0590b73ba00d7cf94240d0faacafb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8e89b3a65d97e20358ca12c5a96eec31" id="r_a8e89b3a65d97e20358ca12c5a96eec31"><td class="memItemLeft" align="right" valign="top">boost::python::object&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1ZmqServerWrap.html#a8e89b3a65d97e20358ca12c5a96eec31">doRequest</a> (boost::python::object data)</td></tr>
 <tr class="memdesc:a8e89b3a65d97e20358ca12c5a96eec31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes a Python-object request message.  <br /></td></tr>
@@ -172,7 +172,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Constructs wrapper server. </p>
+<p>Constructs a ZeroMQ server. </p>
+<p>Python subclasses of <code><a class="el" href="classrogue_1_1interfaces_1_1ZmqServer.html" title="ZeroMQ server for Rogue control, request/reply, and publish updates.">rogue.interfaces.ZmqServer</a></code> can override <code>_doRequest()</code> to handle Python objects and <code>_doString()</code> to handle strings.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">addr</td><td>Bind address/interface. </td></tr>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creating Custom Modules &mdash; Rogue v6.17.0 documentation</title>
+  <title>Creating Custom Modules &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../_static/documentation_options.js?v=e4698561"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,10 +141,10 @@ larger tree.</p></li>
 <li><p>Test the module first in a minimal local setup, then in a larger control
 application.</p></li>
 </ul>
-<p>The example in this section follows that path for a custom stream transmitter
-and receiver. It is still part of the broader
-<a class="reference internal" href="../stream_interface/index.html"><span class="doc">Stream Interface</span></a> story, but the same pattern also applies to
-other custom Rogue extensions.</p>
+<p>This section uses two examples. <code class="docutils literal notranslate"><span class="pre">BitInverter</span></code> introduces stream processing
+and Boost.Python bindings. The complete <code class="docutils literal notranslate"><span class="pre">MyModule</span></code> project in
+<code class="docutils literal notranslate"><span class="pre">docs/src/custom_module/examples/</span></code> pairs a frame generator with a receiver.
+Build that project to follow the PyRogue, EPICS, and GUI walkthroughs.</p>
 <section id="recommended-reading-order">
 <h2>Recommended Reading Order<a class="headerlink" href="#recommended-reading-order" title="Link to this heading"></a></h2>
 <ol class="arabic simple">

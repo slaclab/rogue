@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZmqClient &mdash; Rogue v6.17.0 documentation</title>
+  <title>ZmqClient &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -166,7 +166,7 @@
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">addr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doString</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>C++: <a class="reference internal" href="../../../cpp/interfaces/zmqClient.html#_CPPv4N5rogue10interfaces9ZmqClientE" title="rogue::interfaces::ZmqClient"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">rogue::interfaces::ZmqClient</span></code></a></p>
 <p>Constructs a ZeroMQ client and connects sockets.</p>
-<p>This constructor is a low-level C++ allocation path. Prefer <code class="docutils literal notranslate"><span class="pre">create()</span></code> when shared ownership or Python exposure is required.</p>
+<p>Python subclasses of <code class="docutils literal notranslate"><span class="pre">rogue.interfaces.ZmqClient</span></code> can override <code class="docutils literal notranslate"><span class="pre">_doUpdate()</span></code> to handle subscription updates.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -183,7 +183,7 @@
 <span class="sig-name descname"><span class="pre">setTimeout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">warnTime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">failTime</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rogue.interfaces.ZmqClient.setTimeout" title="Link to this definition"></a></dt>
 <dd><p>C++: <a class="reference internal" href="../../../cpp/interfaces/zmqClient.html#_CPPv4N5rogue10interfaces9ZmqClient10setTimeoutE8uint32_t8uint32_t" title="rogue::interfaces::ZmqClient::setTimeout"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">rogue::interfaces::ZmqClient::setTimeout()</span></code></a></p>
 <p>Sets request timeout behavior.</p>
-<p>The recv loop in <code class="docutils literal notranslate"><span class="pre">send()</span></code> / <code class="docutils literal notranslate"><span class="pre">sendString()</span></code> wakes every <code class="docutils literal notranslate"><span class="pre">warnTime</span></code> milliseconds; on each wake it logs a “still waiting” warning and keeps waiting until the accumulated wait reaches <code class="docutils literal notranslate"><span class="pre">failTime</span></code>, at which point it throws <code class="docutils literal notranslate"><span class="pre">rogue::GeneralError</span></code>. <code class="docutils literal notranslate"><span class="pre">failTime</span> <span class="pre">==</span> <span class="pre">0</span></code> (default) installs no deadline and retries forever, preserving the historic contract that downstream callers (notably <code class="docutils literal notranslate"><span class="pre">pysmurf</span></code>) rely on. Use <code class="docutils literal notranslate"><span class="pre">failTime</span> <span class="pre">==</span> <span class="pre">warnTime</span></code> to fail on the first timeout.</p>
+<p>The receive loop in <code class="docutils literal notranslate"><span class="pre">send()</span></code> / <code class="docutils literal notranslate"><span class="pre">sendString()</span></code> wakes every <code class="docutils literal notranslate"><span class="pre">warnTime</span></code> milliseconds. While retrying, the receive loop logs its first warning once the accumulated wait reaches one second. Subsequent warnings occur when the whole-second wait counter advances by at least 30 seconds. Reaching the failure deadline takes precedence over logging a retry warning. When the accumulated wait reaches a nonzero <code class="docutils literal notranslate"><span class="pre">failTime</span></code>, the loop throws <code class="docutils literal notranslate"><span class="pre">rogue::GeneralError</span></code>. <code class="docutils literal notranslate"><span class="pre">failTime</span> <span class="pre">==</span> <span class="pre">0</span></code> (default) installs no deadline and retries forever, preserving the historic contract that downstream callers (notably <code class="docutils literal notranslate"><span class="pre">pysmurf</span></code>) rely on. Use <code class="docutils literal notranslate"><span class="pre">failTime</span> <span class="pre">==</span> <span class="pre">warnTime</span></code> to fail on the first timeout.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

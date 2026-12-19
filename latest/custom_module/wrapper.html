@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wrapping Custom Module With PyRogue Device &mdash; Rogue v6.17.0 documentation</title>
+  <title>Wrapping Custom Module With PyRogue Device &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../_static/documentation_options.js?v=e4698561"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -130,85 +130,81 @@
              
   <section id="wrapping-custom-module-with-pyrogue-device">
 <span id="custom-wrapper"></span><h1>Wrapping Custom Module With PyRogue Device<a class="headerlink" href="#wrapping-custom-module-with-pyrogue-device" title="Link to this heading"></a></h1>
-<p>The example below builds on <a class="reference internal" href="sourcefile.html#custom-sourcefile"><span class="std std-ref">Custom Module Source</span></a> to show how a PyRogue
-<code class="docutils literal notranslate"><span class="pre">Device</span></code> wraps a custom C++ stream element. The <code class="docutils literal notranslate"><span class="pre">BitInverter</span></code> from the
-source example is intentionally minimal, so this page uses a slightly fuller
-pair of classes (<code class="docutils literal notranslate"><span class="pre">MyCustomSlave</span></code> / <code class="docutils literal notranslate"><span class="pre">MyCustomMaster</span></code> in a module <code class="docutils literal notranslate"><span class="pre">MyModule</span></code>)
-that also expose status counters – demonstrating how C++ accessor methods
-become PyRogue Variables and Commands, alongside the stream connection hooks.</p>
-<p>In practice, this file can be created as <code class="docutils literal notranslate"><span class="pre">MyWrapper.py</span></code> in the same Python
-directory as the shared library produced by <a class="reference internal" href="makefile.html#custom-makefile"><span class="std std-ref">Building The Custom Module</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Source Code For MyWrapper.py</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">rogue</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue</span>
+<p>After <a class="reference internal" href="makefile.html#custom-makefile"><span class="std std-ref">building MyModule</span></a>, use
+<code class="docutils literal notranslate"><span class="pre">docs/src/custom_module/examples/MyWrapper.py</span></code> to expose each C++ endpoint
+as a PyRogue <code class="docutils literal notranslate"><span class="pre">Device</span></code>. The wrapper maps the counters to read-only Variables,
+the frame size to a writable Variable, and <code class="docutils literal notranslate"><span class="pre">myFrameGen()</span></code> to a Command.
+The stream hooks let the scripts connect the devices with <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">MyModule</span>
+
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyCustomSlave</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">Device</span><span class="p">):</span>
 
-   <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span> <span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 
-       <span class="n">pyrogue</span><span class="o">.</span><span class="n">Device</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'My Custom Stream Slave'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">pyrogue</span><span class="o">.</span><span class="n">Device</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'My Custom Stream Slave'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-       <span class="c1"># Create the underlying C++ slave object from MyModule</span>
-       <span class="bp">self</span><span class="o">.</span><span class="n">_mySlave</span> <span class="o">=</span> <span class="n">MyModule</span><span class="o">.</span><span class="n">MyCustomSlave</span><span class="p">()</span>
+        <span class="c1"># Create the underlying C++ slave object from MyModule</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mySlave</span> <span class="o">=</span> <span class="n">MyModule</span><span class="o">.</span><span class="n">MyCustomSlave</span><span class="p">()</span>
 
-       <span class="c1"># Add read only frame count variable</span>
-       <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'FrameCount'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Total Frames Received'</span><span class="p">,</span>
-                                      <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                                      <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mySlave</span><span class="o">.</span><span class="n">getFrameCount</span><span class="p">))</span>
+        <span class="c1"># Add read only frame count variable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'FrameCount'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Total Frames Received'</span><span class="p">,</span>
+                                       <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                                       <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mySlave</span><span class="o">.</span><span class="n">getFrameCount</span><span class="p">))</span>
 
-       <span class="c1"># Add read only byte count variable</span>
-       <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'ByteCount'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Total Bytes Received'</span><span class="p">,</span>
-                                      <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                                      <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mySlave</span><span class="o">.</span><span class="n">getTotalBytes</span><span class="p">))</span>
+        <span class="c1"># Add read only byte count variable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'ByteCount'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Total Bytes Received'</span><span class="p">,</span>
+                                       <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                                       <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mySlave</span><span class="o">.</span><span class="n">getTotalBytes</span><span class="p">))</span>
 
-   <span class="c1"># Method called by streamConnect and streamConnectBiDir to access slave</span>
-   <span class="k">def</span><span class="w"> </span><span class="nf">_getStreamSlave</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-       <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mySlave</span>
+    <span class="c1"># Method called by streamConnect and streamConnectBiDir to access slave</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_getStreamSlave</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mySlave</span>
 
-   <span class="c1"># Support &lt;&lt; operator</span>
-   <span class="k">def</span><span class="w"> </span><span class="fm">__lshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
-       <span class="n">pyrogue</span><span class="o">.</span><span class="n">streamConnect</span><span class="p">(</span><span class="n">other</span><span class="p">,</span><span class="bp">self</span><span class="p">)</span>
-       <span class="k">return</span> <span class="n">other</span>
+    <span class="c1"># Support &lt;&lt; operator</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__lshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="n">pyrogue</span><span class="o">.</span><span class="n">streamConnect</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">other</span>
+
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyCustomMaster</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">Device</span><span class="p">):</span>
 
-   <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span> <span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 
-       <span class="n">pyrogue</span><span class="o">.</span><span class="n">Device</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'My Custom Stream Master'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">pyrogue</span><span class="o">.</span><span class="n">Device</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'My Custom Stream Master'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-       <span class="c1"># Create the underlying C++ master object from MyModule</span>
-       <span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span> <span class="o">=</span> <span class="n">MyModule</span><span class="o">.</span><span class="n">MyCustomMaster</span><span class="p">()</span>
+        <span class="c1"># Create the underlying C++ master object from MyModule</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span> <span class="o">=</span> <span class="n">MyModule</span><span class="o">.</span><span class="n">MyCustomMaster</span><span class="p">()</span>
 
-       <span class="c1"># Add read only frame count variable</span>
-       <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'FrameCount'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Total Frames Received'</span><span class="p">,</span>
-                                      <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                                      <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">getFrameCount</span><span class="p">))</span>
+        <span class="c1"># Add read only frame count variable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'FrameCount'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Total Frames Sent'</span><span class="p">,</span>
+                                       <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                                       <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">getFrameCount</span><span class="p">))</span>
 
-       <span class="c1"># Add read only byte count variable</span>
-       <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'ByteCount'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Total Bytes Received'</span><span class="p">,</span>
-                                      <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                                      <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">getTotalBytes</span><span class="p">))</span>
+        <span class="c1"># Add read only byte count variable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'ByteCount'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Total Bytes Sent'</span><span class="p">,</span>
+                                       <span class="n">mode</span><span class="o">=</span><span class="s1">'RO'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                                       <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">getTotalBytes</span><span class="p">))</span>
 
-       <span class="c1"># Add read write frame size variable</span>
-       <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'FrameSize'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Transmit Frame Size'</span><span class="p">,</span>
-                                      <span class="n">mode</span><span class="o">=</span><span class="s1">'RW'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                                      <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">getFrameSize</span><span class="p">,</span>
-                                      <span class="n">localSet</span><span class="o">=</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">setFrameSize</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+        <span class="c1"># Add read write frame size variable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'FrameSize'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Transmit Frame Size'</span><span class="p">,</span>
+                                       <span class="n">mode</span><span class="o">=</span><span class="s1">'RW'</span><span class="p">,</span> <span class="n">pollInterval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                                       <span class="n">localGet</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">getFrameSize</span><span class="p">,</span>
+                                       <span class="n">localSet</span><span class="o">=</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">setFrameSize</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
 
-       <span class="c1"># Frame generation command</span>
-       <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalCommand</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'MyFrameGen'</span><span class="p">,</span><span class="n">description</span><span class="o">=</span><span class="s1">'Generate a single frame'</span><span class="p">,</span>
-                                     <span class="n">function</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">myFrameGen</span><span class="p">))</span>
+        <span class="c1"># Frame generation command</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyrogue</span><span class="o">.</span><span class="n">LocalCommand</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'MyFrameGen'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'Generate a single frame'</span><span class="p">,</span>
+                                      <span class="n">function</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span><span class="o">.</span><span class="n">myFrameGen</span><span class="p">))</span>
 
-   <span class="c1"># Method called by streamConnect and streamConnectBiDir to access master</span>
-   <span class="k">def</span><span class="w"> </span><span class="nf">_getStreamMaster</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-       <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span>
+    <span class="c1"># Method called by streamConnect and streamConnectBiDir to access master</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_getStreamMaster</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_myMast</span>
 
-   <span class="c1"># Support &gt;&gt; operator</span>
-   <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
-       <span class="n">pyrogue</span><span class="o">.</span><span class="n">streamConnect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">)</span>
-       <span class="k">return</span> <span class="n">other</span>
+    <span class="c1"># Support &gt;&gt; operator</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="n">pyrogue</span><span class="o">.</span><span class="n">streamConnect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">other</span>
 </pre></div>
 </div>
 <section id="related-topics">

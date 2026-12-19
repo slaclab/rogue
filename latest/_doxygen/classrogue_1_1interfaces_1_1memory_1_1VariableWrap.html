@@ -468,7 +468,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Internal Boost.Python wrapper for <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Variable.html" title="Memory variable descriptor and typed accessor facade.">rogue::interfaces::memory::Variable</a></code>. Enables Python subclasses to override variable-update behavior and bridge Python value objects to/from the C++ variable storage representation. </p>
 <p>This wrapper is an internal binding adapter and not a primary C++ API surface. It is registered by <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Variable.html#aea054996c367aa1cf62bc043d6b7b04a" title="Registers Python bindings for this class.">setup_python()</a></code> under the base class name. </p>
 
-<p class="definition">Definition at line <a class="el" href="Variable_8h_source.html#l01098">1098</a> of file <a class="el" href="Variable_8h_source.html">Variable.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Variable_8h_source.html#l01103">1103</a> of file <a class="el" href="Variable_8h_source.html">Variable.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a72567041c0dc06de11366d84b6f9c0e4" name="a72567041c0dc06de11366d84b6f9c0e4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a72567041c0dc06de11366d84b6f9c0e4">&#9670;&#160;</a></span>VariableWrap()</h2>
@@ -707,8 +707,8 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Gets value from RemoteVariable. </p>
 <p>Get value from RemoteVariable.</p>
-<p>Copy the shadow memory value into the passed byte array.</p>
-<p>Exposed as <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1VariableWrap.html#a0766376f9792779e89383659a18d5237" title="Gets value from RemoteVariable.">get()</a> method to Python</p>
+<p>Converts the shadow memory value to a Python object using the getter selected by the variable's model and returns it. Returns None when no getter is configured.</p>
+<p>Exposed as <code>_get()</code> in Python.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">index</td><td>Index of value, -1 to get full list. </td></tr>
@@ -781,8 +781,8 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Sets value from RemoteVariable. </p>
 <p>Set value from RemoteVariable.</p>
-<p>Set the internal shadow memory with the requested variable value</p>
-<p>Exposed as <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1VariableWrap.html#ac4a406e482b23db29824e33101c26199" title="Sets value from RemoteVariable.">set()</a> method to Python</p>
+<p>Converts the Python value to shadow memory using the setter selected by the variable's model. The call returns without updating shadow memory if the setter pointer is null or the owning block has blocked Python transactions.</p>
+<p>Exposed as <code>_set()</code> in Python.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">value</td><td><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Variable.html" title="Memory variable descriptor and typed accessor facade.">Variable</a> value. </td></tr>

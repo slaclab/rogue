@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Building The Custom Module &mdash; Rogue v6.17.0 documentation</title>
+  <title>Building The Custom Module &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../_static/documentation_options.js?v=e4698561"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -130,76 +130,43 @@
              
   <section id="building-the-custom-module">
 <span id="custom-makefile"></span><h1>Building The Custom Module<a class="headerlink" href="#building-the-custom-module" title="Link to this heading"></a></h1>
-<p>The example below shows a custom <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> for building a Rogue module
-against an existing Rogue installation. <code class="docutils literal notranslate"><span class="pre">ROGUE_DIR</span></code> can be used when Rogue
-is installed in a non-standard location rather than in Miniforge, Docker, or a
-system path.</p>
-<p>Replace MyModule with your module name globally in this file.</p>
-<p>This file assumes that <code class="docutils literal notranslate"><span class="pre">MyModule.cpp</span></code> exists in the <strong>src</strong> subdirectory
-relative to the project root. It can be used to compile the
-<a class="reference internal" href="sourcefile.html#custom-sourcefile"><span class="std std-ref">Custom Module Source</span></a> with the following commands:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>mkdir<span class="w"> </span>build
-$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
-$<span class="w"> </span>cmake<span class="w"> </span>..
-$<span class="w"> </span>make
+<p>Build the <a class="reference internal" href="sourcefile.html#custom-frame-endpoints"><span class="std std-ref">Frame Generator And Receiver</span></a> with a Python-enabled Rogue
+installation, CMake, and a C++14 compiler. Use the same Python environment
+you used to build Rogue. For a repository-local install, first run
+<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">build/setup_rogue.sh</span></code> from the Rogue repository root.</p>
+<p>From the repository root, run these commands in the shell you will use for
+the rest of the walkthrough.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>docs/src/custom_module/examples<span class="w"> </span>-B<span class="w"> </span>build/custom_module
+cmake<span class="w"> </span>--build<span class="w"> </span>build/custom_module
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build/custom_module</span><span class="si">${</span><span class="nv">PYTHONPATH</span><span class="p">:+:</span><span class="nv">$PYTHONPATH</span><span class="si">}</span><span class="s2">"</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import rogue, MyModule; print(MyModule.__file__)'</span>
 </pre></div>
 </div>
-<p>The output shared library <code class="docutils literal notranslate"><span class="pre">MyModule.so</span></code> will be created in the <strong>python</strong>
-subdirectory. That directory needs to be included in <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>.</p>
-<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># Source for CMakeLists.txt</span>
+<p>The last command prints the path to the compiled extension. Importing
+<code class="docutils literal notranslate"><span class="pre">rogue</span></code> first registers the stream base classes with Boost.Python.
+The example scripts import <code class="docutils literal notranslate"><span class="pre">pyrogue</span></code>, which also loads <code class="docutils literal notranslate"><span class="pre">rogue</span></code>.</p>
+<p>The project in <code class="docutils literal notranslate"><span class="pre">docs/src/custom_module/examples/</span></code> uses this
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> with <code class="docutils literal notranslate"><span class="pre">src/MyModule.cpp</span></code>. You can copy that directory
+to build the example separately.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.15</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
 
-<span class="c"># Add support for building in conda environment</span>
-<span class="nb">if</span><span class="w"> </span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{CONDA_PREFIX}</span><span class="p">)</span>
-<span class="w">   </span><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_PREFIX_PATH</span><span class="w"> </span><span class="s2">"$ENV{CONDA_PREFIX}"</span><span class="p">)</span>
-<span class="w">   </span><span class="nb">link_directories</span><span class="p">(</span><span class="o">$ENV{</span><span class="nv">CONDA_PREFIX</span><span class="o">}</span><span class="s">/lib</span><span class="p">)</span>
+<span class="nb">if</span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{CONDA_PREFIX}</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">list</span><span class="p">(</span><span class="s">APPEND</span><span class="w"> </span><span class="s">CMAKE_PREFIX_PATH</span><span class="w"> </span><span class="s2">"$ENV{CONDA_PREFIX}"</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+<span class="nb">if</span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{ROGUE_DIR}</span><span class="w"> </span><span class="s">AND</span><span class="w"> </span><span class="s">NOT</span><span class="w"> </span><span class="s">Rogue_DIR</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">set</span><span class="p">(</span><span class="s">Rogue_DIR</span><span class="w"> </span><span class="s2">"$ENV{ROGUE_DIR}/lib"</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">Rogue</span><span class="w"> </span><span class="s">CONFIG</span><span class="w"> </span><span class="s">REQUIRED</span><span class="w"> </span><span class="s">HINTS</span><span class="w"> </span><span class="s2">"$ENV{CONDA_PREFIX}/lib"</span><span class="p">)</span>
+<span class="nb">if</span><span class="p">(</span><span class="s">NO_PYTHON</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">message</span><span class="p">(</span><span class="s">FATAL_ERROR</span><span class="w"> </span><span class="s2">"MyModule requires a Python-enabled Rogue installation"</span><span class="p">)</span>
 <span class="nb">endif</span><span class="p">()</span>
 
-<span class="c"># Check cmake version</span>
-<span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.15</span><span class="p">)</span>
-<span class="nb">include</span><span class="p">(</span><span class="s">InstallRequiredSystemLibraries</span><span class="p">)</span>
-
-<span class="c"># Project name, Replace with your name</span>
-<span class="nb">project</span><span class="w"> </span><span class="p">(</span><span class="s">MyModule</span><span class="p">)</span>
-
-<span class="c"># C/C++</span>
-<span class="nb">enable_language</span><span class="p">(</span><span class="s">CXX</span><span class="p">)</span>
-<span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_CXX_FLAGS</span><span class="w"> </span><span class="s2">"${CMAKE_CXX_FLAGS} -Wno-deprecated"</span><span class="p">)</span>
-<span class="nb">add_definitions</span><span class="p">(</span><span class="s">-D__STDC_FORMAT_MACROS</span><span class="p">)</span>
-
-<span class="c"># Rogue is built as C++14; match it so the ABI is compatible. Do not also</span>
-<span class="c"># pass a -std= flag in CMAKE_CXX_FLAGS -- CMAKE_CXX_STANDARD is the single</span>
-<span class="c"># source of truth for the language standard.</span>
-<span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_CXX_STANDARD</span><span class="w"> </span><span class="s">14</span><span class="p">)</span>
-<span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_SKIP_BUILD_RPATH</span><span class="w"> </span><span class="s">TRUE</span><span class="p">)</span>
-<span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_BUILD_WITH_INSTALL_RPATH</span><span class="w"> </span><span class="s">FALSE</span><span class="p">)</span>
-<span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_INSTALL_RPATH_USE_LINK_PATH</span><span class="w"> </span><span class="s">FALSE</span><span class="p">)</span>
-
-<span class="c">#####################################</span>
-<span class="c"># Find Rogue &amp; Support Libraries</span>
-<span class="c">#####################################</span>
-<span class="nb">if</span><span class="w"> </span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{ROGUE_DIR}</span><span class="p">)</span>
-<span class="w">   </span><span class="nb">set</span><span class="p">(</span><span class="s">Rogue_DIR</span><span class="w"> </span><span class="o">$ENV{</span><span class="nv">ROGUE_DIR</span><span class="o">}</span><span class="s">/lib</span><span class="p">)</span>
-<span class="nb">else</span><span class="p">()</span>
-<span class="w">   </span><span class="nb">set</span><span class="p">(</span><span class="s">Rogue_DIR</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_PREFIX_PATH</span><span class="o">}</span><span class="s">/lib</span><span class="p">)</span>
-<span class="nb">endif</span><span class="p">()</span>
-<span class="nb">find_package</span><span class="p">(</span><span class="s">Rogue</span><span class="p">)</span>
-
-<span class="c">#####################################</span>
-<span class="c"># Setup build</span>
-<span class="c">#####################################</span>
-
-<span class="c"># Include files</span>
-<span class="nb">include_directories</span><span class="p">(</span><span class="o">${</span><span class="nv">ROGUE_INCLUDE_DIRS</span><span class="o">}</span><span class="p">)</span>
-
-<span class="c"># Create rogue python library, point to your source file</span>
-<span class="nb">add_library</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">src/MyModule.cpp</span><span class="p">)</span>
-
-<span class="c"># Set output to TOP/lib, remove lib prefix</span>
-<span class="nb">set_target_properties</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">LIBRARY_OUTPUT_DIRECTORY</span><span class="w"> </span><span class="o">${</span><span class="nv">PROJECT_SOURCE_DIR</span><span class="o">}</span><span class="s">/python</span><span class="p">)</span>
-<span class="nb">set_target_properties</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">PREFIX</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
-
-<span class="c"># Link to rogue core</span>
-<span class="nb">TARGET_LINK_LIBRARIES</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">LINK_PUBLIC</span><span class="w"> </span><span class="o">${</span><span class="nv">ROGUE_LIBRARIES</span><span class="o">}</span><span class="p">)</span>
+<span class="c"># Resolve Python symbols through the running interpreter, including on macOS.</span>
+<span class="nb">Python3_add_library</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">MODULE</span><span class="w"> </span><span class="s">src/MyModule.cpp</span><span class="p">)</span>
+<span class="nb">set_target_properties</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">CXX_STANDARD</span><span class="w"> </span><span class="s">14</span><span class="w"> </span><span class="s">CXX_STANDARD_REQUIRED</span><span class="w"> </span><span class="s">ON</span><span class="p">)</span>
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="o">${</span><span class="nv">ROGUE_INCLUDE_DIRS</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="o">${</span><span class="nv">ROGUE_LIBRARIES_ONLY</span><span class="o">}</span><span class="w"> </span><span class="o">${</span><span class="nv">Boost_LIBRARIES</span><span class="o">}</span><span class="p">)</span>
 </pre></div>
 </div>
 <section id="how-find-package-rogue-works">
@@ -209,13 +176,13 @@ installs into <code class="docutils literal notranslate"><span class="pre">&lt;i
 dependencies (Boost, Python, NumPy, ZeroMQ, BZip2) and then defines the variables
 this <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> consumes:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">ROGUE_INCLUDE_DIRS</span></code> – Rogue headers <strong>plus</strong> all dependency include paths.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ROGUE_LIBRARIES</span></code> – the Rogue core library <strong>plus</strong> all dependency libraries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROGUE_INCLUDE_DIRS</span></code> supplies the Rogue and dependency headers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROGUE_LIBRARIES_ONLY</span></code> selects the Rogue core library. The example links
+Boost.Python explicitly and uses <code class="docutils literal notranslate"><span class="pre">Python3_add_library</span></code> to resolve Python
+symbols through the interpreter. This avoids loading a second Python runtime
+on macOS.</p></li>
 </ul>
-<p>Use those two for the common case (a Python-loadable module or an application
-that links the full stack). Variants that expose only Rogue itself
-(<code class="docutils literal notranslate"><span class="pre">ROGUE_INCLUDE_ONLY</span></code> / <code class="docutils literal notranslate"><span class="pre">ROGUE_LIBRARIES_ONLY</span></code>), along with <code class="docutils literal notranslate"><span class="pre">ROGUE_DIR</span></code> and
-<code class="docutils literal notranslate"><span class="pre">ROGUE_VERSION</span></code>, are documented in <a class="reference internal" href="rogueconfig.html#custom-rogueconfig"><span class="std std-ref">The RogueConfig.cmake Package</span></a>.</p>
+<p>See <a class="reference internal" href="rogueconfig.html#custom-rogueconfig"><span class="std std-ref">The RogueConfig.cmake Package</span></a> for the other exported variables.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Rogue_DIR</span></code> tells CMake which directory contains <code class="docutils literal notranslate"><span class="pre">RogueConfig.cmake</span></code>. The
 example resolves it from the <code class="docutils literal notranslate"><span class="pre">ROGUE_DIR</span></code> environment variable (set by
 <code class="docutils literal notranslate"><span class="pre">setup_rogue.sh</span></code>) or from <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code> for conda/system installs.</p>

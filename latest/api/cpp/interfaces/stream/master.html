@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Master &mdash; Rogue v6.17.0 documentation</title>
+  <title>Master &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -161,7 +161,7 @@
 <p>This C++ class is also exported into Python as <code class="docutils literal notranslate"><span class="pre">rogue.interfaces.stream.Master</span></code>.</p>
 <p>Python API page:
 - <a class="reference internal" href="../../../python/rogue/interfaces/stream/master.html"><span class="doc">Master</span></a></p>
-<p>objects in C++ are referenced by the following shared pointer typedef:</p>
+<p>Master objects in C++ are referenced by the following shared pointer typedef:</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N5rogue10interfaces6stream9MasterPtrE">
 <span id="_CPPv3N5rogue10interfaces6stream9MasterPtrE"></span><span id="_CPPv2N5rogue10interfaces6stream9MasterPtrE"></span><span id="rogue::interfaces::stream::MasterPtr"></span><span class="target" id="namespacerogue_1_1interfaces_1_1stream_1a5e1c0c07c5beb7b2734a2821d022c530"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">rogue</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5rogue10interfaces6stream6MasterE" title="rogue::interfaces::stream::Master"><span class="n"><span class="pre">Master</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">rogue</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">MasterPtr</span></span></span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream9MasterPtrE" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/stream_2Master_8h_source.html#l00230"><span class="pre">[header]</span></a></dt>
@@ -282,7 +282,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N5rogue10interfaces6stream6Master4stopEv">
 <span id="_CPPv3N5rogue10interfaces6stream6Master4stopEv"></span><span id="_CPPv2N5rogue10interfaces6stream6Master4stopEv"></span><span id="rogue::interfaces::stream::Master::stop"></span><span class="target" id="classrogue_1_1interfaces_1_1stream_1_1Master_1a212b04404a6767dddd1e58ba8298cf9e"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5rogue10interfaces6stream6Master4stopEv" title="Link to this definition"></a><br /> <a class="rogue-source-link reference external" href="../../../../_doxygen/stream_2Master_8h_source.html#l00195"><span class="pre">[header]</span></a> <a class="rogue-source-link reference external" href="../../../../_doxygen/stream_2Master_8cpp_source.html#l00119"><span class="pre">[impl]</span></a></dt>
 <dd><p>Stops frame generation and shuts down associated threads. </p>
-<p>Exposed as <code class="docutils literal notranslate"><a class="reference internal" href="#classrogue_1_1interfaces_1_1stream_1_1Master_1a212b04404a6767dddd1e58ba8298cf9e"><span class="std std-ref"><span class="pre">stop()</span></span></a></code> in Python.</p>
+<p>Exposed as <code class="docutils literal notranslate"><span class="pre">_stop()</span></code> in Python.</p>
 <p>This is the primary subclass hook on <code class="docutils literal notranslate"><a class="reference internal" href="#classrogue_1_1interfaces_1_1stream_1_1Master"><span class="std std-ref"><span class="pre">Master</span></span></a></code>. Override when the subclass owns background activity or transport resources that require deterministic shutdown. </p>
 </dd></dl>
 

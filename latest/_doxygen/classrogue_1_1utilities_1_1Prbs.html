@@ -117,9 +117,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2460396faae5d8fd85f45bfce00a5235" id="r_a2460396faae5d8fd85f45bfce00a5235"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1utilities_1_1Prbs.html#a2460396faae5d8fd85f45bfce00a5235">setTaps</a> (uint32_t tapCnt, uint8_t *taps)</td></tr>
 <tr class="memdesc:a2460396faae5d8fd85f45bfce00a5235"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures LFSR taps.  <br /></td></tr>
 <tr class="separator:a2460396faae5d8fd85f45bfce00a5235"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aea342bc192c60f706c2f36f43ddbade8" id="r_aea342bc192c60f706c2f36f43ddbade8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1utilities_1_1Prbs.html#aea342bc192c60f706c2f36f43ddbade8">setTapsPy</a> (boost::python::object p)</td></tr>
-<tr class="memdesc:aea342bc192c60f706c2f36f43ddbade8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures LFSR taps from a Python sequence.  <br /></td></tr>
-<tr class="separator:aea342bc192c60f706c2f36f43ddbade8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa32f59d6dad75868689b027214f66555" id="r_aa32f59d6dad75868689b027214f66555"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1utilities_1_1Prbs.html#aa32f59d6dad75868689b027214f66555">setTapsPy</a> (boost::python::object taps)</td></tr>
+<tr class="memdesc:aa32f59d6dad75868689b027214f66555"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures LFSR taps from a contiguous bytes-like object.  <br /></td></tr>
+<tr class="separator:aa32f59d6dad75868689b027214f66555"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9ff512d80bb9fa4230aef876e75a1e7a" id="r_a9ff512d80bb9fa4230aef876e75a1e7a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1utilities_1_1Prbs.html#a9ff512d80bb9fa4230aef876e75a1e7a">sendCount</a> (bool state)</td></tr>
 <tr class="memdesc:a9ff512d80bb9fa4230aef876e75a1e7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables transmission of sequence counters in payload.  <br /></td></tr>
 <tr class="separator:a9ff512d80bb9fa4230aef876e75a1e7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -434,7 +434,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classrogue_1_1interfaces_1_1stream_1_1Slave.html#ada9c9da8e59d974e991007d1baa547e4">rogue::interfaces::stream::Slave</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Prbs_8cpp_source.html#l00422">422</a> of file <a class="el" href="Prbs_8cpp_source.html">Prbs.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Prbs_8cpp_source.html#l00440">440</a> of file <a class="el" href="Prbs_8cpp_source.html">Prbs.cpp</a>.</p>
 
 </div>
 </div>
@@ -581,7 +581,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Prbs_8cpp_source.html#l00347">347</a> of file <a class="el" href="Prbs_8cpp_source.html">Prbs.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Prbs_8cpp_source.html#l00365">365</a> of file <a class="el" href="Prbs_8cpp_source.html">Prbs.cpp</a>.</p>
 
 </div>
 </div>
@@ -1010,8 +1010,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="aea342bc192c60f706c2f36f43ddbade8" name="aea342bc192c60f706c2f36f43ddbade8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aea342bc192c60f706c2f36f43ddbade8">&#9670;&#160;</a></span>setTapsPy()</h2>
+<a id="aa32f59d6dad75868689b027214f66555" name="aa32f59d6dad75868689b027214f66555"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa32f59d6dad75868689b027214f66555">&#9670;&#160;</a></span>setTapsPy()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1020,17 +1020,17 @@ Additional Inherited Members</h2></td></tr>
           <td class="memname">void rogue::utilities::Prbs::setTapsPy </td>
           <td>(</td>
           <td class="paramtype">boost::python::object&#160;</td>
-          <td class="paramname"><em>p</em></td><td>)</td>
+          <td class="paramname"><em>taps</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Configures LFSR taps from a Python sequence. </p>
+<p>Configures LFSR taps from a contiguous bytes-like object. </p>
 <p>Set taps, python.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">p</td><td>Python object containing tap values. </td></tr>
+    <tr><td class="paramname">taps</td><td>One tap index per byte, for example <code>bytes([1, 2, 6, 31])</code>. </td></tr>
   </table>
   </dd>
 </dl>
@@ -1093,7 +1093,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Registers Python bindings for this class. </p>
 
-<p class="definition">Definition at line <a class="el" href="Prbs_8cpp_source.html#l00535">535</a> of file <a class="el" href="Prbs_8cpp_source.html">Prbs.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Prbs_8cpp_source.html#l00553">553</a> of file <a class="el" href="Prbs_8cpp_source.html">Prbs.cpp</a>.</p>
 
 </div>
 </div>

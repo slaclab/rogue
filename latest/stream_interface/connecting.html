@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Connecting Streams &mdash; Rogue v6.17.0 documentation</title>
+  <title>Connecting Streams &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../_static/documentation_options.js?v=e4698561"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -159,14 +159,38 @@ reads like a pipeline.</p>
 </section>
 <section id="c-usage">
 <h3>C++ Usage<a class="headerlink" href="#c-usage" title="Link to this heading"></a></h3>
-<p>In C++, operator syntax works the same way, but chained expressions require
-pointer dereferencing and can become harder to read.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="o">*</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="o">*</span><span class="n">src</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">fifo</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">writer</span><span class="o">-&gt;</span><span class="n">getChannel</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-<span class="o">*</span><span class="n">epA</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">epB</span><span class="p">;</span>
+<p>In C++, use <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> to connect one link at a time. Dereference the
+left operand to call the stream object’s operator. Here the splitter acts as
+a slave when it receives frames from the combiner and as a master when it
+sends frames to the sink.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/protocols/batcher/CombinerV1.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/protocols/batcher/SplitterV1.h&gt;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">ris</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">interfaces</span><span class="o">::</span><span class="nn">stream</span><span class="p">;</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">rpb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">protocols</span><span class="o">::</span><span class="nn">batcher</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">combiner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rpb</span><span class="o">::</span><span class="n">CombinerV1</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">splitter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rpb</span><span class="o">::</span><span class="n">SplitterV1</span><span class="o">::</span><span class="n">create</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ris</span><span class="o">::</span><span class="n">MasterPtr</span><span class="w"> </span><span class="n">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">combiner</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ris</span><span class="o">::</span><span class="n">SlavePtr</span><span class="w"> </span><span class="n">dst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ris</span><span class="o">::</span><span class="n">Slave</span><span class="o">::</span><span class="n">create</span><span class="p">();</span>
+
+<span class="w">    </span><span class="o">*</span><span class="n">splitter</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">src</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">splitter</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">dst</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
 </pre></div>
 </div>
-<p>For readability, many users prefer helper macros from
-<code class="docutils literal notranslate"><span class="pre">#include</span> <span class="pre">&quot;rogue/Helpers.h&quot;</span></code>:</p>
+<p>The right operand binds to a non-const reference, <code class="docutils literal notranslate"><span class="pre">MasterPtr&amp;</span></code> for <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">SlavePtr&amp;</span></code> for <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code>. Use a named pointer of the required type.
+For example, passing <code class="docutils literal notranslate"><span class="pre">combiner</span></code> directly would create a temporary
+<code class="docutils literal notranslate"><span class="pre">MasterPtr</span></code> that cannot bind to <code class="docutils literal notranslate"><span class="pre">MasterPtr&amp;</span></code>.</p>
+<p>Each operator returns a reference to that base pointer. Even when the
+destination is a splitter, <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> returns a <code class="docutils literal notranslate"><span class="pre">SlavePtr&amp;</span></code>, so the next
+<code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> cannot access the splitter’s <code class="docutils literal notranslate"><span class="pre">Master</span></code> interface. Likewise, <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code>
+returns a <code class="docutils literal notranslate"><span class="pre">MasterPtr&amp;</span></code> that exposes no <code class="docutils literal notranslate"><span class="pre">Slave</span></code> interface.</p>
+<p>The helper macros in <code class="docutils literal notranslate"><span class="pre">rogue/Helpers.h</span></code> call <code class="docutils literal notranslate"><span class="pre">addSlave()</span></code> and also accept
+derived pointers and temporary results such as <code class="docutils literal notranslate"><span class="pre">writer-&gt;getChannel(0)</span></code>.</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">rogueStreamConnect</span><span class="p">(</span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">fifo</span><span class="p">);</span>
 <span class="n">rogueStreamConnect</span><span class="p">(</span><span class="n">fifo</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">);</span>
 <span class="n">rogueStreamConnect</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="n">writer</span><span class="o">-&gt;</span><span class="n">getChannel</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
@@ -224,6 +248,7 @@ secondary branch for reduced-rate diagnostics.</p>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/interfaces/stream/Fifo.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/interfaces/stream/RateDrop.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/utilities/fileio/StreamWriter.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/utilities/fileio/StreamWriterChannel.h"</span>
 
 <span class="k">namespace</span><span class="w"> </span><span class="nn">rha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">hardware</span><span class="o">::</span><span class="nn">axi</span><span class="p">;</span>
 <span class="k">namespace</span><span class="w"> </span><span class="nn">ris</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">interfaces</span><span class="o">::</span><span class="nn">stream</span><span class="p">;</span>
@@ -245,10 +270,6 @@ secondary branch for reduced-rate diagnostics.</p>
 <span class="w">   </span><span class="n">rogueStreamConnect</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="n">writer</span><span class="o">-&gt;</span><span class="n">getChannel</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span>
 <span class="w">   </span><span class="n">rogueStreamConnect</span><span class="p">(</span><span class="n">dma</span><span class="p">,</span><span class="w"> </span><span class="n">debug</span><span class="p">);</span>
 
-<span class="w">   </span><span class="c1">// Equivalent operator-style form:</span>
-<span class="w">   </span><span class="c1">// *(*(*dma &gt;&gt; fifo) &gt;&gt; rate) &gt;&gt; writer-&gt;getChannel(1);</span>
-<span class="w">   </span><span class="c1">// *dma &gt;&gt; debug;</span>
-
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -257,11 +278,9 @@ secondary branch for reduced-rate diagnostics.</p>
 </section>
 <section id="bi-directional-links-dma-tcp-bridge">
 <h2>Bi-directional links (DMA &lt;-&gt; TCP bridge)<a class="headerlink" href="#bi-directional-links-dma-tcp-bridge" title="Link to this heading"></a></h2>
-<p>When both endpoints implement stream master and stream slave behavior, <code class="docutils literal notranslate"><span class="pre">==</span></code>
-creates symmetric links in both directions.</p>
-<p>This is common for bridge-style endpoints such as TCP links, where transmit and
-receive paths both need to be wired. Using <code class="docutils literal notranslate"><span class="pre">==</span></code> keeps the two directions
-paired and avoids accidentally connecting only half of the link.</p>
+<p>Both endpoints of a DMA-to-TCP bridge act as a master and a slave. Use
+<code class="docutils literal notranslate"><span class="pre">==</span></code> in Python or <code class="docutils literal notranslate"><span class="pre">rogueStreamConnectBiDir</span></code> in C++ to connect both
+directions in one step.</p>
 <section id="id1">
 <h3>Python<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyrogue</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pr</span>
@@ -278,6 +297,9 @@ paired and avoids accidentally connecting only half of the link.</p>
 </section>
 <section id="id2">
 <h3>C++<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>The C++ stream <code class="docutils literal notranslate"><span class="pre">operator==</span></code> requires a dereferenced master on the left and
+a named <code class="docutils literal notranslate"><span class="pre">SlavePtr</span></code> on the right. Applying <code class="docutils literal notranslate"><span class="pre">==</span></code> directly to two shared
+pointers attempts a pointer comparison.</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/Helpers.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/hardware/axi/AxiStreamDma.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/interfaces/stream/TcpClient.h"</span>
@@ -289,8 +311,7 @@ paired and avoids accidentally connecting only half of the link.</p>
 <span class="w">   </span><span class="k">auto</span><span class="w"> </span><span class="n">dma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rha</span><span class="o">::</span><span class="n">AxiStreamDma</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"/dev/datadev_0"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
 <span class="w">   </span><span class="k">auto</span><span class="w"> </span><span class="n">net</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ris</span><span class="o">::</span><span class="n">TcpClient</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"192.168.1.10"</span><span class="p">,</span><span class="w"> </span><span class="mi">8000</span><span class="p">);</span>
 
-<span class="w">   </span><span class="o">*</span><span class="n">dma</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">net</span><span class="p">;</span>
-<span class="w">   </span><span class="c1">// or: rogueStreamConnectBiDir(dma, net);</span>
+<span class="w">   </span><span class="n">rogueStreamConnectBiDir</span><span class="p">(</span><span class="n">dma</span><span class="p">,</span><span class="w"> </span><span class="n">net</span><span class="p">);</span>
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>

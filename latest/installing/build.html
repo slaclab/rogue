@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Building Rogue From Source &mdash; Rogue v6.17.0 documentation</title>
+  <title>Building Rogue From Source &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../_static/documentation_options.js?v=e4698561"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,7 +141,12 @@ Miniforge or Docker paths instead.</p>
 <li><p>Boost &gt;= 1.58</p></li>
 <li><p>Python3 &gt;= 3.9</p></li>
 <li><p>Bz2</p></li>
+<li><p>libibverbs (rdma-core)</p></li>
 </ul>
+<p>RoCEv2 support is enabled by default on Linux and requires the <code class="docutils literal notranslate"><span class="pre">libibverbs</span></code>
+headers and library from <code class="docutils literal notranslate"><span class="pre">rdma-core</span></code>. CMake fails at configure time when they
+are missing. If you do not need RoCEv2, install without <code class="docutils literal notranslate"><span class="pre">rdma-core</span></code> and pass
+<code class="docutils literal notranslate"><span class="pre">-DNO_ROCEV2=ON</span></code> to <code class="docutils literal notranslate"><span class="pre">cmake</span></code> in the install steps below.</p>
 <section id="package-manager-install">
 <h3>Package Manager Install<a class="headerlink" href="#package-manager-install" title="Link to this heading"></a></h3>
 <section id="debian-based-systems-ubuntu-22-04-or-later">
@@ -150,6 +155,7 @@ Miniforge or Docker paths instead.</p>
 $ sudo apt install python3
 $ sudo apt install libboost-all-dev
 $ sudo apt install libbz2-dev
+$ sudo apt install libibverbs-dev rdma-core
 $ sudo apt install python3-pip
 $ sudo apt install git
 $ sudo apt install libzmq3-dev
@@ -165,6 +171,7 @@ $ sudo dnf install -y python3
 $ sudo dnf install -y boost-devel
 $ sudo dnf install -y boost-python3-devel
 $ sudo dnf install -y bzip2-devel
+$ sudo dnf install -y rdma-core-devel
 $ sudo dnf install -y python3-pip
 $ sudo dnf install -y git
 $ sudo dnf install -y zeromq-devel
@@ -180,6 +187,7 @@ $ sudo dnf install -y qt5-qtsvg-devel
 $ pacman -S python3
 $ pacman -S boost
 $ pacman -S bzip2
+$ pacman -S rdma-core
 $ pacman -S python-pip
 $ pacman -S git
 $ pacman -S zeromq

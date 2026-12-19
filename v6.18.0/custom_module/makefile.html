@@ -1,0 +1,239 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building The Custom Module &mdash; Rogue v6.18.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=64e423ba" />
+
+  
+    <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e4698561"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/custom.js?v=51977998"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The RogueConfig.cmake Package" href="rogueconfig.html" />
+    <link rel="prev" title="Custom Module Source" href="sourcefile.html" />
+   
+  <script>
+    window.ROGUE_DOCS = {
+      siteRoot: "/rogue"
+    };
+  </script>
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Rogue
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div>
+<div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  <nav class="rogue-docs-links" aria-label="Rogue tools">
+    <a class="rogue-docs-links__item" data-rogue-perf-dashboard href="#">Performance dashboard</a>
+  </nav>
+  <div class="rogue-docs-switcher" data-rogue-version-switcher hidden>
+    <label class="rogue-docs-switcher__label" for="rogue-docs-version-select">Docs version</label>
+    <select id="rogue-docs-version-select" class="rogue-docs-switcher__select" aria-label="Select documentation version"></select>
+    <a class="rogue-docs-switcher__all" data-rogue-all-versions href="#">All versions</a>
+  </div>
+      <p class="caption" role="heading"><span class="caption-text">Overview:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/structure.html">Structure of Rogue</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Getting Started:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installing/index.html">Installing &amp; Compiling Rogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../pyrogue_tree/index.html">PyRogue Tree</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../stream_interface/index.html">Stream Interface</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../stream_interface/connecting.html">Connecting Streams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stream_interface/frame_model.html">Frame Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stream_interface/sending.html">Sending Frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stream_interface/receiving.html">Receiving Frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stream_interface/built_in_modules.html">Built-in Stream Modules</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Creating Custom Modules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sourcefile.html">Custom Module Source</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Building The Custom Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rogueconfig.html">The RogueConfig.cmake Package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wrapper.html">Wrapping Custom Module With PyRogue Device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing.html">Testing The Custom Module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../memory_interface/index.html">Memory Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../built_in_modules/index.html">Built-in Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../logging/index.html">Logging In Rogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pydm/index.html">Using The PyDM GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/index.html">Migration Notes</a></li>
+</ul>
+
+</div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Rogue</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../stream_interface/index.html">Stream Interface</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Creating Custom Modules</a></li>
+      <li class="breadcrumb-item active">Building The Custom Module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/custom_module/makefile.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="building-the-custom-module">
+<span id="custom-makefile"></span><h1>Building The Custom Module<a class="headerlink" href="#building-the-custom-module" title="Link to this heading"></a></h1>
+<p>Build the <a class="reference internal" href="sourcefile.html#custom-frame-endpoints"><span class="std std-ref">Frame Generator And Receiver</span></a> with a Python-enabled Rogue
+installation, CMake, and a C++14 compiler. Use the same Python environment
+you used to build Rogue. For a repository-local install, first run
+<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">build/setup_rogue.sh</span></code> from the Rogue repository root.</p>
+<p>From the repository root, run these commands in the shell you will use for
+the rest of the walkthrough.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>docs/src/custom_module/examples<span class="w"> </span>-B<span class="w"> </span>build/custom_module
+cmake<span class="w"> </span>--build<span class="w"> </span>build/custom_module
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build/custom_module</span><span class="si">${</span><span class="nv">PYTHONPATH</span><span class="p">:+:</span><span class="nv">$PYTHONPATH</span><span class="si">}</span><span class="s2">"</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import rogue, MyModule; print(MyModule.__file__)'</span>
+</pre></div>
+</div>
+<p>The last command prints the path to the compiled extension. Importing
+<code class="docutils literal notranslate"><span class="pre">rogue</span></code> first registers the stream base classes with Boost.Python.
+The example scripts import <code class="docutils literal notranslate"><span class="pre">pyrogue</span></code>, which also loads <code class="docutils literal notranslate"><span class="pre">rogue</span></code>.</p>
+<p>The project in <code class="docutils literal notranslate"><span class="pre">docs/src/custom_module/examples/</span></code> uses this
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> with <code class="docutils literal notranslate"><span class="pre">src/MyModule.cpp</span></code>. You can copy that directory
+to build the example separately.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.15</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
+
+<span class="nb">if</span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{CONDA_PREFIX}</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">list</span><span class="p">(</span><span class="s">APPEND</span><span class="w"> </span><span class="s">CMAKE_PREFIX_PATH</span><span class="w"> </span><span class="s2">"$ENV{CONDA_PREFIX}"</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+<span class="nb">if</span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{ROGUE_DIR}</span><span class="w"> </span><span class="s">AND</span><span class="w"> </span><span class="s">NOT</span><span class="w"> </span><span class="s">Rogue_DIR</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">set</span><span class="p">(</span><span class="s">Rogue_DIR</span><span class="w"> </span><span class="s2">"$ENV{ROGUE_DIR}/lib"</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">Rogue</span><span class="w"> </span><span class="s">CONFIG</span><span class="w"> </span><span class="s">REQUIRED</span><span class="w"> </span><span class="s">HINTS</span><span class="w"> </span><span class="s2">"$ENV{CONDA_PREFIX}/lib"</span><span class="p">)</span>
+<span class="nb">if</span><span class="p">(</span><span class="s">NO_PYTHON</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">message</span><span class="p">(</span><span class="s">FATAL_ERROR</span><span class="w"> </span><span class="s2">"MyModule requires a Python-enabled Rogue installation"</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+
+<span class="c"># Resolve Python symbols through the running interpreter, including on macOS.</span>
+<span class="nb">Python3_add_library</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">MODULE</span><span class="w"> </span><span class="s">src/MyModule.cpp</span><span class="p">)</span>
+<span class="nb">set_target_properties</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">CXX_STANDARD</span><span class="w"> </span><span class="s">14</span><span class="w"> </span><span class="s">CXX_STANDARD_REQUIRED</span><span class="w"> </span><span class="s">ON</span><span class="p">)</span>
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="o">${</span><span class="nv">ROGUE_INCLUDE_DIRS</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">MyModule</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="o">${</span><span class="nv">ROGUE_LIBRARIES_ONLY</span><span class="o">}</span><span class="w"> </span><span class="o">${</span><span class="nv">Boost_LIBRARIES</span><span class="o">}</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="how-find-package-rogue-works">
+<h2>How <code class="docutils literal notranslate"><span class="pre">find_package(Rogue)</span></code> Works<a class="headerlink" href="#how-find-package-rogue-works" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">find_package(Rogue)</span></code> loads <code class="docutils literal notranslate"><span class="pre">RogueConfig.cmake</span></code>, which Rogue generates and
+installs into <code class="docutils literal notranslate"><span class="pre">&lt;install&gt;/lib</span></code> at build time. That file rediscovers Rogue’s own
+dependencies (Boost, Python, NumPy, ZeroMQ, BZip2) and then defines the variables
+this <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> consumes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ROGUE_INCLUDE_DIRS</span></code> supplies the Rogue and dependency headers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROGUE_LIBRARIES_ONLY</span></code> selects the Rogue core library. The example links
+Boost.Python explicitly and uses <code class="docutils literal notranslate"><span class="pre">Python3_add_library</span></code> to resolve Python
+symbols through the interpreter. This avoids loading a second Python runtime
+on macOS.</p></li>
+</ul>
+<p>See <a class="reference internal" href="rogueconfig.html#custom-rogueconfig"><span class="std std-ref">The RogueConfig.cmake Package</span></a> for the other exported variables.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Rogue_DIR</span></code> tells CMake which directory contains <code class="docutils literal notranslate"><span class="pre">RogueConfig.cmake</span></code>. The
+example resolves it from the <code class="docutils literal notranslate"><span class="pre">ROGUE_DIR</span></code> environment variable (set by
+<code class="docutils literal notranslate"><span class="pre">setup_rogue.sh</span></code>) or from <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code> for conda/system installs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If configuration fails with <code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">not</span> <span class="pre">find</span> <span class="pre">a</span> <span class="pre">package</span> <span class="pre">configuration</span> <span class="pre">file</span>
+<span class="pre">provided</span> <span class="pre">by</span> <span class="pre">&quot;Rogue&quot;</span></code>, point CMake at the install explicitly, e.g.
+<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">ROGUE_DIR=/path/to/rogue</span></code> (the directory whose <code class="docutils literal notranslate"><span class="pre">lib</span></code> subdirectory
+holds <code class="docutils literal notranslate"><span class="pre">RogueConfig.cmake</span></code>), or pass <code class="docutils literal notranslate"><span class="pre">-DRogue_DIR=/path/to/rogue/lib</span></code> on
+the <code class="docutils literal notranslate"><span class="pre">cmake</span></code> command line.</p>
+</div>
+</section>
+<section id="what-to-explore-next">
+<h2>What To Explore Next<a class="headerlink" href="#what-to-explore-next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Variables exported by <code class="docutils literal notranslate"><span class="pre">RogueConfig.cmake</span></code>: <a class="reference internal" href="rogueconfig.html#custom-rogueconfig"><span class="std std-ref">The RogueConfig.cmake Package</span></a></p></li>
+<li><p>Custom module source structure: <a class="reference internal" href="sourcefile.html#custom-sourcefile"><span class="std std-ref">Custom Module Source</span></a></p></li>
+<li><p>Wrapping the resulting module in PyRogue: <a class="reference internal" href="wrapper.html#custom-wrapper"><span class="std std-ref">Wrapping Custom Module With PyRogue Device</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="sourcefile.html" class="btn btn-neutral float-left" title="Custom Module Source" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rogueconfig.html" class="btn btn-neutral float-right" title="The RogueConfig.cmake Package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, SLAC National Accelerator Laboratory.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

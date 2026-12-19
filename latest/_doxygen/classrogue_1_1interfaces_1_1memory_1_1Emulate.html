@@ -187,9 +187,9 @@ Static Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Memory interface emulator device. </p>
-<p>Responds to memory read and write transactions and allocates backing memory on demand. This is primarily used for testing Rogue memory trees without hardware. </p>
+<p>Responds to memory read and write transactions and allocates backing memory on demand. The emulator advertises transaction size limits to masters but does not enforce them or check address alignment. This is primarily used for testing Rogue memory trees without hardware. </p>
 
-<p class="definition">Definition at line <a class="el" href="Emulate_8h_source.html#l00047">47</a> of file <a class="el" href="Emulate_8h_source.html">Emulate.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Emulate_8h_source.html#l00049">49</a> of file <a class="el" href="Emulate_8h_source.html">Emulate.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a623920cb9aae2031a6ad2ae3373148be" name="a623920cb9aae2031a6ad2ae3373148be"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a623920cb9aae2031a6ad2ae3373148be">&#9670;&#160;</a></span>Emulate()</h2>
@@ -222,8 +222,8 @@ Static Public Member Functions</h2></td></tr>
 <p>This constructor is a low-level C++ allocation path. Prefer <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Emulate.html#a39913e1dd49d32688cf4cc1f7ae73407" title="Creates an emulator device.">create()</a></code> when shared ownership or Python exposure is required.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">min</td><td>Minimum transaction size in bytes, or <code>0</code> if not a virtual root. </td></tr>
-    <tr><td class="paramname">max</td><td>Maximum transaction size in bytes, or <code>0</code> if not a virtual root. </td></tr>
+    <tr><td class="paramname">min</td><td>Minimum transaction size advertised to masters, in bytes. </td></tr>
+    <tr><td class="paramname">max</td><td>Maximum transaction size advertised to masters, in bytes. </td></tr>
   </table>
   </dd>
 </dl>
@@ -294,8 +294,8 @@ Static Public Member Functions</h2></td></tr>
 <p>Exposed to Python as <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Emulate.html" title="Memory interface emulator device.">rogue.interfaces.memory.Emulate()</a></code>. This static factory is the preferred construction path when the object is shared across Rogue graph connections or exposed to Python. It returns <code>std::shared_ptr</code> ownership compatible with Rogue pointer typedefs.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">min</td><td>Minimum transaction size in bytes, or <code>0</code> if not a virtual root. </td></tr>
-    <tr><td class="paramname">max</td><td>Maximum transaction size in bytes, or <code>0</code> if not a virtual root. </td></tr>
+    <tr><td class="paramname">min</td><td>Minimum transaction size advertised to masters, in bytes. </td></tr>
+    <tr><td class="paramname">max</td><td>Maximum transaction size advertised to masters, in bytes. </td></tr>
   </table>
   </dd>
 </dl>
@@ -373,7 +373,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Registers this type with Python bindings. </p>
 
-<p class="definition">Definition at line <a class="el" href="Emulate_8cpp_source.html#l00115">115</a> of file <a class="el" href="Emulate_8cpp_source.html">Emulate.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Emulate_8cpp_source.html#l00118">118</a> of file <a class="el" href="Emulate_8cpp_source.html">Emulate.cpp</a>.</p>
 
 </div>
 </div>

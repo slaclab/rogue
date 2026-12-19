@@ -120,11 +120,14 @@ traffic for a given path:
 Threading And Lifecycle
 =======================
 
-Packetizer core objects are wiring helpers. They do not start their own worker
-threads, and they do not define a standalone start or stop API in Python.
+Packetizer core objects start their own worker threads, but they do not define
+a standalone start or stop API in Python. Constructing ``Core`` or ``CoreV2``
+starts the transport TX thread, and the first ``application(dest)`` call for
+each destination starts one application TX thread. These threads are stopped
+and joined when the owning objects are destroyed.
 
-Lifecycle control usually belongs to the lower transport layer that packetizer
-attaches to:
+Lifecycle control of the underlying link usually belongs to the lower transport
+layer that packetizer attaches to:
 
 - RSSI endpoints own protocol lifecycle and background activity.
 - UDP endpoints own socket lifecycle.

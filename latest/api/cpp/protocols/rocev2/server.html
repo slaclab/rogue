@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Server &mdash; Rogue v6.17.0 documentation</title>
+  <title>Server &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -268,7 +268,7 @@ if called after <code class="docutils literal notranslate"><span class="pre">sto
 <li><p><strong>fpgaQpn</strong> – FPGA QP number (24-bit)</p></li>
 <li><p><strong>fpgaRqPsn</strong> – FPGA receive-queue starting PSN</p></li>
 <li><p><strong>pmtu</strong> – Path MTU enum (1=256, 2=512, 3=1024, 4=2048, 5=4096; default: 5)</p></li>
-<li><p><strong>minRnrTimer</strong> – IB-spec RNR timer code (1=0.01ms, 14=1ms, 18=4ms, 22=16ms, 31=491ms; default: 1)</p></li>
+<li><p><strong>minRnrTimer</strong> – IB-spec RNR timer code (1=0.01ms, 14=1.28ms, 18=5.12ms, 22=20.48ms, 31=491.52ms; default: 1)</p></li>
 </ul>
 </dd>
 </dl>
@@ -359,7 +359,7 @@ if called after <code class="docutils literal notranslate"><span class="pre">sto
 <span id="_CPPv3N5rogue9protocols6rocev26Server11acceptFrameEN5rogue10interfaces6stream8FramePtrE"></span><span id="_CPPv2N5rogue9protocols6rocev26Server11acceptFrameEN5rogue10interfaces6stream8FramePtrE"></span><span id="rogue::protocols::rocev2::Server::acceptFrame__rogue::interfaces::stream::FramePtr"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acceptFrame</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">rogue</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../interfaces/stream/frame.html#_CPPv4N5rogue10interfaces6stream8FramePtrE" title="rogue::interfaces::stream::FramePtr"><span class="n"><span class="pre">FramePtr</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">frame</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N5rogue9protocols6rocev26Server11acceptFrameEN5rogue10interfaces6stream8FramePtrE" title="Link to this definition"></a><br /></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">stream::Slave</span></code> override. RoCEv2 RX is currently one-directional
 (FPGA-to-host); <code class="docutils literal notranslate"><span class="pre">acceptFrame()</span></code> is intentionally a no-op for v1
-(TX support is tracked in FUT-01).</p>
+(TX support is not implemented).</p>
 </dd></dl>
 
 <dl class="cpp function">

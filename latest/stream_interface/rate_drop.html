@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rate Limiting With RateDrop &mdash; Rogue v6.17.0 documentation</title>
+  <title>Rate Limiting With RateDrop &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../_static/documentation_options.js?v=e4698561"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -234,21 +234,10 @@ sparse subset of the traffic.</p>
 </section>
 <section id="logging">
 <h2>Logging<a class="headerlink" href="#logging" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">RateDrop</span></code> uses Rogue C++ logging with the static logger name
-<code class="docutils literal notranslate"><span class="pre">pyrogue.stream.RateDrop</span></code>.</p>
-<p>You can enable that logger before or after constructing the <code class="docutils literal notranslate"><span class="pre">RateDrop</span></code>.
-Enable it before construction only if you want constructor or earliest
-implementation messages from the object itself:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">rogue</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">rogue.interfaces.stream</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ris</span>
-
-<span class="n">rogue</span><span class="o">.</span><span class="n">Logging</span><span class="o">.</span><span class="n">setFilter</span><span class="p">(</span><span class="s1">'pyrogue.stream.RateDrop'</span><span class="p">,</span> <span class="n">rogue</span><span class="o">.</span><span class="n">Logging</span><span class="o">.</span><span class="n">Debug</span><span class="p">)</span>
-<span class="n">rate</span> <span class="o">=</span> <span class="n">ris</span><span class="o">.</span><span class="n">RateDrop</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">RateDrop</span></code> does not expose a separate runtime <code class="docutils literal notranslate"><span class="pre">setDebug(...)</span></code> helper. If
-you want to inspect the thinned stream payload, attach a debug <code class="docutils literal notranslate"><span class="pre">Slave</span></code>
-downstream and enable <code class="docutils literal notranslate"><span class="pre">setDebug(maxBytes,</span> <span class="pre">name)</span></code> there.</p>
+<p><code class="docutils literal notranslate"><span class="pre">RateDrop</span></code> has no dedicated logger. Although it inherits <code class="docutils literal notranslate"><span class="pre">setDebug()</span></code> from
+<code class="docutils literal notranslate"><span class="pre">Slave</span></code>, its <code class="docutils literal notranslate"><span class="pre">acceptFrame()</span></code> implementation does not use the inherited debug
+output. To inspect forwarded frames, attach a downstream <code class="docutils literal notranslate"><span class="pre">Slave</span></code> and enable
+<code class="docutils literal notranslate"><span class="pre">setDebug(maxBytes,</span> <span class="pre">name)</span></code> there.</p>
 </section>
 <section id="what-to-explore-next">
 <h2>What To Explore Next<a class="headerlink" href="#what-to-explore-next" title="Link to this heading"></a></h2>

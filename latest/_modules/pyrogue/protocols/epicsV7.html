@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyrogue.protocols.epicsV7 &mdash; Rogue v6.17.0 documentation</title>
+  <title>pyrogue.protocols.epicsV7 &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../../../_static/slac-favicon-192.png"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -477,7 +477,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_is_writable</span> <span class="o">=</span> <span class="n">var</span><span class="o">.</span><span class="n">isCommand</span> <span class="ow">or</span> <span class="n">var</span><span class="o">.</span><span class="n">mode</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'RW'</span><span class="p">,</span> <span class="s1">'WO'</span><span class="p">)</span>
         <span class="c1"># PVA long-name alias (only for hashed PVs).</span>
         <span class="c1"># _pv_long is the SharedPV; _long_name is the full PV name used as the PVA channel name.</span>
-        <span class="c1"># The SharedPV is registered in EpicsPvServer's single shared StaticProvider/Server,</span>
+        <span class="c1"># The SharedPV is registered in EpicsPvServer's single shared DynamicProvider/Server,</span>
         <span class="c1"># not here — one server for all long-name aliases avoids per-PV FD exhaustion.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_pv_long</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_pva_type</span> <span class="o">=</span> <span class="kc">None</span>
@@ -765,7 +765,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_holders</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_thread</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_started</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># Track if this instance has been started</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_pva_provider</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># single StaticProvider for all long-name aliases</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pva_provider</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># single DynamicProvider for all long-name aliases</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_pva_server</span> <span class="o">=</span> <span class="kc">None</span>    <span class="c1"># single p4p.server.Server for all long-name aliases</span>
         <span class="n">root</span><span class="o">.</span><span class="n">addProtocol</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
@@ -966,7 +966,8 @@
 
 <span class="sd">        softioc has no programmatic stop API; the IOC thread is a daemon and</span>
 <span class="sd">        will exit automatically when the process exits. The shared PVA server</span>
-<span class="sd">        and StaticProvider are stopped, and all SharedPVs are closed.</span>
+<span class="sd">        is stopped, all SharedPVs are closed, and the DynamicProvider</span>
+<span class="sd">        reference is released.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pva_server</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>

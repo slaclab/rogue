@@ -63,6 +63,7 @@ C++ Example
 .. code-block:: cpp
 
    #include <rogue/protocols/batcher/InverterV1.h>
+   #include <rogue/Helpers.h>
 
    namespace rpb = rogue::protocols::batcher;
 
@@ -74,7 +75,8 @@ C++ Example
        auto inv = rpb::InverterV1::create();
        auto dst = MyTransformedFrameSink::create();
 
-       *(*src >> inv) >> dst;
+       rogueStreamConnect(src, inv);
+       rogueStreamConnect(inv, dst);
        return 0;
    }
 

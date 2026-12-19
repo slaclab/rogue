@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LocalCommand &mdash; Rogue v6.17.0 documentation</title>
+  <title>LocalCommand &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../_static/slac-favicon-192.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -199,9 +199,26 @@ user-supplied argument.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">cmd(arg)</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cmd.call(arg)</span></code></p></li>
 </ul>
-<p>If the callback accepts <code class="docutils literal notranslate"><span class="pre">arg</span></code>, then <code class="docutils literal notranslate"><span class="pre">value=...</span></code> becomes the command’s
-default argument. Calling the command without an explicit argument uses that
-stored default.</p>
+<p>If the callback accepts <code class="docutils literal notranslate"><span class="pre">arg</span></code>, <code class="docutils literal notranslate"><span class="pre">value</span></code> sets the default argument. Both
+<code class="docutils literal notranslate"><span class="pre">cmd()</span></code> and <code class="docutils literal notranslate"><span class="pre">cmd(None)</span></code> use that default, even after a call with an
+explicit argument. The same rule applies to <code class="docutils literal notranslate"><span class="pre">call()</span></code> and <code class="docutils literal notranslate"><span class="pre">callDisp()</span></code>.</p>
+<p>Before the first call, <code class="docutils literal notranslate"><span class="pre">cmd.get()</span></code> returns the configured default. After
+each successful call, <code class="docutils literal notranslate"><span class="pre">cmd.get()</span></code> and listener updates report the argument
+passed to the callback. A failed call leaves the last successful argument
+unchanged.</p>
+<p>Earlier versions reused the previous argument when you omitted it. To repeat
+the last successful argument explicitly, use <code class="docutils literal notranslate"><span class="pre">cmd(cmd.get())</span></code>.</p>
+<p>The built-in <code class="docutils literal notranslate"><span class="pre">Root</span></code> commands follow the same rule. After a call with an
+explicit argument, a later call without one behaves as follows:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SaveConfig()</span></code> and <code class="docutils literal notranslate"><span class="pre">SaveState()</span></code> write a new auto-named, timestamped file
+instead of overwriting the previous path. <code class="docutils literal notranslate"><span class="pre">RemoteVariableDump()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">RemoteConfigDump()</span></code> do the same.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LoadConfig()</span></code> raises on the empty default path instead of reloading the
+previous file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GetYamlConfig()</span></code> and <code class="docutils literal notranslate"><span class="pre">GetYamlState()</span></code> read from hardware first, even
+after an earlier call with <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
 </section>
 <section id="example-patterns">
 <h2>Example Patterns<a class="headerlink" href="#example-patterns" title="Link to this heading"></a></h2>
@@ -240,7 +257,7 @@ an option string.</p>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pr</span><span class="o">.</span><span class="n">LocalCommand</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s1">'LoadConfig'</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">'LoadConfigFile'</span><span class="p">,</span>
             <span class="n">description</span><span class="o">=</span><span class="s1">'Load configuration from a YAML file'</span><span class="p">,</span>
             <span class="n">value</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
             <span class="n">function</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_load_config</span><span class="p">,</span>
@@ -250,9 +267,11 @@ an option string.</p>
         <span class="bp">self</span><span class="o">.</span><span class="n">loadYaml</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">arg</span><span class="p">,</span> <span class="n">writeEach</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">[</span><span class="s1">'RW'</span><span class="p">,</span> <span class="s1">'WO'</span><span class="p">])</span>
 </pre></div>
 </div>
-<p>Here, <code class="docutils literal notranslate"><span class="pre">value=''</span></code> establishes the default argument shape and lets the command
-be called either as <code class="docutils literal notranslate"><span class="pre">LoadConfig('/path/file.yml')</span></code> or by reusing the stored
-default argument.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Root</span></code> already provides <code class="docutils literal notranslate"><span class="pre">LoadConfig</span></code>, so this example gives the custom command
+a distinct name. Call <code class="docutils literal notranslate"><span class="pre">root.LoadConfigFile('/path/file.yml')</span></code> to load a file.
+To reload that file, use <code class="docutils literal notranslate"><span class="pre">root.LoadConfigFile(root.LoadConfigFile.get())</span></code>.
+Calling <code class="docutils literal notranslate"><span class="pre">root.LoadConfigFile()</span></code> passes the default <code class="docutils literal notranslate"><span class="pre">''</span></code>, which <code class="docutils literal notranslate"><span class="pre">loadYaml</span></code>
+rejects as an invalid path.</p>
 </section>
 <section id="using-the-self-command-decorator">
 <h3>Using the <code class="docutils literal notranslate"><span class="pre">&#64;self.command</span></code> Decorator<a class="headerlink" href="#using-the-self-command-decorator" title="Link to this heading"></a></h3>
@@ -275,7 +294,7 @@ tree-facing command and the Python logic are defined together.</p>
 
         <span class="nd">@self</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s1">'Capture the current state to disk'</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">SaveSnapshot</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">saveYaml</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">arg</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">[</span><span class="s1">'RW'</span><span class="p">,</span> <span class="s1">'RO'</span><span class="p">,</span> <span class="s1">'WO'</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">saveYaml</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">arg</span><span class="p">,</span> <span class="n">readFirst</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">[</span><span class="s1">'RW'</span><span class="p">,</span> <span class="s1">'RO'</span><span class="p">,</span> <span class="s1">'WO'</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>The decorator form still creates a <code class="docutils literal notranslate"><span class="pre">LocalCommand(function=...)</span></code> under the

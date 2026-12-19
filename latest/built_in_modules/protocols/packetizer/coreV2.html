@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Packetizer Protocol CoreV2 &mdash; Rogue v6.17.0 documentation</title>
+  <title>Packetizer Protocol CoreV2 &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../_static/slac-favicon-192.png"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -244,8 +244,24 @@ microseconds.</p></li>
 </section>
 <section id="threading-and-lifecycle">
 <h2>Threading And Lifecycle<a class="headerlink" href="#threading-and-lifecycle" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">CoreV2</span></code> does not start its own worker thread. Packetizer lifecycle still
-belongs to the lower transport layer attached to <code class="docutils literal notranslate"><span class="pre">transport()</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">CoreV2</span></code> starts its own worker threads:</p>
+<ul class="simple">
+<li><p>Constructing <code class="docutils literal notranslate"><span class="pre">CoreV2</span></code> starts the transport TX thread (<code class="docutils literal notranslate"><span class="pre">PackTrans</span></code>). It
+drains outbound packets from the controller and forwards them through
+<code class="docutils literal notranslate"><span class="pre">transport()</span></code>.</p></li>
+<li><p>The first call to <code class="docutils literal notranslate"><span class="pre">application(dest)</span></code> for a given destination creates the
+<code class="docutils literal notranslate"><span class="pre">Application</span></code> endpoint and starts one application TX thread (<code class="docutils literal notranslate"><span class="pre">PackApp</span></code>)
+for that destination. Repeated calls with the same <code class="docutils literal notranslate"><span class="pre">dest</span></code> return the
+existing endpoint without starting another thread.</p></li>
+</ul>
+<p>Inbound frames on both sides are handled synchronously in the caller context
+of the surrounding stream graph.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">CoreV2</span></code> destructor stops and joins the transport TX thread before
+releasing the controller and application endpoints. Each <code class="docutils literal notranslate"><span class="pre">Application</span></code> joins
+its own TX thread when that object is destroyed, which can be later than the
+<code class="docutils literal notranslate"><span class="pre">CoreV2</span></code> if an external <code class="docutils literal notranslate"><span class="pre">shared_ptr</span></code> still holds the endpoint. Lifecycle of
+the lower transport layer attached to <code class="docutils literal notranslate"><span class="pre">transport()</span></code> still belongs to that
+layer.</p>
 </section>
 <section id="compatibility-notes">
 <h2>Compatibility Notes<a class="headerlink" href="#compatibility-notes" title="Link to this heading"></a></h2>

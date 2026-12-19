@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyrogue.protocols._RoCEv2 &mdash; Rogue v6.17.0 documentation</title>
+  <title>pyrogue.protocols._RoCEv2 &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../../../_static/slac-favicon-192.png"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -623,7 +623,7 @@
 <span class="w">        </span><span class="sd">"""Return a channel-filtered view (channel id from immediate value bits [7:0]).</span>
 
 <span class="sd">        The RDMA SEND-with-Immediate carries the channel id in the low 8</span>
-<span class="sd">        bits of the immediate value (Server.cpp runThread decodes</span>
+<span class="sd">        bits of the immediate value (Server.cpp processCompletion decodes</span>
 <span class="sd">        `ntohl(wc.imm_data) &amp; 0xFF`), so valid channel ids are 0..255.  Out-</span>
 <span class="sd">        of-range values would previously blow up with `OverflowError` inside</span>
 <span class="sd">        the Filter ctor — validate up front and raise a clear</span>
@@ -633,7 +633,7 @@
             <span class="k">raise</span> <span class="n">rogue</span><span class="o">.</span><span class="n">GeneralError</span><span class="p">(</span>
                 <span class="s2">"RoCEv2Server.getChannel"</span><span class="p">,</span>
                 <span class="sa">f</span><span class="s2">"channel must be in the range 0..255 (bits [7:0] of the "</span>
-                <span class="sa">f</span><span class="s2">"RDMA immediate value, see Server.cpp::runThread); "</span>
+                <span class="sa">f</span><span class="s2">"RDMA immediate value, see Server.cpp::processCompletion); "</span>
                 <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">channel</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">filt</span> <span class="o">=</span> <span class="n">rogue</span><span class="o">.</span><span class="n">interfaces</span><span class="o">.</span><span class="n">stream</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">channel</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_server</span> <span class="o">&gt;&gt;</span> <span class="n">filt</span>

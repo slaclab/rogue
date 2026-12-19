@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyrogue._Node &mdash; Rogue v6.17.0 documentation</title>
+  <title>pyrogue._Node &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../../_static/slac-favicon-192.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -1060,7 +1060,7 @@
 
 <div class="viewcode-block" id="Node.nodeMatch">
 <a class="viewcode-back" href="../../api/python/pyrogue/node.html#pyrogue.Node.nodeMatch">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">nodeMatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Node</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nodeMatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Node</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Match a node name, including array-style accessors.</span>
 
 <span class="sd">        Parameters</span>
@@ -1070,8 +1070,14 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        list of Node</span>
-<span class="sd">            Matching nodes.</span>
+<span class="sd">        nodes : list of Node</span>
+<span class="sd">            Matching nodes. Empty when nothing matched.</span>
+<span class="sd">        keys : list of str or None</span>
+<span class="sd">            Unconsumed array-index keys when a non-array node was addressed</span>
+<span class="sd">            with bracket syntax (for example ``Var[1]`` where ``Var`` is a</span>
+<span class="sd">            plain node). The list may be empty, as for ``Var[``. None when</span>
+<span class="sd">            the name matched directly, when the index keys were consumed by an</span>
+<span class="sd">            array lookup, or when nothing matched.</span>
 <span class="sd">        """</span>
         <span class="c1"># Node matches name in node list</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>

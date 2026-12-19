@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom Module Source &mdash; Rogue v6.17.0 documentation</title>
+  <title>Custom Module Source &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/slac-favicon-192.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../_static/documentation_options.js?v=e4698561"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -139,12 +139,11 @@ pipeline: <code class="docutils literal notranslate"><span class="pre">source</s
 <p>This is the same source compiled by Rogue’s own continuous integration as a
 downstream <code class="docutils literal notranslate"><span class="pre">find_package(Rogue)</span></code> smoke test (<code class="docutils literal notranslate"><span class="pre">tests/downstream/</span></code>), so the
 example here is guaranteed to compile and behave as shown.</p>
-<p>Wrapping the class in a PyRogue <code class="docutils literal notranslate"><span class="pre">Device</span></code> is covered in <a class="reference internal" href="wrapper.html#custom-wrapper"><span class="std std-ref">Wrapping Custom Module With PyRogue Device</span></a>.</p>
+<p>For the PyRogue walkthrough, use the <a class="reference internal" href="#custom-frame-endpoints"><span class="std std-ref">Frame Generator And Receiver</span></a> below.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="../stream_interface/sending.html#interfaces-stream-sending"><span class="std std-ref">Sending Frames</span></a></p></li>
 <li><p><a class="reference internal" href="../stream_interface/receiving.html#interfaces-stream-receiving"><span class="std std-ref">Receiving Frames</span></a></p></li>
 </ul>
-<p>Build this module with the <a class="reference internal" href="makefile.html#custom-makefile"><span class="std std-ref">Building The Custom Module</span></a> described in this section.</p>
 <p>The source uses a few key patterns worth noting:</p>
 <ul class="simple">
 <li><p>A static <code class="docutils literal notranslate"><span class="pre">create()</span></code> factory returns the object wrapped in a
@@ -226,9 +225,15 @@ own bindings, so no explicit thread initialization is needed.</p></li>
 <span class="cp">#endif</span>
 </pre></div>
 </div>
-<p>Once built and on <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>, the module is driven from Python by connecting
-it between a source and a sink, sending a frame, and checking the bytes come out
-inverted:</p>
+<p>To try the inverter with a Python-enabled Rogue installation, build the
+standalone example from the repository root.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>tests/downstream<span class="w"> </span>-B<span class="w"> </span>build/inverter
+cmake<span class="w"> </span>--build<span class="w"> </span>build/inverter
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build/inverter</span><span class="si">${</span><span class="nv">PYTHONPATH</span><span class="p">:+:</span><span class="nv">$PYTHONPATH</span><span class="si">}</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>Connect the inverter between a source and a sink, send a frame, and check
+that the bytes come out inverted.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">rogue.interfaces.stream</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">BitInverter</span>
 
@@ -259,6 +264,107 @@ inverted:</p>
 <span class="k">assert</span> <span class="n">sink</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">b</span> <span class="o">^</span> <span class="mh">0xFF</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">payload</span><span class="p">)</span>
 </pre></div>
 </div>
+<section id="frame-generator-and-receiver">
+<span id="custom-frame-endpoints"></span><h2>Frame Generator And Receiver<a class="headerlink" href="#frame-generator-and-receiver" title="Link to this heading"></a></h2>
+<p>The wrapper and test scripts use a second extension, <code class="docutils literal notranslate"><span class="pre">MyModule</span></code>. Its two
+classes expose the counters and controls we will turn into PyRogue Variables
+and Commands.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MyCustomMaster</span></code> sends one frame per <code class="docutils literal notranslate"><span class="pre">myFrameGen()</span></code> call. Set a positive
+frame size in bytes before the first call. The payload counts up from zero,
+wrapping every 256 bytes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MyCustomSlave</span></code> counts the frames and payload bytes it receives.</p></li>
+</ul>
+<p>The sender releases the frame lock before calling <code class="docutils literal notranslate"><span class="pre">sendFrame()</span></code> because the
+receiver takes that lock when it reads the payload size. Both endpoints use
+atomic counters so PyRogue can poll them during a transfer.</p>
+<p>The complete source is in <code class="docutils literal notranslate"><span class="pre">examples/src/MyModule.cpp</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/Directives.h"</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;atomic&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/GeneralError.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/interfaces/stream/Frame.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/interfaces/stream/FrameIterator.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/interfaces/stream/FrameLock.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/interfaces/stream/Master.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rogue/interfaces/stream/Slave.h"</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">ris</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">interfaces</span><span class="o">::</span><span class="nn">stream</span><span class="p">;</span>
+
+<span class="c1">// PyRogue can poll the counters while another thread sends a frame.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MyCustomMaster</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">ris</span><span class="o">::</span><span class="n">Master</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">uint32_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">frameSize_</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">uint64_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">frames_</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">uint64_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bytes_</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">getFrameSize</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">frameSize_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">setFrameSize</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">frameSize_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">getFrameCount</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">frames_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">getTotalBytes</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">bytes_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">myFrameGen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frameSize_</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">rogue</span><span class="o">::</span><span class="n">GeneralError</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"myFrameGen"</span><span class="p">,</span><span class="w"> </span><span class="s">"Set FrameSize before generating a frame"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reqFrame</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">auto</span><span class="w"> </span><span class="n">lock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frame</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">();</span>
+<span class="w">            </span><span class="n">frame</span><span class="o">-&gt;</span><span class="n">setPayload</span><span class="p">(</span><span class="n">size</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frame</span><span class="o">-&gt;</span><span class="n">begin</span><span class="p">();</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">frame</span><span class="o">-&gt;</span><span class="n">end</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">it</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c1">// The receiver locks the same frame, so release our lock before sending.</span>
+<span class="w">        </span><span class="n">sendFrame</span><span class="p">(</span><span class="n">frame</span><span class="p">);</span>
+<span class="w">        </span><span class="n">bytes_</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
+<span class="w">        </span><span class="o">++</span><span class="n">frames_</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyCustomSlave</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">ris</span><span class="o">::</span><span class="n">Slave</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">uint64_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">frames_</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">uint64_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bytes_</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">acceptFrame</span><span class="p">(</span><span class="n">ris</span><span class="o">::</span><span class="n">FramePtr</span><span class="w"> </span><span class="n">frame</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">lock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frame</span><span class="o">-&gt;</span><span class="n">lock</span><span class="p">();</span>
+<span class="w">        </span><span class="n">bytes_</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">frame</span><span class="o">-&gt;</span><span class="n">getPayload</span><span class="p">();</span>
+<span class="w">        </span><span class="o">++</span><span class="n">frames_</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">getFrameCount</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">frames_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">getTotalBytes</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">bytes_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="cp">#ifndef NO_PYTHON</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;boost/python.hpp&gt;</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">bp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">boost</span><span class="o">::</span><span class="nn">python</span><span class="p">;</span>
+
+<span class="n">BOOST_PYTHON_MODULE</span><span class="p">(</span><span class="n">MyModule</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">bp</span><span class="o">::</span><span class="n">class_</span><span class="o">&lt;</span><span class="n">MyCustomMaster</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">MyCustomMaster</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">bp</span><span class="o">::</span><span class="n">bases</span><span class="o">&lt;</span><span class="n">ris</span><span class="o">::</span><span class="n">Master</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">boost</span><span class="o">::</span><span class="n">noncopyable</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"MyCustomMaster"</span><span class="p">,</span><span class="w"> </span><span class="n">bp</span><span class="o">::</span><span class="n">init</span><span class="o">&lt;&gt;</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="s">"getFrameSize"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyCustomMaster</span><span class="o">::</span><span class="n">getFrameSize</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="s">"setFrameSize"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyCustomMaster</span><span class="o">::</span><span class="n">setFrameSize</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="s">"getFrameCount"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyCustomMaster</span><span class="o">::</span><span class="n">getFrameCount</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="s">"getTotalBytes"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyCustomMaster</span><span class="o">::</span><span class="n">getTotalBytes</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="s">"myFrameGen"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyCustomMaster</span><span class="o">::</span><span class="n">myFrameGen</span><span class="p">);</span>
+<span class="w">    </span><span class="n">bp</span><span class="o">::</span><span class="n">implicitly_convertible</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">MyCustomMaster</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ris</span><span class="o">::</span><span class="n">MasterPtr</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">bp</span><span class="o">::</span><span class="n">class_</span><span class="o">&lt;</span><span class="n">MyCustomSlave</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">MyCustomSlave</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">bp</span><span class="o">::</span><span class="n">bases</span><span class="o">&lt;</span><span class="n">ris</span><span class="o">::</span><span class="n">Slave</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">boost</span><span class="o">::</span><span class="n">noncopyable</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"MyCustomSlave"</span><span class="p">,</span><span class="w"> </span><span class="n">bp</span><span class="o">::</span><span class="n">init</span><span class="o">&lt;&gt;</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="s">"getFrameCount"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyCustomSlave</span><span class="o">::</span><span class="n">getFrameCount</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="s">"getTotalBytes"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyCustomSlave</span><span class="o">::</span><span class="n">getTotalBytes</span><span class="p">);</span>
+<span class="w">    </span><span class="n">bp</span><span class="o">::</span><span class="n">implicitly_convertible</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">MyCustomSlave</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ris</span><span class="o">::</span><span class="n">SlavePtr</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+</section>
 <section id="what-to-explore-next">
 <h2>What To Explore Next<a class="headerlink" href="#what-to-explore-next" title="Link to this heading"></a></h2>
 <ul class="simple">

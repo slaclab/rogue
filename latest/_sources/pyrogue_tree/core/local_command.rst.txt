@@ -68,9 +68,28 @@ The common invocation forms are:
 * ``cmd(arg)``
 * ``cmd.call(arg)``
 
-If the callback accepts ``arg``, then ``value=...`` becomes the command's
-default argument. Calling the command without an explicit argument uses that
-stored default.
+If the callback accepts ``arg``, ``value`` sets the default argument. Both
+``cmd()`` and ``cmd(None)`` use that default, even after a call with an
+explicit argument. The same rule applies to ``call()`` and ``callDisp()``.
+
+Before the first call, ``cmd.get()`` returns the configured default. After
+each successful call, ``cmd.get()`` and listener updates report the argument
+passed to the callback. A failed call leaves the last successful argument
+unchanged.
+
+Earlier versions reused the previous argument when you omitted it. To repeat
+the last successful argument explicitly, use ``cmd(cmd.get())``.
+
+The built-in ``Root`` commands follow the same rule. After a call with an
+explicit argument, a later call without one behaves as follows:
+
+* ``SaveConfig()`` and ``SaveState()`` write a new auto-named, timestamped file
+  instead of overwriting the previous path. ``RemoteVariableDump()`` and
+  ``RemoteConfigDump()`` do the same.
+* ``LoadConfig()`` raises on the empty default path instead of reloading the
+  previous file.
+* ``GetYamlConfig()`` and ``GetYamlState()`` read from hardware first, even
+  after an earlier call with ``False``.
 
 Example Patterns
 ================
@@ -116,7 +135,7 @@ an option string.
            super().__init__(**kwargs)
 
            self.add(pr.LocalCommand(
-               name='LoadConfig',
+               name='LoadConfigFile',
                description='Load configuration from a YAML file',
                value='',
                function=self._load_config,
@@ -125,9 +144,11 @@ an option string.
        def _load_config(self, arg):
            self.loadYaml(name=arg, writeEach=False, modes=['RW', 'WO'])
 
-Here, ``value=''`` establishes the default argument shape and lets the command
-be called either as ``LoadConfig('/path/file.yml')`` or by reusing the stored
-default argument.
+``Root`` already provides ``LoadConfig``, so this example gives the custom command
+a distinct name. Call ``root.LoadConfigFile('/path/file.yml')`` to load a file.
+To reload that file, use ``root.LoadConfigFile(root.LoadConfigFile.get())``.
+Calling ``root.LoadConfigFile()`` passes the default ``''``, which ``loadYaml``
+rejects as an invalid path.
 
 Using the ``@self.command`` Decorator
 -------------------------------------
@@ -155,7 +176,7 @@ tree-facing command and the Python logic are defined together.
 
            @self.command(description='Capture the current state to disk', value='')
            def SaveSnapshot(arg):
-               self.saveYaml(name=arg, modes=['RW', 'RO', 'WO'])
+               self.saveYaml(name=arg, readFirst=True, modes=['RW', 'RO', 'WO'])
 
 The decorator form still creates a ``LocalCommand(function=...)`` under the
 hood. Use whichever form reads more clearly in the surrounding code.

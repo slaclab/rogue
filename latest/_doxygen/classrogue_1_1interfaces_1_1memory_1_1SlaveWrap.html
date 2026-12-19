@@ -96,7 +96,7 @@ Inheritance diagram for rogue::interfaces::memory::SlaveWrap:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a91998afeb3dc4cfe9317dd509a9dde0b" id="r_a91998afeb3dc4cfe9317dd509a9dde0b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1SlaveWrap.html#a91998afeb3dc4cfe9317dd509a9dde0b">SlaveWrap</a> (uint32_t <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html#afcc3624c3622839e96cf5861593c255c">min</a>, uint32_t <a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html#a7214283697192866d04f4fd84e6952d5">max</a>)</td></tr>
-<tr class="memdesc:a91998afeb3dc4cfe9317dd509a9dde0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a memory-slave wrapper instance.  <br /></td></tr>
+<tr class="memdesc:a91998afeb3dc4cfe9317dd509a9dde0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a memory slave.  <br /></td></tr>
 <tr class="separator:a91998afeb3dc4cfe9317dd509a9dde0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1619a08ef954998deefee89965dc501" id="r_af1619a08ef954998deefee89965dc501"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1SlaveWrap.html#af1619a08ef954998deefee89965dc501">doMinAccess</a> ()</td></tr>
 <tr class="memdesc:af1619a08ef954998deefee89965dc501"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns minimum transaction access size.  <br /></td></tr>
@@ -214,8 +214,10 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Constructs a memory-slave wrapper instance. </p>
+<p>Constructs a memory slave. </p>
 <p>Constructor.</p>
+<p>Python subclasses of <code><a class="el" href="classrogue_1_1interfaces_1_1memory_1_1Slave.html" title="Memory slave device.">rogue.interfaces.memory.Slave</a></code> can override <code>_doMinAccess()</code>, <code>_doMaxAccess()</code>, <code>_doAddress()</code> and <code>_doTransaction()</code>.</p>
+<p>By default, <code>_doMinAccess()</code> returns <code>min</code> and <code>_doMaxAccess()</code> returns <code>max</code>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">min</td><td>Minimum transaction size this slave can accept, in bytes. </td></tr>

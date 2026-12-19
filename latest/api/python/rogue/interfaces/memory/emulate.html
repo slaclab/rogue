@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emulate &mdash; Rogue v6.17.0 documentation</title>
+  <title>Emulate &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../../../_static/slac-favicon-192.png"/>
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -27,7 +27,7 @@
     <link rel="index" title="Index" href="../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../search.html" />
     <link rel="next" title="TcpClient" href="tcpclient.html" />
-    <link rel="prev" title="Block" href="block.html" />
+    <link rel="prev" title="Variable" href="variable.html" />
    
   <script>
     window.ROGUE_DOCS = {
@@ -98,6 +98,7 @@
 <li class="toctree-l6"><a class="reference internal" href="hub.html">Hub</a></li>
 <li class="toctree-l6"><a class="reference internal" href="transaction.html">Transaction</a></li>
 <li class="toctree-l6"><a class="reference internal" href="block.html">Block</a></li>
+<li class="toctree-l6"><a class="reference internal" href="variable.html">Variable</a></li>
 <li class="toctree-l6 current"><a class="current reference internal" href="#">Emulate</a></li>
 <li class="toctree-l6"><a class="reference internal" href="tcpclient.html">TcpClient</a></li>
 <li class="toctree-l6"><a class="reference internal" href="tcpserver.html">TcpServer</a></li>
@@ -166,7 +167,7 @@
 <dd><p>C++: <a class="reference internal" href="../../../../cpp/interfaces/memory/emulate.html#_CPPv4N5rogue10interfaces6memory7EmulateE" title="rogue::interfaces::memory::Emulate"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">rogue::interfaces::memory::Emulate</span></code></a></p>
 <p>Binding source: <a class="reference external" href="../../../../../_doxygen/Emulate_8cpp_source.html">[Emulate.cpp]</a></p>
 <p>Memory interface emulator device.</p>
-<p>Responds to memory read and write transactions and allocates backing memory on demand. This is primarily used for testing Rogue memory trees without hardware.</p>
+<p>Responds to memory read and write transactions and allocates backing memory on demand. The emulator advertises transaction size limits to masters but does not enforce them or check address alignment. This is primarily used for testing Rogue memory trees without hardware.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max</span></span></em><span class="sig-paren">)</span></dt>
@@ -176,8 +177,8 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>min</strong> – Minimum transaction size in bytes, or <code class="docutils literal notranslate"><span class="pre">0</span></code> if not a virtual root.</p></li>
-<li><p><strong>max</strong> – Maximum transaction size in bytes, or <code class="docutils literal notranslate"><span class="pre">0</span></code> if not a virtual root.</p></li>
+<li><p><strong>min</strong> – Minimum transaction size advertised to masters, in bytes.</p></li>
+<li><p><strong>max</strong> – Maximum transaction size advertised to masters, in bytes.</p></li>
 </ul>
 </dd>
 </dl>
@@ -306,7 +307,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="block.html" class="btn btn-neutral float-left" title="Block" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="variable.html" class="btn btn-neutral float-left" title="Variable" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="tcpclient.html" class="btn btn-neutral float-right" title="TcpClient" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

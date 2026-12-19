@@ -19,7 +19,6 @@ Python-visible Rogue stream interface classes exported from C++.
    tcpcore
    tcpclient
    tcpserver
-   variable
 
 
 .. rubric:: Related Topics

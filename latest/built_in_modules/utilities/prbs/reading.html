@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Receiving PRBS Frames &mdash; Rogue v6.17.0 documentation</title>
+  <title>Receiving PRBS Frames &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../_static/slac-favicon-192.png"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -215,6 +215,7 @@ same transmit and receive wrappers together.</p>
 <h2>C++ PRBS Receiver Example<a class="headerlink" href="#c-prbs-receiver-example" title="Link to this heading"></a></h2>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/utilities/fileio/StreamReader.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/utilities/Prbs.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rogue/Helpers.h&gt;</span>
 
 <span class="k">namespace</span><span class="w"> </span><span class="nn">ru</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">utilities</span><span class="p">;</span>
 <span class="k">namespace</span><span class="w"> </span><span class="nn">ruf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">rogue</span><span class="o">::</span><span class="nn">utilities</span><span class="o">::</span><span class="nn">fileio</span><span class="p">;</span>
@@ -224,7 +225,7 @@ same transmit and receive wrappers together.</p>
 <span class="k">auto</span><span class="w"> </span><span class="n">prbs</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">ru</span><span class="o">::</span><span class="n">Prbs</span><span class="o">::</span><span class="n">create</span><span class="p">();</span>
 
 <span class="c1">// Feed replayed stream into checker.</span>
-<span class="o">*</span><span class="n">prbs</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">fread</span><span class="p">;</span>
+<span class="n">rogueStreamConnect</span><span class="p">(</span><span class="n">fread</span><span class="p">,</span><span class="w"> </span><span class="n">prbs</span><span class="p">);</span>
 
 <span class="c1">// Replay full split-file sequence and wait for completion.</span>
 <span class="n">fread</span><span class="o">-&gt;</span><span class="n">open</span><span class="p">(</span><span class="s">"myFile.dat.1"</span><span class="p">);</span>

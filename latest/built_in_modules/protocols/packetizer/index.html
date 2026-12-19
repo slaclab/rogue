@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Packetizer Protocol &mdash; Rogue v6.17.0 documentation</title>
+  <title>Packetizer Protocol &mdash; Rogue v6.18.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../../../_static/slac-favicon-192.png"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=527a2ae5"></script>
+      <script src="../../../_static/documentation_options.js?v=e4698561"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -247,10 +247,13 @@ traffic for a given path:</p>
 </section>
 <section id="threading-and-lifecycle">
 <h2>Threading And Lifecycle<a class="headerlink" href="#threading-and-lifecycle" title="Link to this heading"></a></h2>
-<p>Packetizer core objects are wiring helpers. They do not start their own worker
-threads, and they do not define a standalone start or stop API in Python.</p>
-<p>Lifecycle control usually belongs to the lower transport layer that packetizer
-attaches to:</p>
+<p>Packetizer core objects start their own worker threads, but they do not define
+a standalone start or stop API in Python. Constructing <code class="docutils literal notranslate"><span class="pre">Core</span></code> or <code class="docutils literal notranslate"><span class="pre">CoreV2</span></code>
+starts the transport TX thread, and the first <code class="docutils literal notranslate"><span class="pre">application(dest)</span></code> call for
+each destination starts one application TX thread. These threads are stopped
+and joined when the owning objects are destroyed.</p>
+<p>Lifecycle control of the underlying link usually belongs to the lower transport
+layer that packetizer attaches to:</p>
 <ul class="simple">
 <li><p>RSSI endpoints own protocol lifecycle and background activity.</p></li>
 <li><p>UDP endpoints own socket lifecycle.</p></li>
