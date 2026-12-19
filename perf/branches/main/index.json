@@ -5,6 +5,14 @@
   "history": [
     {
       "ref_name": "main",
+      "sha": "f360c8db8feb17ba02e05841cc1833fe09f97697",
+      "short_sha": "f360c8d",
+      "published_at": "2026-12-19T00:27:12Z",
+      "run_url": "https://github.com/slaclab/rogue/actions/runs/50415372877",
+      "summary_url": "/rogue/perf/branches/main/history/f360c8db8feb17ba02e05841cc1833fe09f97697.json"
+    },
+    {
+      "ref_name": "main",
       "sha": "7d472a45f8cbbec1c08d61b2cb34ae2648abacf4",
       "short_sha": "7d472a4",
       "published_at": "2026-11-10T15:25:02Z",
@@ -102,10 +110,10 @@
   ],
   "latest": {
     "ref_name": "main",
-    "sha": "7d472a45f8cbbec1c08d61b2cb34ae2648abacf4",
-    "short_sha": "7d472a4",
-    "published_at": "2026-11-10T15:25:02Z",
-    "run_url": "https://github.com/slaclab/rogue/actions/runs/42842238650",
+    "sha": "f360c8db8feb17ba02e05841cc1833fe09f97697",
+    "short_sha": "f360c8d",
+    "published_at": "2026-12-19T00:27:12Z",
+    "run_url": "https://github.com/slaclab/rogue/actions/runs/50415372877",
     "summary_url": "/rogue/perf/branches/main/latest.json"
   }
 }
