@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T00:27:12Z",
+  "generated_at": "2026-12-19T00:29:57Z",
   "site_root": "/rogue",
   "refs": {
     "main": {
@@ -312,6 +312,29 @@
         "published_at": "2026-12-19T00:25:57Z",
         "run_url": "https://github.com/slaclab/rogue/actions/runs/50415639738",
         "summary_url": "/rogue/perf/branches/pre-release/latest.json"
+      }
+    },
+    {
+      "ref_name": "v6.18.0",
+      "ref_slug": "v6.18.0",
+      "latest_url": "/rogue/perf/branches/v6.18.0/latest.json",
+      "history": [
+        {
+          "ref_name": "v6.18.0",
+          "sha": "f360c8db8feb17ba02e05841cc1833fe09f97697",
+          "short_sha": "f360c8d",
+          "published_at": "2026-12-19T00:29:57Z",
+          "run_url": "https://github.com/slaclab/rogue/actions/runs/50415582759",
+          "summary_url": "/rogue/perf/branches/v6.18.0/history/f360c8db8feb17ba02e05841cc1833fe09f97697.json"
+        }
+      ],
+      "latest": {
+        "ref_name": "v6.18.0",
+        "sha": "f360c8db8feb17ba02e05841cc1833fe09f97697",
+        "short_sha": "f360c8d",
+        "published_at": "2026-12-19T00:29:57Z",
+        "run_url": "https://github.com/slaclab/rogue/actions/runs/50415582759",
+        "summary_url": "/rogue/perf/branches/v6.18.0/latest.json"
       }
     },
     {
